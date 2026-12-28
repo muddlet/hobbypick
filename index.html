@@ -15,18 +15,21 @@
       theme: {
         extend: {
           colors: {
-            cream: '#0f172a',        // Deep midnight slate background
-            surface: '#16222c',      // Soft elevated slate-teal card surface
-            sand: '#1e2f3d',         // Subtle blue-slate chip / pill background
-            borderWarm: '#263a49',   // Soft low-contrast border
-            charcoal: '#e2e8f0',     // Soft pale blue-grey primary text (no harsh pure white)
-            mutedInk: '#94a3b8',     // Calm slate secondary text
-            sage: '#3b8c7d',         // Muted forest-teal green accent
-            sageHover: '#2f7568',    // Deeper teal hover state
-            sageSoft: '#163532',     // Subtle translucent green-teal tint
-            terra: '#38bdf8',        // Soft ocean blue primary highlight
-            terraHover: '#0ea5e9',   // Deeper ocean blue hover
-            terraSoft: '#142f42',    // Subtle ocean blue tint
+            cream: '#0d1117',        // Crisp deep charcoal-navy background
+            surface: '#161b22',      // Elevated card surface
+            surfaceOpen: '#1f2733',  // Highlighted surface for expanded/selected cards
+            sand: '#212833',         // Clear chip / pill background
+            borderWarm: '#30363d',   // Crisp subtle border
+            charcoal: '#f0f6fc',     // High-contrast off-white primary text
+            secondaryInk: '#c9d1d9', // Readable light gray secondary text
+            mutedInk: '#9ba6b2',     // Clear muted label gray (no dim text)
+            sage: '#2ea043',         // Clear emerald-green primary actions & selected chips
+            sageBright: '#3fb950',   // Bright emerald-green accent / active border
+            sageHover: '#3fb950',    // Emerald hover
+            sageSoft: '#162b1d',     // Soft emerald tint
+            terra: '#58a6ff',        // Crisp sky-blue secondary highlight / spotlight button
+            terraHover: '#79c0ff',   // Brighter sky-blue hover
+            terraSoft: '#13273d',    // Soft sky-blue tint
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -38,8 +41,8 @@
   </script>
   <style>
     body {
-      background-color: #0f172a;
-      color: #e2e8f0;
+      background-color: #0d1117;
+      color: #f0f6fc;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
@@ -52,7 +55,7 @@
       background: transparent;
     }
     .calm-scroll::-webkit-scrollbar-thumb {
-      background: #2c4354;
+      background: #3d4754;
       border-radius: 9999px;
     }
     /* Hide scrollbar for horizontal preset strip on mobile while keeping scroll */
@@ -237,24 +240,24 @@
         </div>
       </main>
     </div>
-  </div>
-
-  <!-- Spotlight "Pick One For Me" Modal -->
-  <div id="spotlightModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070d14]/70 backdrop-blur-sm">
-    <div class="bg-surface border border-borderWarm rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-xl animate-pop-in relative">
-      <button id="closeSpotlightX" class="absolute top-4 right-4 p-1.5 rounded-xl text-mutedInk hover:bg-sand transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
-
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terraSoft text-terra text-xs font-semibold mb-4">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terraSoft border border-terra/40 text-terra text-xs font-semibold mb-4">
         <span>Your next pocket hobby</span>
       </div>
 
-      <h3 id="spotlightTitle" class="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug mb-3"></h3>
+      <h3 id="spotlightTitle" class="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug mb-2"></h3>
 
-      <div id="spotlightHobby" class="text-xs font-semibold uppercase tracking-wider text-sage mb-3"></div>
+      <div id="spotlightHobby" class="text-xs font-semibold uppercase tracking-wider text-sageBright mb-3"></div>
+
+      <!-- Spotlight Notes Block -->
+      <div id="spotlightNotesWrap" class="hidden mb-4 p-3.5 rounded-2xl bg-cream border border-borderWarm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-terra mb-1.5 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Notes
+        </div>
+        <p id="spotlightNotes" class="text-sm text-secondaryInk whitespace-pre-line leading-relaxed"></p>
+      </div>
 
       <div id="spotlightTags" class="flex flex-wrap gap-1.5 mb-6"></div>
 
@@ -262,7 +265,7 @@
         <button id="pickAnotherBtn" class="flex-1 px-4 py-2.5 rounded-xl border border-borderWarm bg-cream text-charcoal text-sm font-medium hover:bg-sand transition">
           Pick another
         </button>
-        <button id="spotlightDoneBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-sage text-[#f1f5f9] text-sm font-semibold hover:bg-sageHover transition">
+        <button id="spotlightDoneBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-sage text-[#ffffff] text-sm font-semibold hover:bg-sageHover transition">
           Done
         </button>
       </div>
@@ -292,8 +295,19 @@
             type="text"
             required
             placeholder="e.g., Solve just 1 cryptic crossword clue"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal placeholder:text-mutedInk focus:outline-none focus:ring-2 focus:ring-sageBright/40 focus:border-sageBright"
           />
+        </div>
+
+        <!-- Notes Textarea -->
+        <div>
+          <label for="activityNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-1.5">Notes (optional)</label>
+          <textarea
+            id="activityNotesInput"
+            rows="3"
+            placeholder="Optional: podcast names, links, specific book chapters, tips..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal placeholder:text-mutedInk focus:outline-none focus:ring-2 focus:ring-terra/40 focus:border-terra resize-y"
+          ></textarea>
         </div>
 
         <!-- Hobby Selection + Add New Hobby -->
@@ -449,151 +463,151 @@
     ];
 
     // Helper to create starter activities cleanly
-    function mk(id, title, hobby, tags) {
-      return { id, title, hobby, tags };
+    function mk(id, title, hobby, tags, notes = '') {
+      return { id, title, hobby, tags, notes };
     }
 
     const STARTER_ACTIVITIES = [
       mk('a1', 'Listen to a 10-min Italian podcast episode', 'italian language learning', {
         time: ['~10min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['headphones'], interaction: ['input'],
-      }),
+      }, '• Coffee Break Italian (Season 1/2)\n• News in Slow Italian\n• Stories in Slow Italian\n• Italiano Bello'),
       mk('a2', 'Mentally name 10 things you see around you in Italian', 'italian language learning', {
         time: ['<5min'], physical: ['walking'], environment: ['outside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, 'Try to include the article (il, la, lo, un, una) and one adjective for each noun.'),
       mk('a3', 'Do 3 quick Italian flashcards', 'italian language learning', {
         time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'],
-      }),
+      }, 'Say the English -> Italian translation in your head before flipping.'),
       mk('a4', 'Pause 60 seconds and count distinct bird calls', 'birdwatching', {
         time: ['<5min'], physical: ['walking', 'sitting', 'silent'], environment: ['outside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'],
-      }),
+      }, 'Listen for: pitch (high/low), rhythm (steady vs. trill), and direction.\nUse Merlin Bird ID Sound ID if you want to confirm a mystery call.'),
       mk('a5', 'Solve just 1 cryptic crossword clue', 'cryptic crosswords', {
         time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['phone', 'pen and paper'], interaction: ['output'],
-      }),
+      }, 'Quick sources: The Guardian Quick Cryptic, Minute Cryptic (daily 1-clue app/site).\nRemember: definition is almost always at the very start or very end of the clue.'),
       mk('a6', 'Do 3–5 daily chess tactic puzzles', 'learn chess', {
         time: ['~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'],
-      }),
+      }, 'Use Lichess or Chess.com puzzles.\nBefore moving: check Checks, Captures, and Threats (CCT).'),
       mk('a7', 'Play a daily quick word game (Wordle / Connections)', 'puzzles, trivia, and word games', {
         time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }),
+      }, 'Rotation: Wordle, NYT Connections, Strands, or a 5-question trivia quiz.'),
       mk('a8', 'Favourite 3 good clips from the past week’s camera roll', 'family video making', {
         time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['zero'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }),
+      }, 'Tap the heart icon on any funny, sweet, or candid moments so editing a reel later takes 5 minutes instead of an hour.'),
       mk('a9', 'Stitch a 60-second highlight reel from favourited clips', 'family video making', {
         time: ['~30min'], physical: ['sitting'], environment: ['inside'],
         energy: ['creative'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'],
-      }),
+      }, 'Apps: CapCut, iMovie, or Google Photos Highlight Video.\nKeep clips 2–4 seconds each for nice pacing.'),
       mk('a10', 'Boil the kettle and read 1 poem while tea steeps', 'poetry', {
         time: ['<5min'], physical: ['sitting'], environment: ['inside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['pen and paper', 'none'], interaction: ['input'],
-      }),
+      }, 'Sources: Poetry Foundation Poem of the Day, Mary Oliver, Wisława Szymborska, or Seamus Heaney.'),
       mk('a11', 'Brew a favourite loose-leaf tea and sit without screens until half finished', 'drink tea', {
         time: ['<5min', '~10min'], physical: ['sitting', 'silent'], environment: ['inside'],
         energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'],
-      }),
+      }, 'Leave phone in another room until the mug is half empty.'),
       mk('a12', 'Memorize one short poem stanza to your footsteps', 'poetry', {
         time: ['~10min'], physical: ['walking'], environment: ['outside'],
         energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, 'Start with a 4-line stanza and repeat it once per block.'),
       mk('a13', 'Practice sustaining a clear whistle note or simple scale', 'learn to whistle', {
         time: ['<5min'], physical: ['walking'], environment: ['outside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, 'Keep lips relaxed and tongue tip gently anchored near the lower front teeth.'),
       mk('a14', '5-minute contour drawing of a single leaf or houseplant', 'drawing', {
         time: ['<5min', '~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'outside'],
         energy: ['creative'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'],
-      }),
+      }, 'Blind contour: look only at the leaf and keep the pen moving slowly without lifting it.'),
       mk('a15', 'Fill in one single section or colour swatch', 'colouring in', {
         time: ['~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'hot'],
         energy: ['zero', 'creative'], interruptibility: ['drop anytime'], setup: ['hobby gear'], interaction: ['output'],
-      }),
+      }, 'Test a 3-colour palette on a scrap edge first.'),
       mk('a16', 'Complete one row or granny square round', 'crochet', {
         time: ['~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'],
-      }),
+      }, 'Pop a stitch marker in your live loop before setting it down.'),
       mk('a17', 'Inspect 2–3 houseplants and wipe dust off one large leaf', 'plants', {
         time: ['<5min'], physical: ['active', 'sitting'], environment: ['inside', 'caretaking'],
         energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, 'Check top inch of soil for dryness and look underneath leaves for pests or new growth.'),
       mk('a18', 'Play one single scale with both hands on piano', 'piano', {
         time: ['<5min'], physical: ['sitting'], environment: ['inside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['hobby gear'], interaction: ['output'],
-      }),
+      }, 'Play slowly with relaxed wrists—aim for even volume between every finger.'),
       mk('a19', 'Practice 4 bars of a piano piece you are learning', 'piano', {
         time: ['~10min'], physical: ['sitting'], environment: ['inside'],
         energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'],
-      }),
+      }, 'Loop just the hardest transition 5 times slowly, then 2 times at tempo.'),
       mk('a20', '2-minute neck, shoulder & upper back stretch', 'stretching', {
         time: ['<5min'], physical: ['active', 'sitting'], environment: ['inside', 'outside'],
         energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, 'Slow chin tucks, shoulder rolls, and clasped-hand chest opener.'),
       mk('a21', 'Hold one restorative yoga pose (child’s pose or legs up the wall)', 'yoga', {
         time: ['~10min'], physical: ['sitting', 'in bed', 'silent'], environment: ['inside', 'hot'],
         energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, 'Legs up the wall (Viparita Karani) for 5–10 slow breaths is great after walking or caretaking.'),
       mk('a22', 'One quick set of squats or wall pushups', 'strength training', {
         time: ['<5min'], physical: ['active'], environment: ['inside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }),
+      }, '10–15 slow controlled reps with a 2-second lower.'),
       mk('a23', 'Structured strength training session', 'strength training', {
         time: ['~30min', 'an hour'], physical: ['active'], environment: ['inside', 'outside'],
         energy: ['stimulating'], interruptibility: ['need flow'], setup: ['change clothes', 'hobby gear'], interaction: ['output'],
-      }),
+      }, 'Warm up 3 min -> main compound lifts -> accessory -> quick stretch.'),
       mk('a24', 'Easy pace run around the neighbourhood', 'running', {
         time: ['~30min', 'an hour'], physical: ['active'], environment: ['outside'],
         energy: ['stimulating'], interruptibility: ['need flow'], setup: ['change clothes'], interaction: ['output'],
-      }),
+      }, 'Conversational pace—keep shoulders dropped and cadence light.'),
       mk('a25', 'Put on one upbeat song and dance until it ends', 'dancing', {
         time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking'],
         energy: ['zero', 'creative'], interruptibility: ['drop anytime'], setup: ['headphones', 'phone'], interaction: ['output'],
-      }),
+      }, 'Just one song—zero choreography needed.'),
       mk('a26', 'Check tonight’s moon phase & visible planets on stargazing app', 'astronomy', {
         time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'],
-      }),
+      }, 'Apps: Stellarium, SkyView, or Sky Guide.\nCheck moonrise time, Saturn/Jupiter/Mars visibility, and any ISS passes.'),
       mk('a27', 'Step outside at dusk with eyes or binoculars to spot planets/satellites', 'astronomy', {
         time: ['~30min'], physical: ['sitting', 'walking'], environment: ['outside'],
         energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['hobby gear', 'none'], interaction: ['input'],
-      }),
+      }, 'Give your eyes 10 minutes away from phone screens to adapt to the dark.'),
       mk('a28', 'Listen to a short science lecture or astronomy podcast', 'science', {
         time: ['~10min', '~30min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'],
         energy: ['light', 'stimulating'], interruptibility: ['drop anytime'], setup: ['headphones'], interaction: ['input'],
-      }),
+      }, 'Podcast ideas: BBC Inside Science, Ologies, Daniel and Jorge Explain the Universe, or The Rest Is Science.'),
       mk('a29', 'Solve one recreational maths puzzle or logic riddle', 'maths', {
         time: ['~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone', 'pen and paper'], interaction: ['output'],
-      }),
+      }, 'Sources: Brilliant daily problem, Numberphile, or a classic probability riddle.'),
       mk('a30', 'Voice-to-text a 3-sentence story or observation', 'writing', {
         time: ['<5min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'],
         energy: ['creative'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }),
+      }, 'Don’t edit while dictating—just capture the sensory detail or idea.'),
       mk('a31', 'Look up one painting/artist and read a short blurb', 'art', {
         time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'],
-      }),
+      }, 'Apps/Sites: DailyArt app or Google Arts & Culture.'),
       mk('a32', 'Read 3 pages of your current book or organize your reading shelf', 'reading', {
         time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone', 'none'], interaction: ['input'],
-      }),
+      }, '3 pages counts—most times momentum takes over if you have a few extra minutes.'),
       mk('a33', 'Send a quick voice note or photo to a friend', 'friends', {
         time: ['<5min'], physical: ['walking', 'in bed', 'sitting'], environment: ['inside', 'outside'],
         energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }),
+      }, 'Add "no rush to reply!" at the end to keep it completely low pressure.'),
       mk('a34', 'Full nature journal page with sketch, date, weather & notes', 'nature journal', {
         time: ['~30min'], physical: ['sitting'], environment: ['outside', 'inside'],
         energy: ['creative', 'deep focus'], interruptibility: ['need flow'], setup: ['pen and paper', 'hobby gear'], interaction: ['output'],
-      }),
+      }, 'Classic John Muir Laws prompt:\n• I notice...\n• I wonder...\n• It reminds me of...'),
       mk('a35', 'Take a slow 10-minute loop around the block noticing one new detail', 'walking', {
         time: ['~10min'], physical: ['walking'], environment: ['outside'],
         energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'],
-      }),
+      }, 'Pick a theme for the walk: interesting mailboxes, flowers in bloom, or shadows.'),
     ];
 
     // =========================================================================
@@ -608,6 +622,7 @@
       activeFilters: {}, // { time: Set([...]), ... }
       selectedHobby: '',
       searchQuery: '',
+      expandedActivityId: null, // Tracks which card is currently expanded to show Notes
     };
 
     function createEmptyFilters() {
@@ -673,12 +688,12 @@
         if (state.selectedHobby && act.hobby !== state.selectedHobby) {
           return false;
         }
-
-        // Text search
+        // Text search (now also searches inside notes!)
         if (q) {
           const haystack = [
             act.title,
             act.hobby,
+            act.notes || '',
             ...Object.values(act.tags || {}).flat(),
           ]
             .join(' ')
@@ -862,20 +877,42 @@
       empty.classList.add('hidden');
 
       list.forEach((act) => {
+        const isExpanded = state.expandedActivityId === act.id;
+        const hasNotes = Boolean(act.notes && act.notes.trim().length > 0);
+
         const card = document.createElement('article');
-        card.className =
-          'bg-surface border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-sm hover:border-sage/40 transition flex flex-col justify-between gap-3';
+        card.className = isExpanded
+          ? 'bg-surfaceOpen border border-terra/70 rounded-2xl p-4 sm:p-5 shadow-md transition flex flex-col justify-between gap-3 cursor-pointer'
+          : 'bg-surface border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-sm hover:border-sageBright/60 transition flex flex-col justify-between gap-3 cursor-pointer';
+
+        // Click anywhere on the card (except action buttons) to toggle Notes expansion
+        card.addEventListener('click', () => {
+          state.expandedActivityId = isExpanded ? null : act.id;
+          renderActivities();
+        });
 
         const top = document.createElement('div');
 
-        // Hobby pill + edit/delete actions
+        // Hobby pill + Notes indicator + edit/delete actions
         const headerRow = document.createElement('div');
         headerRow.className = 'flex items-start justify-between gap-2 mb-2';
 
+        const badgesLeft = document.createElement('div');
+        badgesLeft.className = 'flex items-center flex-wrap gap-1.5';
+
         const hobbyBadge = document.createElement('span');
         hobbyBadge.className =
-          'inline-flex items-center px-2.5 py-0.5 rounded-full bg-sageSoft text-sage text-[11px] font-semibold tracking-wide capitalize';
+          'inline-flex items-center px-2.5 py-0.5 rounded-full bg-sageSoft border border-sageBright/30 text-sageBright text-[11px] font-semibold tracking-wide capitalize';
         hobbyBadge.textContent = act.hobby;
+        badgesLeft.appendChild(hobbyBadge);
+
+        if (hasNotes) {
+          const noteBadge = document.createElement('span');
+          noteBadge.className =
+            'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-terraSoft border border-terra/30 text-terra text-[11px] font-medium';
+          noteBadge.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>${isExpanded ? 'Hide notes' : 'Notes'}`;
+          badgesLeft.appendChild(noteBadge);
+        }
 
         const actions = document.createElement('div');
         actions.className = 'flex items-center gap-1 shrink-0';
@@ -883,17 +920,22 @@
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.title = 'Edit idea';
-        editBtn.className = 'p-1.5 rounded-lg text-mutedInk hover:text-sage hover:bg-sand transition';
+        editBtn.className = 'p-1.5 rounded-lg text-mutedInk hover:text-sageBright hover:bg-sand transition';
         editBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`;
-        editBtn.addEventListener('click', () => openActivityModal(act));
+        editBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openActivityModal(act);
+        });
 
         const deleteBtn = document.createElement('button');
         deleteBtn.type = 'button';
         deleteBtn.title = 'Delete idea';
         deleteBtn.className = 'p-1.5 rounded-lg text-mutedInk hover:text-terra hover:bg-terraSoft transition';
         deleteBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
-        deleteBtn.addEventListener('click', () => {
+        deleteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           state.activities = state.activities.filter((a) => a.id !== act.id);
+          if (state.expandedActivityId === act.id) state.expandedActivityId = null;
           saveData();
           renderActivities();
           showToast('Idea deleted');
@@ -901,7 +943,7 @@
 
         actions.appendChild(editBtn);
         actions.appendChild(deleteBtn);
-        headerRow.appendChild(hobbyBadge);
+        headerRow.appendChild(badgesLeft);
         headerRow.appendChild(actions);
 
         const title = document.createElement('h3');
@@ -911,15 +953,37 @@
         top.appendChild(headerRow);
         top.appendChild(title);
 
+        // Expandable Notes Section
+        if (isExpanded) {
+          const notesBox = document.createElement('div');
+          notesBox.className = 'mt-3 p-3 rounded-xl bg-cream border border-borderWarm';
+          if (hasNotes) {
+            const notesLabel = document.createElement('div');
+            notesLabel.className = 'text-[10px] font-semibold uppercase tracking-wider text-terra mb-1';
+            notesLabel.textContent = 'Notes';
+            const notesText = document.createElement('p');
+            notesText.className = 'text-xs sm:text-sm text-secondaryInk whitespace-pre-line leading-relaxed';
+            notesText.textContent = act.notes;
+            notesBox.appendChild(notesLabel);
+            notesBox.appendChild(notesText);
+          } else {
+            const emptyNote = document.createElement('p');
+            emptyNote.className = 'text-xs text-mutedInk italic';
+            emptyNote.textContent = 'No notes yet. Click Edit to add podcast names, links, or tips.';
+            notesBox.appendChild(emptyNote);
+          }
+          top.appendChild(notesBox);
+        }
+
         // Compact tags row
         const tagsWrap = document.createElement('div');
-        tagsWrap.className = 'flex flex-wrap gap-1.5 pt-2 border-t border-borderWarm/60';
+        tagsWrap.className = 'flex flex-wrap gap-1.5 pt-2 border-t border-borderWarm/80';
 
         FILTER_GROUPS.forEach((g) => {
           const vals = (act.tags && act.tags[g.key]) || [];
           vals.forEach((v) => {
             const pill = document.createElement('span');
-            pill.className = 'px-2 py-0.5 rounded-md bg-sand text-mutedInk text-[11px] font-medium';
+            pill.className = 'px-2 py-0.5 rounded-md bg-sand text-secondaryInk text-[11px] font-medium';
             pill.textContent = v;
             tagsWrap.appendChild(pill);
           });
@@ -961,12 +1025,23 @@
       document.getElementById('spotlightTitle').textContent = chosen.title;
       document.getElementById('spotlightHobby').textContent = chosen.hobby;
 
+      // Show notes automatically inside spotlight if present
+      const notesWrap = document.getElementById('spotlightNotesWrap');
+      const notesEl = document.getElementById('spotlightNotes');
+      if (chosen.notes && chosen.notes.trim().length > 0) {
+        notesEl.textContent = chosen.notes;
+        notesWrap.classList.remove('hidden');
+      } else {
+        notesEl.textContent = '';
+        notesWrap.classList.add('hidden');
+      }
+
       const tagsEl = document.getElementById('spotlightTags');
       tagsEl.innerHTML = '';
       FILTER_GROUPS.forEach((g) => {
         ((chosen.tags && chosen.tags[g.key]) || []).forEach((v) => {
           const pill = document.createElement('span');
-          pill.className = 'px-2.5 py-1 rounded-full bg-sand text-charcoal text-xs font-medium';
+          pill.className = 'px-2.5 py-1 rounded-full bg-sand text-secondaryInk text-xs font-medium';
           pill.textContent = v;
           tagsEl.appendChild(pill);
         });
@@ -1030,6 +1105,7 @@
       const titleEl = document.getElementById('activityModalTitle');
       const idInput = document.getElementById('editActivityId');
       const titleInput = document.getElementById('activityTitleInput');
+      const notesInput = document.getElementById('activityNotesInput');
       const hobbySelect = document.getElementById('activityHobbySelect');
       const newHobbyInput = document.getElementById('newHobbyInput');
 
@@ -1039,6 +1115,7 @@
         titleEl.textContent = 'Edit micro-hobby idea';
         idInput.value = activityToEdit.id;
         titleInput.value = activityToEdit.title;
+        notesInput.value = activityToEdit.notes || '';
         hobbySelect.value = activityToEdit.hobby;
         formTags = createEmptyFilters();
         FILTER_GROUPS.forEach((g) => {
@@ -1048,6 +1125,7 @@
         titleEl.textContent = 'Add a micro-hobby idea';
         idInput.value = '';
         titleInput.value = '';
+        notesInput.value = '';
         formTags = createEmptyFilters();
       }
 
@@ -1152,6 +1230,7 @@
         e.preventDefault();
         const id = document.getElementById('editActivityId').value;
         const title = document.getElementById('activityTitleInput').value.trim();
+        const notes = document.getElementById('activityNotesInput').value.trim();
         const newHobbyRaw = document.getElementById('newHobbyInput').value.trim().toLowerCase();
         const selectedHobby = document.getElementById('activityHobbySelect').value;
         const hobby = newHobbyRaw || selectedHobby;
@@ -1165,7 +1244,7 @@
         if (id) {
           const idx = state.activities.findIndex((a) => a.id === id);
           if (idx !== -1) {
-            state.activities[idx] = { id, title, hobby, tags: structuredClone(formTags) };
+            state.activities[idx] = { id, title, hobby, notes, tags: structuredClone(formTags) };
           }
           showToast('Idea updated');
         } else {
@@ -1173,6 +1252,7 @@
             id: 'a-' + Date.now(),
             title,
             hobby,
+            notes,
             tags: structuredClone(formTags),
           });
           showToast('Idea added');
