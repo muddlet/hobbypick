@@ -3,62 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pocket Hobbies — Micro-Hobby Picker</title>
-  <!-- Tailwind CSS CDN -->
+  <title>Pocket Hobbies</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter & Lora (subtle editorial pairing for calm warmth) -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            cream: '#0d1117',        // Crisp deep charcoal-navy background
-            surface: '#161b22',      // Elevated card surface
-            surfaceOpen: '#1f2733',  // Highlighted surface for expanded/selected cards
-            sand: '#212833',         // Clear chip / pill background
-            borderWarm: '#30363d',   // Crisp subtle border
-            charcoal: '#f0f6fc',     // High-contrast off-white primary text
-            secondaryInk: '#c9d1d9', // Readable light gray secondary text
-            mutedInk: '#9ba6b2',     // Clear muted label gray (no dim text)
-            sage: '#2ea043',         // Clear emerald-green primary actions & selected chips
-            sageBright: '#3fb950',   // Bright emerald-green accent / active border
-            sageHover: '#3fb950',    // Emerald hover
-            sageSoft: '#162b1d',     // Soft emerald tint
-            terra: '#58a6ff',        // Crisp sky-blue secondary highlight / spotlight button
-            terraHover: '#79c0ff',   // Brighter sky-blue hover
-            terraSoft: '#13273d',    // Soft sky-blue tint
-          },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bg: '#0d1117',
+            surface: '#161b22',
+            surfaceHigh: '#1f2733',
+            borderSubtle: '#30363d',
+            ink: '#f0f6fc',
+            inkMuted: '#8b949e',
+            emeraldBtn: '#2ea043',
+            emeraldBright: '#3fb950',
+            emeraldTint: 'rgba(46, 160, 67, 0.16)',
+            skyAccent: '#58a6ff',
+            skyTint: 'rgba(88, 166, 255, 0.14)',
           },
         },
       },
     };
   </script>
+
   <style>
-    body {
+    html, body {
       background-color: #0d1117;
       color: #f0f6fc;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Smooth custom scrollbar for desktop filter sidebar */
-    .calm-scroll::-webkit-scrollbar {
+
+    /* Subtle dark scrollbars */
+    .dark-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
-    .calm-scroll::-webkit-scrollbar-track {
+    .dark-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
-    .calm-scroll::-webkit-scrollbar-thumb {
-      background: #3d4754;
+    .dark-scroll::-webkit-scrollbar-thumb {
+      background: #30363d;
       border-radius: 9999px;
     }
-    /* Hide scrollbar for horizontal preset strip on mobile while keeping scroll */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -66,89 +63,118 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+
+    /* Smooth modal pop-in */
+    @keyframes modalIn {
+      0% { opacity: 0; transform: scale(0.97) translateY(6px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-pop-in {
-      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .animate-modal {
+      animation: modalIn 0.18s ease-out forwards;
+    }
+
+    /* Smooth expandable notes transition */
+    .notes-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s ease-out, opacity 0.22s ease-out, margin-top 0.22s ease-out;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .notes-panel > div {
+      overflow: hidden;
+    }
+    .notes-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.75rem;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-borderWarm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl bg-sage text-[#f1f5f9] flex items-center justify-center shrink-0 shadow-sm">
-          <!-- Minimalist leaf/spark icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M3 12h2m14 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-bg/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emeraldTint border border-emeraldBright/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-emeraldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/>
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-charcoal leading-tight">Pocket Hobbies</h1>
-          <p class="text-[11px] sm:text-xs text-mutedInk truncate">Micro-actions matched to your moment</p>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-tight">Pocket Hobbies</h1>
+          <p class="text-[11px] sm:text-xs text-inkMuted truncate">Match your moment to a micro-action</p>
         </div>
       </div>
 
+      <!-- Header Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Mobile Filter Toggle Button -->
-        <button id="mobileFilterBtn" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderWarm bg-surface text-charcoal text-xs font-medium hover:bg-sand transition">
-          <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <!-- Live Save Status Indicator -->
+        <span id="saveStatus" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emeraldTint border border-emeraldBright/30 text-emeraldBright">
+          <span id="saveDot" class="w-1.5 h-1.5 rounded-full bg-emeraldBright"></span>
+          <span id="saveText">Saved</span>
+        </span>
+
+        <!-- Backup / Data Button -->
+        <button id="openBackupBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface border border-borderSubtle text-xs font-medium text-ink hover:bg-surfaceHigh transition">
+          <svg class="w-4 h-4 text-skyAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          <span class="hidden sm:inline">Backup / Data</span>
+        </button>
+
+        <!-- Mobile Filters Toggle -->
+        <button id="mobileFilterToggle" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface border border-borderSubtle text-xs font-medium text-ink hover:bg-surfaceHigh transition">
+          <svg class="w-4 h-4 text-emeraldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
           </svg>
           <span>Filters</span>
-          <span id="mobileFilterBadge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-sage text-white font-semibold">0</span>
+          <span id="mobileFilterCount" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emeraldBtn text-white font-bold">0</span>
         </button>
 
         <!-- Add Activity Button -->
-        <button id="openAddModalBtn" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-sage text-[#f1f5f9] text-xs sm:text-sm font-medium hover:bg-sageHover transition shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="openAddBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldBtn text-white text-xs sm:text-sm font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
-          <span class="hidden sm:inline">Add idea</span>
+          <span class="hidden sm:inline">Add Activity</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
+  <!-- Main Workspace -->
   <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1">
 
-    <!-- Top One-Tap Presets Bar -->
+    <!-- Saved Presets Bar -->
     <section class="mb-5">
       <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-mutedInk">Quick Presets</span>
-        <button id="savePresetBtn" class="text-xs font-medium text-sage hover:text-sageHover transition inline-flex items-center gap-1">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted">Saved Presets</span>
+        <button id="openSavePresetBtn" type="button" class="text-xs font-medium text-skyAccent hover:underline inline-flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
           </svg>
           Save current filters
         </button>
       </div>
-      <div id="presetsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Populated by JS -->
+      <div id="presetsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered by JS -->
       </div>
     </section>
 
-    <!-- Desktop Grid: Filter Sidebar + Results Area -->
+    <!-- Layout: Sidebar Filters + Results Grid -->
     <div class="flex flex-col lg:flex-row gap-6 items-start">
 
-      <!-- Filter Panel (Collapsible drawer on mobile, sticky sidebar on desktop) -->
-      <aside id="filterDrawer" class="hidden lg:block w-full lg:w-80 shrink-0 lg:sticky lg:top-20 z-20">
-        <div class="bg-surface border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-sm lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto calm-scroll">
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-borderWarm">
-            <h2 class="font-semibold text-sm text-charcoal flex items-center gap-2">
-              <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
-              </svg>
-              Constraint Filters
-            </h2>
+      <!-- Filters Sidebar -->
+      <aside id="filtersDrawer" class="hidden lg:block w-full lg:w-80 shrink-0 lg:sticky lg:top-20 z-20">
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-5 lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto dark-scroll">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-borderSubtle">
+            <h2 class="text-sm font-semibold text-ink">Constraint Filters</h2>
             <div class="flex items-center gap-2">
-              <button id="clearFiltersBtnSidebar" class="text-xs text-mutedInk hover:text-terra font-medium transition">Clear all</button>
-              <button id="closeMobileFilterBtn" class="lg:hidden p-1 rounded-lg text-mutedInk hover:bg-sand">
+              <button id="clearFiltersSidebar" type="button" class="text-xs font-medium text-skyAccent hover:underline">Clear all</button>
+              <button id="closeMobileFilters" type="button" class="lg:hidden p-1 rounded-lg text-inkMuted hover:bg-surfaceHigh">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -156,221 +182,261 @@
             </div>
           </div>
 
-          <!-- Hobby Dropdown inside filter sidebar -->
+          <!-- Hobby Dropdown -->
           <div class="mb-4">
-            <label for="hobbyFilterSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5">Hobby</label>
-            <select id="hobbyFilterSelect" class="w-full rounded-xl border border-borderWarm bg-cream px-3 py-2 text-xs sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage">
+            <label for="hobbyFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Hobby</label>
+            <select id="hobbyFilter" class="w-full rounded-xl bg-bg border border-borderSubtle px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emeraldBright/40 focus:border-emeraldBright">
               <option value="">All hobbies</option>
-              <!-- Populated by JS -->
             </select>
           </div>
 
           <!-- 7 Exact Filter Groups -->
-          <div id="filterGroupsContainer" class="space-y-4">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Reset to Starter List -->
-          <div class="mt-6 pt-4 border-t border-borderWarm flex items-center justify-between text-[11px] text-mutedInk">
-            <span>Saved locally in browser</span>
-            <button id="resetDataBtn" class="underline hover:text-terra transition">Reset to starter list</button>
+          <div id="sidebarFilterGroups" class="space-y-4">
+            <!-- Rendered by JS -->
           </div>
         </div>
       </aside>
 
       <!-- Main Results Column -->
       <main class="flex-1 w-full min-w-0">
-
-        <!-- Action Bar: Search + Just Pick One Button -->
-        <div class="bg-surface border border-borderWarm rounded-2xl p-3.5 sm:p-4 shadow-sm mb-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <!-- Search Input -->
+        <!-- Search & Randomizer Toolbar -->
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
           <div class="relative flex-1">
-            <svg class="w-4 h-4 text-mutedInk absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
             </svg>
             <input
               id="searchInput"
               type="text"
-              placeholder="Search ideas, hobbies, or keywords..."
-              class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal placeholder:text-mutedInk/70 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition"
+              placeholder="Search activities, hobbies, notes, or tags..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-bg border border-borderSubtle text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:ring-2 focus:ring-emeraldBright/40 focus:border-emeraldBright"
             />
-            <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mutedInk hover:text-charcoal p-1">
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-inkMuted hover:text-ink">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
               </svg>
             </button>
           </div>
 
-          <!-- Prominent "Just Pick One For Me" Button -->
-          <button
-            id="pickOneBtn"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terra text-[#0f172a] text-sm font-semibold hover:bg-terraHover transition shadow-sm shrink-0 active:scale-[0.98]"
-          >
+          <button id="pickOneBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldBtn text-white text-sm font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition shrink-0 active:scale-[0.98]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
             </svg>
             <span>Just Pick One For Me</span>
           </button>
         </div>
 
-        <!-- Match Counter & Active Filter Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
-          <p id="matchCount" class="text-sm text-mutedInk font-medium">Loading ideas...</p>
-          <button id="clearFiltersBtnTop" class="hidden text-xs font-medium text-terra hover:underline">Clear filters</button>
+        <!-- Match Count & Clear Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 mb-3">
+          <p id="resultsMeta" class="text-sm text-inkMuted font-medium">Loading...</p>
+          <button id="clearFiltersTop" type="button" class="hidden text-xs font-medium text-skyAccent hover:underline">Clear filters</button>
         </div>
 
-        <!-- Cards Grid -->
-        <div id="activitiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Populated by JS -->
+        <!-- Activity Cards Grid -->
+        <div id="activitiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Rendered by JS -->
         </div>
 
         <!-- Empty State -->
-        <div id="emptyState" class="hidden bg-surface border border-borderWarm rounded-2xl p-8 sm:p-12 text-center mt-4">
-          <div class="w-12 h-12 rounded-2xl bg-sand text-mutedInk flex items-center justify-center mx-auto mb-3">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-            </svg>
-          </div>
-          <h3 class="font-serif text-lg font-medium text-charcoal mb-1">No exact matches for that combo</h3>
-          <p class="text-sm text-mutedInk max-w-sm mx-auto mb-4">Try loosening one of your constraint filters, clearing your search, or adding a brand-new micro-action for this moment.</p>
+        <div id="emptyState" class="hidden bg-surface border border-borderSubtle rounded-2xl p-8 sm:p-12 text-center mt-2">
+          <p class="text-base font-semibold text-ink mb-1">No matching activities</p>
+          <p class="text-sm text-inkMuted max-w-sm mx-auto mb-4">Try loosening a filter, clearing your search, or adding a new micro-action for this moment.</p>
           <div class="flex items-center justify-center gap-2.5 flex-wrap">
-            <button id="emptyClearBtn" class="px-4 py-2 rounded-xl border border-borderWarm bg-cream text-sm font-medium text-charcoal hover:bg-sand transition">Clear filters</button>
-            <button id="emptyAddBtn" class="px-4 py-2 rounded-xl bg-sage text-[#f1f5f9] text-sm font-medium hover:bg-sageHover transition">Add an idea</button>
+            <button id="emptyClearBtn" type="button" class="px-4 py-2 rounded-xl bg-surfaceHigh border border-borderSubtle text-sm font-medium text-ink hover:bg-borderSubtle transition">Clear Filters</button>
+            <button id="emptyAddBtn" type="button" class="px-4 py-2 rounded-xl bg-emeraldBtn text-white text-sm font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition">Add Activity</button>
           </div>
         </div>
       </main>
     </div>
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terraSoft border border-terra/40 text-terra text-xs font-semibold mb-4">
-        <span>Your next pocket hobby</span>
-      </div>
+  </div>
 
-      <h3 id="spotlightTitle" class="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug mb-2"></h3>
+  <!-- Spotlight "Just Pick One For Me" Modal -->
+  <div id="spotlightModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-surface border border-borderSubtle rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-modal relative">
+      <button id="closeSpotlightBtn" type="button" class="absolute top-4 right-4 p-1.5 rounded-xl text-inkMuted hover:text-ink hover:bg-surfaceHigh transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
 
-      <div id="spotlightHobby" class="text-xs font-semibold uppercase tracking-wider text-sageBright mb-3"></div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldTint border border-emeraldBright/30 text-emeraldBright text-xs font-semibold mb-3">
+        Just Pick One For Me
+      </span>
 
-      <!-- Spotlight Notes Block -->
-      <div id="spotlightNotesWrap" class="hidden mb-4 p-3.5 rounded-2xl bg-cream border border-borderWarm">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-terra mb-1.5 flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-          </svg>
-          Notes
-        </div>
-        <p id="spotlightNotes" class="text-sm text-secondaryInk whitespace-pre-line leading-relaxed"></p>
+      <h3 id="spotlightTitle" class="text-xl sm:text-2xl font-bold text-ink leading-snug mb-1.5"></h3>
+      <div id="spotlightHobby" class="text-xs font-semibold uppercase tracking-wider text-skyAccent mb-4"></div>
+
+      <div id="spotlightNotesBox" class="hidden mb-4 p-3.5 rounded-2xl bg-bg border border-borderSubtle">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-skyAccent mb-1">Notes</div>
+        <p id="spotlightNotes" class="text-sm text-ink/90 whitespace-pre-line leading-relaxed"></p>
       </div>
 
       <div id="spotlightTags" class="flex flex-wrap gap-1.5 mb-6"></div>
 
       <div class="flex items-center gap-2.5">
-        <button id="pickAnotherBtn" class="flex-1 px-4 py-2.5 rounded-xl border border-borderWarm bg-cream text-charcoal text-sm font-medium hover:bg-sand transition">
-          Pick another
-        </button>
-        <button id="spotlightDoneBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-sage text-[#ffffff] text-sm font-semibold hover:bg-sageHover transition">
-          Done
-        </button>
+        <button id="pickAnotherBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-surfaceHigh border border-borderSubtle text-sm font-medium text-ink hover:bg-borderSubtle transition">Pick Another</button>
+        <button id="spotlightDoneBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-emeraldBtn text-white text-sm font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition">Done</button>
       </div>
     </div>
   </div>
 
   <!-- Add / Edit Activity Modal -->
-  <div id="activityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070d14]/70 backdrop-blur-sm">
-    <div class="bg-surface border border-borderWarm rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl animate-pop-in">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-borderWarm">
-        <h2 id="activityModalTitle" class="font-serif text-lg font-semibold text-charcoal">Add a micro-hobby idea</h2>
-        <button id="closeActivityModalX" class="p-1.5 rounded-xl text-mutedInk hover:bg-sand transition">
+  <div id="activityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-surface border border-borderSubtle rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-modal">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
+        <h2 id="activityModalTitle" class="text-lg font-bold text-ink">Add Activity</h2>
+        <button id="closeActivityX" type="button" class="p-1.5 rounded-xl text-inkMuted hover:text-ink hover:bg-surfaceHigh transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
       </div>
 
-      <form id="activityForm" class="overflow-y-auto calm-scroll px-6 py-5 space-y-5 flex-1">
-        <input type="hidden" id="editActivityId" />
+      <form id="activityForm" class="overflow-y-auto dark-scroll px-6 py-5 space-y-5 flex-1">
+        <input type="hidden" id="formActivityId" />
 
-        <!-- Title / Description -->
         <div>
-          <label for="activityTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-1.5">What's the micro-action? *</label>
+          <label for="formTitle" class="block text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Activity Title *</label>
           <input
-            id="activityTitleInput"
+            id="formTitle"
             type="text"
             required
-            placeholder="e.g., Solve just 1 cryptic crossword clue"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal placeholder:text-mutedInk focus:outline-none focus:ring-2 focus:ring-sageBright/40 focus:border-sageBright"
+            placeholder="e.g., Listen to an Italian podcast episode"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:ring-2 focus:ring-emeraldBright/40 focus:border-emeraldBright"
           />
         </div>
 
-        <!-- Notes Textarea -->
-        <div>
-          <label for="activityNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-1.5">Notes (optional)</label>
-          <textarea
-            id="activityNotesInput"
-            rows="3"
-            placeholder="Optional: podcast names, links, specific book chapters, tips..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal placeholder:text-mutedInk focus:outline-none focus:ring-2 focus:ring-terra/40 focus:border-terra resize-y"
-          ></textarea>
-        </div>
-
-        <!-- Hobby Selection + Add New Hobby -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="activityHobbySelect" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-1.5">Hobby *</label>
-            <select
-              id="activityHobbySelect"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage"
-            >
-              <!-- Populated by JS -->
-            </select>
+            <label for="formHobbySelect" class="block text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Hobby *</label>
+            <select id="formHobbySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emeraldBright/40 focus:border-emeraldBright"></select>
           </div>
           <div>
-            <label for="newHobbyInput" class="block text-xs font-semibold uppercase tracking-wider text-mutedInk mb-1.5">Or create a new hobby</label>
+            <label for="formNewHobby" class="block text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Or new hobby</label>
             <input
-              id="newHobbyInput"
+              id="formNewHobby"
               type="text"
-              placeholder="e.g., calligraphy"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage"
+              placeholder="e.g., origami"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:ring-2 focus:ring-emeraldBright/40 focus:border-emeraldBright"
             />
           </div>
         </div>
 
-        <!-- Selectable tag chips for all 7 filter groups -->
-        <div id="formFilterGroups" class="space-y-4 pt-2 border-t border-borderWarm">
-          <!-- Populated by JS -->
+        <div>
+          <label for="formNotes" class="block text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5">Notes (optional)</label>
+          <textarea
+            id="formNotes"
+            rows="3"
+            placeholder="Podcast names, book pages, links, or quick prompts..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:ring-2 focus:ring-skyAccent/40 focus:border-skyAccent resize-y"
+          ></textarea>
+        </div>
+
+        <div id="formTagGroups" class="space-y-4 pt-3 border-t border-borderSubtle">
+          <!-- Rendered by JS -->
         </div>
       </form>
 
-      <div class="px-6 py-4 border-t border-borderWarm flex items-center justify-end gap-2.5 bg-cream/60 rounded-b-3xl">
-        <button type="button" id="cancelActivityBtn" class="px-4 py-2 rounded-xl border border-borderWarm bg-surface text-sm font-medium text-charcoal hover:bg-sand transition">Cancel</button>
-        <button type="submit" form="activityForm" class="px-5 py-2 rounded-xl bg-sage text-[#f1f5f9] text-sm font-semibold hover:bg-sageHover transition shadow-sm">Save idea</button>
+      <div class="px-6 py-4 border-t border-borderSubtle flex items-center justify-end gap-2.5 bg-bg/50 rounded-b-3xl">
+        <button id="cancelActivityBtn" type="button" class="px-4 py-2 rounded-xl bg-surfaceHigh border border-borderSubtle text-sm font-medium text-ink hover:bg-borderSubtle transition">Cancel</button>
+        <button type="submit" form="activityForm" class="px-5 py-2 rounded-xl bg-emeraldBtn text-white text-sm font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition">Save Activity</button>
       </div>
     </div>
   </div>
 
   <!-- Save Preset Modal -->
-  <div id="presetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070d14]/70 backdrop-blur-sm">
-    <div class="bg-surface border border-borderWarm rounded-3xl max-w-sm w-full p-6 shadow-xl animate-pop-in">
-      <h3 class="font-serif text-lg font-semibold text-charcoal mb-1">Save current filters</h3>
-      <p class="text-xs text-mutedInk mb-4">Give this filter combo a short name for one-tap access later.</p>
+  <div id="presetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-surface border border-borderSubtle rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-modal">
+      <h3 class="text-lg font-bold text-ink mb-1">Save Preset</h3>
+      <p class="text-xs text-inkMuted mb-4">Name this filter combination for one-tap access.</p>
       <input
         id="presetNameInput"
         type="text"
-        placeholder="e.g., Sunday morning coffee"
-        class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage mb-4"
+        placeholder="e.g., Cozy evening tea"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:ring-2 focus:ring-emeraldBright/40 focus:border-emeraldBright mb-4"
       />
       <div class="flex items-center justify-end gap-2">
-        <button id="cancelPresetBtn" class="px-4 py-2 rounded-xl border border-borderWarm text-sm font-medium text-charcoal hover:bg-sand transition">Cancel</button>
-        <button id="confirmPresetBtn" class="px-4 py-2 rounded-xl bg-sage text-[#f1f5f9] text-sm font-semibold hover:bg-sageHover transition">Save preset</button>
+        <button id="cancelPresetBtn" type="button" class="px-4 py-2 rounded-xl bg-surfaceHigh border border-borderSubtle text-sm font-medium text-ink hover:bg-borderSubtle transition">Cancel</button>
+        <button id="confirmPresetBtn" type="button" class="px-4 py-2 rounded-xl bg-emeraldBtn text-white text-sm font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition">Save</button>
       </div>
     </div>
   </div>
 
-  <!-- Subtle Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-sand border border-borderWarm text-charcoal text-xs font-medium shadow-lg animate-pop-in">
+  <!-- Backup / Data Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-surface border border-borderSubtle rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl animate-modal">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
+        <div>
+          <h3 class="text-lg font-bold text-ink">Backup &amp; Data</h3>
+          <p id="backupSubtitle" class="text-xs text-inkMuted">Export, import, or reset your library.</p>
+        </div>
+        <button id="closeBackupX" type="button" class="p-1.5 rounded-xl text-inkMuted hover:text-ink hover:bg-surfaceHigh transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto dark-scroll px-6 py-5 space-y-4 flex-1">
+        <!-- Export -->
+        <div class="p-4 rounded-2xl bg-bg border border-borderSubtle space-y-3">
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-emeraldBright">Export JSON</h4>
+            <p class="text-xs text-inkMuted mt-0.5">Download a file or copy your complete library to the clipboard.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="downloadJsonBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emeraldBtn text-white text-xs font-semibold hover:bg-emeraldBright hover:text-[#0d1117] transition">Download JSON</button>
+            <button id="copyJsonBtn" type="button" class="px-3.5 py-2 rounded-xl bg-surfaceHigh border border-borderSubtle text-xs font-medium text-ink hover:bg-borderSubtle transition">Copy JSON</button>
+          </div>
+        </div>
+
+        <!-- Import -->
+        <div class="p-4 rounded-2xl bg-bg border border-borderSubtle space-y-3">
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-skyAccent">Import JSON</h4>
+            <p class="text-xs text-inkMuted mt-0.5">Choose a backup file or paste JSON below to restore your data.</p>
+          </div>
+          <input id="importFileInput" type="file" accept=".json,application/json" class="block w-full text-xs text-inkMuted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-surfaceHigh file:text-ink hover:file:bg-borderSubtle cursor-pointer" />
+          <textarea
+            id="importJsonInput"
+            rows="4"
+            placeholder='{"activities": [...], "hobbies": [...], "presets": [...]}'
+            class="w-full px-3 py-2 rounded-xl bg-surface border border-borderSubtle text-xs text-ink font-mono focus:outline-none focus:ring-2 focus:ring-skyAccent/40 focus:border-skyAccent resize-y"
+          ></textarea>
+          <button id="importJsonBtn" type="button" class="px-3.5 py-2 rounded-xl bg-skyAccent text-[#0d1117] text-xs font-semibold hover:bg-[#79c0ff] transition">Import &amp; Save</button>
+        </div>
+
+        <!-- Reset -->
+        <div class="p-4 rounded-2xl bg-bg border border-borderSubtle space-y-3">
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#f87171]">Reset to Starter List</h4>
+            <p class="text-xs text-inkMuted mt-0.5">Replace current data with the original pre-loaded hobbies and micro-actions.</p>
+          </div>
+          <div id="resetBtnWrap">
+            <button id="requestResetBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[#f87171]/40 text-[#f87171] text-xs font-medium hover:bg-[#f87171]/10 transition">Reset Library</button>
+          </div>
+          <div id="resetConfirmWrap" class="hidden flex items-center gap-2 flex-wrap">
+            <span class="text-xs text-ink">Are you sure?</span>
+            <button id="confirmResetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#da3633] text-white text-xs font-semibold hover:bg-[#f85149] transition">Yes, reset</button>
+            <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-surfaceHigh border border-borderSubtle text-xs font-medium text-ink hover:bg-borderSubtle transition">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-borderSubtle flex items-center justify-end bg-bg/50 rounded-b-3xl">
+        <button id="closeBackupBtn" type="button" class="px-4 py-2 rounded-xl bg-surfaceHigh border border-borderSubtle text-xs font-medium text-ink hover:bg-borderSubtle transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-surfaceHigh border border-borderSubtle text-ink text-xs font-medium shadow-xl animate-modal">
     Saved
   </div>
 
   <script>
     // =========================================================================
-    // 1. FILTER DEFINITIONS (Exact 7 groups requested)
+    // 1. FILTER DEFINITIONS (EXACT 7 GROUPS)
     // =========================================================================
     const FILTER_GROUPS = [
       { key: 'time', label: 'Time available', options: ['<5min', '~10min', '~30min', 'an hour'] },
@@ -383,332 +449,432 @@
     ];
 
     const STARTER_HOBBIES = [
-      'astronomy',
-      'science',
-      'art',
-      'plants',
-      'running',
-      'reading',
-      'writing',
-      'strength training',
-      'drawing',
-      'walking',
-      'birdwatching',
-      'italian language learning',
-      'stretching',
-      'friends',
-      'dancing',
-      'drink tea',
-      'maths',
-      'cryptic crosswords',
-      'learn to whistle',
-      'piano',
-      'family video making',
-      'yoga',
-      'colouring in',
-      'learn chess',
-      'poetry',
-      'nature journal',
-      'crochet',
-      'puzzles, trivia, and word games',
+      'astronomy', 'science', 'art', 'plants', 'running', 'reading', 'writing',
+      'strength training', 'drawing', 'walking', 'birdwatching',
+      'italian language learning', 'stretching', 'friends', 'dancing',
+      'drink tea', 'maths', 'cryptic crosswords', 'learn to whistle',
+      'piano', 'family video making', 'yoga', 'colouring in', 'learn chess',
+      'poetry', 'nature journal', 'crochet', 'puzzles/trivia/word games'
     ];
 
     const STARTER_PRESETS = [
       {
-        id: 'preset-nap-silent',
-        name: 'Nap-trapped & silent',
-        filters: {
-          physical: ['silent'],
-          environment: ['nap-trapped'],
-          setup: ['phone', 'none'],
-          interruptibility: ['drop anytime'],
-        },
+        id: 'p-nap-trapped',
+        name: 'Nap-trapped scroll replacement',
+        filters: { physical: ['in bed', 'silent'], environment: ['nap-trapped'], setup: ['phone'] },
       },
       {
-        id: 'preset-kettle',
-        name: '10-min kettle break',
-        filters: {
-          time: ['<5min', '~10min'],
-          environment: ['inside'],
-          interruptibility: ['drop anytime'],
-        },
+        id: 'p-walking-listen',
+        name: 'Walking & listening',
+        filters: { physical: ['walking'], setup: ['headphones'] },
       },
       {
-        id: 'preset-walk-listen',
-        name: 'Walk & listen',
-        filters: {
-          physical: ['walking'],
-          environment: ['outside'],
-          setup: ['headphones'],
-          interaction: ['input'],
-        },
-      },
-      {
-        id: 'preset-hot-inside',
+        id: 'p-hot-inside',
         name: 'Hot afternoon inside',
-        filters: {
-          environment: ['inside', 'hot'],
-          physical: ['sitting', 'in bed'],
-        },
+        filters: { environment: ['inside', 'hot'], energy: ['zero', 'light'] },
       },
       {
-        id: 'preset-bed-swap',
-        name: 'In bed scroll swap',
-        filters: {
-          physical: ['in bed'],
-          setup: ['phone'],
-          energy: ['light', 'stimulating'],
-        },
+        id: 'p-kettle',
+        name: '10-min kettle break',
+        filters: { time: ['<5min', '~10min'], environment: ['inside'], interruptibility: ['drop anytime'] },
       },
     ];
-
-    // Helper to create starter activities cleanly
-    function mk(id, title, hobby, tags, notes = '') {
-      return { id, title, hobby, tags, notes };
-    }
 
     const STARTER_ACTIVITIES = [
-      mk('a1', 'Listen to a 10-min Italian podcast episode', 'italian language learning', {
-        time: ['~10min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['headphones'], interaction: ['input'],
-      }, '• Coffee Break Italian (Season 1/2)\n• News in Slow Italian\n• Stories in Slow Italian\n• Italiano Bello'),
-      mk('a2', 'Mentally name 10 things you see around you in Italian', 'italian language learning', {
-        time: ['<5min'], physical: ['walking'], environment: ['outside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, 'Try to include the article (il, la, lo, un, una) and one adjective for each noun.'),
-      mk('a3', 'Do 3 quick Italian flashcards', 'italian language learning', {
-        time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'],
-      }, 'Say the English -> Italian translation in your head before flipping.'),
-      mk('a4', 'Pause 60 seconds and count distinct bird calls', 'birdwatching', {
-        time: ['<5min'], physical: ['walking', 'sitting', 'silent'], environment: ['outside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'],
-      }, 'Listen for: pitch (high/low), rhythm (steady vs. trill), and direction.\nUse Merlin Bird ID Sound ID if you want to confirm a mystery call.'),
-      mk('a5', 'Solve just 1 cryptic crossword clue', 'cryptic crosswords', {
-        time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['phone', 'pen and paper'], interaction: ['output'],
-      }, 'Quick sources: The Guardian Quick Cryptic, Minute Cryptic (daily 1-clue app/site).\nRemember: definition is almost always at the very start or very end of the clue.'),
-      mk('a6', 'Do 3–5 daily chess tactic puzzles', 'learn chess', {
-        time: ['~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'],
-      }, 'Use Lichess or Chess.com puzzles.\nBefore moving: check Checks, Captures, and Threats (CCT).'),
-      mk('a7', 'Play a daily quick word game (Wordle / Connections)', 'puzzles, trivia, and word games', {
-        time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }, 'Rotation: Wordle, NYT Connections, Strands, or a 5-question trivia quiz.'),
-      mk('a8', 'Favourite 3 good clips from the past week’s camera roll', 'family video making', {
-        time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['zero'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }, 'Tap the heart icon on any funny, sweet, or candid moments so editing a reel later takes 5 minutes instead of an hour.'),
-      mk('a9', 'Stitch a 60-second highlight reel from favourited clips', 'family video making', {
-        time: ['~30min'], physical: ['sitting'], environment: ['inside'],
-        energy: ['creative'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'],
-      }, 'Apps: CapCut, iMovie, or Google Photos Highlight Video.\nKeep clips 2–4 seconds each for nice pacing.'),
-      mk('a10', 'Boil the kettle and read 1 poem while tea steeps', 'poetry', {
-        time: ['<5min'], physical: ['sitting'], environment: ['inside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['pen and paper', 'none'], interaction: ['input'],
-      }, 'Sources: Poetry Foundation Poem of the Day, Mary Oliver, Wisława Szymborska, or Seamus Heaney.'),
-      mk('a11', 'Brew a favourite loose-leaf tea and sit without screens until half finished', 'drink tea', {
-        time: ['<5min', '~10min'], physical: ['sitting', 'silent'], environment: ['inside'],
-        energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'],
-      }, 'Leave phone in another room until the mug is half empty.'),
-      mk('a12', 'Memorize one short poem stanza to your footsteps', 'poetry', {
-        time: ['~10min'], physical: ['walking'], environment: ['outside'],
-        energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, 'Start with a 4-line stanza and repeat it once per block.'),
-      mk('a13', 'Practice sustaining a clear whistle note or simple scale', 'learn to whistle', {
-        time: ['<5min'], physical: ['walking'], environment: ['outside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, 'Keep lips relaxed and tongue tip gently anchored near the lower front teeth.'),
-      mk('a14', '5-minute contour drawing of a single leaf or houseplant', 'drawing', {
-        time: ['<5min', '~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'outside'],
-        energy: ['creative'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'],
-      }, 'Blind contour: look only at the leaf and keep the pen moving slowly without lifting it.'),
-      mk('a15', 'Fill in one single section or colour swatch', 'colouring in', {
-        time: ['~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'hot'],
-        energy: ['zero', 'creative'], interruptibility: ['drop anytime'], setup: ['hobby gear'], interaction: ['output'],
-      }, 'Test a 3-colour palette on a scrap edge first.'),
-      mk('a16', 'Complete one row or granny square round', 'crochet', {
-        time: ['~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'],
-      }, 'Pop a stitch marker in your live loop before setting it down.'),
-      mk('a17', 'Inspect 2–3 houseplants and wipe dust off one large leaf', 'plants', {
-        time: ['<5min'], physical: ['active', 'sitting'], environment: ['inside', 'caretaking'],
-        energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, 'Check top inch of soil for dryness and look underneath leaves for pests or new growth.'),
-      mk('a18', 'Play one single scale with both hands on piano', 'piano', {
-        time: ['<5min'], physical: ['sitting'], environment: ['inside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['hobby gear'], interaction: ['output'],
-      }, 'Play slowly with relaxed wrists—aim for even volume between every finger.'),
-      mk('a19', 'Practice 4 bars of a piano piece you are learning', 'piano', {
-        time: ['~10min'], physical: ['sitting'], environment: ['inside'],
-        energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'],
-      }, 'Loop just the hardest transition 5 times slowly, then 2 times at tempo.'),
-      mk('a20', '2-minute neck, shoulder & upper back stretch', 'stretching', {
-        time: ['<5min'], physical: ['active', 'sitting'], environment: ['inside', 'outside'],
-        energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, 'Slow chin tucks, shoulder rolls, and clasped-hand chest opener.'),
-      mk('a21', 'Hold one restorative yoga pose (child’s pose or legs up the wall)', 'yoga', {
-        time: ['~10min'], physical: ['sitting', 'in bed', 'silent'], environment: ['inside', 'hot'],
-        energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, 'Legs up the wall (Viparita Karani) for 5–10 slow breaths is great after walking or caretaking.'),
-      mk('a22', 'One quick set of squats or wall pushups', 'strength training', {
-        time: ['<5min'], physical: ['active'], environment: ['inside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'],
-      }, '10–15 slow controlled reps with a 2-second lower.'),
-      mk('a23', 'Structured strength training session', 'strength training', {
-        time: ['~30min', 'an hour'], physical: ['active'], environment: ['inside', 'outside'],
-        energy: ['stimulating'], interruptibility: ['need flow'], setup: ['change clothes', 'hobby gear'], interaction: ['output'],
-      }, 'Warm up 3 min -> main compound lifts -> accessory -> quick stretch.'),
-      mk('a24', 'Easy pace run around the neighbourhood', 'running', {
-        time: ['~30min', 'an hour'], physical: ['active'], environment: ['outside'],
-        energy: ['stimulating'], interruptibility: ['need flow'], setup: ['change clothes'], interaction: ['output'],
-      }, 'Conversational pace—keep shoulders dropped and cadence light.'),
-      mk('a25', 'Put on one upbeat song and dance until it ends', 'dancing', {
-        time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking'],
-        energy: ['zero', 'creative'], interruptibility: ['drop anytime'], setup: ['headphones', 'phone'], interaction: ['output'],
-      }, 'Just one song—zero choreography needed.'),
-      mk('a26', 'Check tonight’s moon phase & visible planets on stargazing app', 'astronomy', {
-        time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'],
-      }, 'Apps: Stellarium, SkyView, or Sky Guide.\nCheck moonrise time, Saturn/Jupiter/Mars visibility, and any ISS passes.'),
-      mk('a27', 'Step outside at dusk with eyes or binoculars to spot planets/satellites', 'astronomy', {
-        time: ['~30min'], physical: ['sitting', 'walking'], environment: ['outside'],
-        energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['hobby gear', 'none'], interaction: ['input'],
-      }, 'Give your eyes 10 minutes away from phone screens to adapt to the dark.'),
-      mk('a28', 'Listen to a short science lecture or astronomy podcast', 'science', {
-        time: ['~10min', '~30min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'],
-        energy: ['light', 'stimulating'], interruptibility: ['drop anytime'], setup: ['headphones'], interaction: ['input'],
-      }, 'Podcast ideas: BBC Inside Science, Ologies, Daniel and Jorge Explain the Universe, or The Rest Is Science.'),
-      mk('a29', 'Solve one recreational maths puzzle or logic riddle', 'maths', {
-        time: ['~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone', 'pen and paper'], interaction: ['output'],
-      }, 'Sources: Brilliant daily problem, Numberphile, or a classic probability riddle.'),
-      mk('a30', 'Voice-to-text a 3-sentence story or observation', 'writing', {
-        time: ['<5min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'],
-        energy: ['creative'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }, 'Don’t edit while dictating—just capture the sensory detail or idea.'),
-      mk('a31', 'Look up one painting/artist and read a short blurb', 'art', {
-        time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'],
-      }, 'Apps/Sites: DailyArt app or Google Arts & Culture.'),
-      mk('a32', 'Read 3 pages of your current book or organize your reading shelf', 'reading', {
-        time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone', 'none'], interaction: ['input'],
-      }, '3 pages counts—most times momentum takes over if you have a few extra minutes.'),
-      mk('a33', 'Send a quick voice note or photo to a friend', 'friends', {
-        time: ['<5min'], physical: ['walking', 'in bed', 'sitting'], environment: ['inside', 'outside'],
-        energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'],
-      }, 'Add "no rush to reply!" at the end to keep it completely low pressure.'),
-      mk('a34', 'Full nature journal page with sketch, date, weather & notes', 'nature journal', {
-        time: ['~30min'], physical: ['sitting'], environment: ['outside', 'inside'],
-        energy: ['creative', 'deep focus'], interruptibility: ['need flow'], setup: ['pen and paper', 'hobby gear'], interaction: ['output'],
-      }, 'Classic John Muir Laws prompt:\n• I notice...\n• I wonder...\n• It reminds me of...'),
-      mk('a35', 'Take a slow 10-minute loop around the block noticing one new detail', 'walking', {
-        time: ['~10min'], physical: ['walking'], environment: ['outside'],
-        energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'],
-      }, 'Pick a theme for the walk: interesting mailboxes, flowers in bloom, or shadows.'),
+      {
+        id: 'a-1',
+        title: 'Listen to an Italian podcast episode',
+        hobby: 'italian language learning',
+        notes: 'Good picks:\n• Coffee Break Italian (structured lessons)\n• Stories in Slow Italian\n• News in Slow Italian\n• Podcast Italiano (intermediate)',
+        tags: { time: ['~10min', '~30min'], physical: ['walking', 'in bed', 'sitting'], environment: ['inside', 'outside', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['drop anytime'], setup: ['phone', 'headphones'], interaction: ['input'] },
+      },
+      {
+        id: 'a-2',
+        title: 'Name 10 things you see around you in Italian',
+        hobby: 'italian language learning',
+        notes: 'Example: albero (tree), nuvola (cloud), finestra (window), uccello (bird), strada (street). Say them out loud softly or in your head.',
+        tags: { time: ['<5min'], physical: ['walking', 'sitting', 'silent'], environment: ['inside', 'outside', 'caretaking'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] },
+      },
+      {
+        id: 'a-3',
+        title: 'Solve just 1 clue from a cryptic crossword',
+        hobby: 'cryptic crosswords',
+        notes: 'Checklist if stuck:\n1. Find the definition (usually first or last word).\n2. Spot the indicator (anagram, hidden word, reversal, homophone).\n3. Count letters and verify.',
+        tags: { time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['drop anytime', 'checkpoints'], setup: ['phone', 'pen and paper'], interaction: ['input', 'output'] },
+      },
+      {
+        id: 'a-4',
+        title: 'Do 3–5 daily chess tactic puzzles',
+        hobby: 'learn chess',
+        notes: 'Check checks, captures, and threats (CCT) before making a move. Lichess puzzles are free and ad-free.',
+        tags: { time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'] },
+      },
+      {
+        id: 'a-5',
+        title: 'Check tonight’s moon phase and visible planets',
+        hobby: 'astronomy',
+        notes: 'Open Stellarium or Sky Guide to see what rises after sunset and whether Jupiter, Saturn, or Venus are visible.',
+        tags: { time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] },
+      },
+      {
+        id: 'a-6',
+        title: 'Step outside to spot 1 constellation or satellite',
+        hobby: 'astronomy',
+        notes: 'Look for the Southern Cross or Orion depending on season. Give your eyes 2 minutes to adjust away from bright screens.',
+        tags: { time: ['~10min'], physical: ['sitting', 'walking', 'silent'], environment: ['outside'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none', 'phone'], interaction: ['input'] },
+      },
+      {
+        id: 'a-7',
+        title: 'Pause for 60 seconds and count distinct bird calls',
+        hobby: 'birdwatching',
+        notes: 'Listen by layer: close bushes, mid-height trees, high canopy/sky. Try noticing rhythm and pitch.',
+        tags: { time: ['<5min'], physical: ['walking', 'sitting', 'silent'], environment: ['outside', 'caretaking'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'] },
+      },
+      {
+        id: 'a-8',
+        title: 'Listen to a short science podcast or audio essay',
+        hobby: 'science',
+        notes: 'Suggestions:\n• Ologies (pick an episode by topic)\n• Short Wave\n• Science Vs',
+        tags: { time: ['~10min', '~30min'], physical: ['walking', 'sitting', 'in bed'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['drop anytime'], setup: ['phone', 'headphones'], interaction: ['input'] },
+      },
+      {
+        id: 'a-9',
+        title: 'Browse one famous painting and read its backstory',
+        hobby: 'art',
+        notes: 'Try Google Arts & Culture daily feature or Wikimedia Commons. Notice how the artist guides your eye with light.',
+        tags: { time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped', 'hot'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] },
+      },
+      {
+        id: 'a-10',
+        title: 'Check 3 houseplants for dry soil or new growth',
+        hobby: 'plants',
+        notes: 'Finger-test the top 2–3 cm of soil before watering. Wipe dust off one broad leaf while you’re there.',
+        tags: { time: ['<5min', '~10min'], physical: ['walking', 'sitting'], environment: ['inside', 'outside'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] },
+      },
+      {
+        id: 'a-11',
+        title: 'Easy 20–30 minute run around the block',
+        hobby: 'running',
+        notes: 'No pace target—conversational effort only. Focus on relaxing shoulders and jaw.',
+        tags: { time: ['~30min'], physical: ['active'], environment: ['outside'], energy: ['light'], interruptibility: ['need flow'], setup: ['change clothes'], interaction: ['output'] },
+      },
+      {
+        id: 'a-12',
+        title: 'Read 3 pages of your current book',
+        hobby: 'reading',
+        notes: 'Tiny goal removes friction—you can always stop after page 3 or keep going if hooked.',
+        tags: { time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime', 'checkpoints'], setup: ['hobby gear', 'phone'], interaction: ['input'] },
+      },
+      {
+        id: 'a-13',
+        title: 'Voice-dictate a 3-sentence observation or story idea',
+        hobby: 'writing',
+        notes: 'Capture one sensory detail, a funny phrase you heard, or a single thought you don’t want to forget.',
+        tags: { time: ['<5min'], physical: ['walking', 'sitting'], environment: ['inside', 'outside', 'caretaking'], energy: ['creative'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] },
+      },
+      {
+        id: 'a-14',
+        title: 'Do 1 quick set of squats or wall pushups',
+        hobby: 'strength training',
+        notes: 'Aim for 10–15 slow, controlled reps. Counts as a win even if you only do one set.',
+        tags: { time: ['<5min'], physical: ['active'], environment: ['inside'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] },
+      },
+      {
+        id: 'a-15',
+        title: '5-minute blind contour sketch of a nearby object',
+        hobby: 'drawing',
+        notes: 'Look only at the object (a mug, leaf, or hand), keep your pen on the paper, and embrace the wonky lines.',
+        tags: { time: ['<5min', '~10min'], physical: ['sitting', 'silent'], environment: ['inside', 'outside'], energy: ['creative', 'light'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'] },
+      },
+      {
+        id: 'a-16',
+        title: 'Short walk around the block with no phone goal',
+        hobby: 'walking',
+        notes: 'Notice 3 colours, 2 sounds, and the temperature on your face.',
+        tags: { time: ['~10min', '~30min'], physical: ['walking'], environment: ['outside'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'] },
+      },
+      {
+        id: 'a-17',
+        title: '2-minute neck, shoulder, and chest stretch',
+        hobby: 'stretching',
+        notes: 'Roll shoulders back 5×, gentle ear-to-shoulder hold 20s each side, open arms wide to undo slouching.',
+        tags: { time: ['<5min'], physical: ['active', 'sitting', 'silent'], environment: ['inside', 'outside'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] },
+      },
+      {
+        id: 'a-18',
+        title: 'Send a quick voice note or photo to a friend',
+        hobby: 'friends',
+        notes: 'No need for a huge catch-up: “Saw this and thought of you, no need to reply!”',
+        tags: { time: ['<5min'], physical: ['in bed', 'sitting', 'walking'], environment: ['inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] },
+      },
+      {
+        id: 'a-19',
+        title: 'Put on 1 upbeat song and dance until it ends',
+        hobby: 'dancing',
+        notes: 'Instant mood shift. Bonus points if it makes the kids laugh too.',
+        tags: { time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] },
+      },
+      {
+        id: 'a-20',
+        title: 'Brew a proper cup of tea and drink it slowly',
+        hobby: 'drink tea',
+        notes: 'While the kettle boils, take 3 deep breaths and pick one poem or gaze out the window.',
+        tags: { time: ['<5min', '~10min'], physical: ['sitting', 'silent'], environment: ['inside'], energy: ['zero'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['input'] },
+      },
+      {
+        id: 'a-21',
+        title: 'Solve a recreational maths riddle or logic puzzle',
+        hobby: 'maths',
+        notes: 'Try mental multiplication tricks or a quick Numberphile / Brilliant daily puzzle.',
+        tags: { time: ['~10min'], physical: ['sitting', 'in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['stimulating', 'deep focus'], interruptibility: ['checkpoints'], setup: ['phone', 'pen and paper'], interaction: ['output'] },
+      },
+      {
+        id: 'a-22',
+        title: 'Practice holding one clear whistle note or simple scale',
+        hobby: 'learn to whistle',
+        notes: 'Keep lips relaxed (like saying “ooo”), blow gently rather than hard, and experiment with tongue tip height.',
+        tags: { time: ['<5min'], physical: ['walking', 'sitting'], environment: ['outside', 'inside'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] },
+      },
+      {
+        id: 'a-23',
+        title: 'Play 1 scale hands together or polish 4 bars',
+        hobby: 'piano',
+        notes: 'Slow tempo with relaxed wrists beats rushing through a whole piece.',
+        tags: { time: ['~10min'], physical: ['sitting'], environment: ['inside'], energy: ['stimulating', 'deep focus'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] },
+      },
+      {
+        id: 'a-24',
+        title: 'Favourite 3 great clips and delete 5 blurry duplicates',
+        hobby: 'family video making',
+        notes: 'Future-you will love having the best moments already starred when it’s time to make a monthly reel.',
+        tags: { time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] },
+      },
+      {
+        id: 'a-25',
+        title: 'Edit a 60-second highlight reel from starred clips',
+        hobby: 'family video making',
+        notes: 'Pick one simple track, keep cuts 2–4 seconds long, and leave in natural laughter where you can.',
+        tags: { time: ['~30min', 'an hour'], physical: ['sitting'], environment: ['inside', 'hot'], energy: ['creative', 'deep focus'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output'] },
+      },
+      {
+        id: 'a-26',
+        title: 'Hold 1 restorative yoga pose for 3 minutes',
+        hobby: 'yoga',
+        notes: 'Try legs-up-the-wall, child’s pose, or reclined butterfly. Focus on longer exhales than inhales.',
+        tags: { time: ['<5min', '~10min'], physical: ['active', 'in bed', 'silent'], environment: ['inside'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] },
+      },
+      {
+        id: 'a-27',
+        title: 'Colour in just one small section or colour swatch',
+        hobby: 'colouring in',
+        notes: 'Pick 3 harmonious pencils/markers before you start so you don’t overthink colours.',
+        tags: { time: ['~10min', '~30min'], physical: ['sitting', 'silent'], environment: ['inside', 'hot'], energy: ['zero', 'creative'], interruptibility: ['drop anytime'], setup: ['hobby gear'], interaction: ['output'] },
+      },
+      {
+        id: 'a-28',
+        title: 'Read one poem and pick your favourite line',
+        hobby: 'poetry',
+        notes: 'Sites like Poetry Foundation or Poem-a-Day are great for finding one short piece in bed.',
+        tags: { time: ['<5min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['light', 'creative'], interruptibility: ['drop anytime'], setup: ['phone', 'hobby gear'], interaction: ['input'] },
+      },
+      {
+        id: 'a-29',
+        title: 'Jot date, weather, and 1 nature observation',
+        hobby: 'nature journal',
+        notes: 'Use the 3-word prompt: “I notice, I wonder, it reminds me of…” Add a tiny doodle if you have time.',
+        tags: { time: ['~10min'], physical: ['sitting', 'silent'], environment: ['outside', 'inside'], energy: ['light', 'creative'], interruptibility: ['checkpoints'], setup: ['pen and paper'], interaction: ['output'] },
+      },
+      {
+        id: 'a-30',
+        title: 'Crochet 1 single row or granny square round',
+        hobby: 'crochet',
+        notes: 'Put a stitch marker on your active loop when stopping so picking it up later is effortless.',
+        tags: { time: ['~10min', '~30min'], physical: ['sitting', 'silent'], environment: ['inside', 'hot'], energy: ['zero', 'light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] },
+      },
+      {
+        id: 'a-31',
+        title: 'Play a quick daily word game or 5-question trivia round',
+        hobby: 'puzzles/trivia/word games',
+        notes: 'Wordle, Connections, Spelling Bee, or a quick pub-style trivia quiz.',
+        tags: { time: ['<5min', '~10min'], physical: ['in bed', 'sitting', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['input', 'output'] },
+      },
     ];
 
     // =========================================================================
-    // 2. STATE & LOCALSTORAGE PERSISTENCE
+    // 2. APPLICATION STATE & STORAGE
     // =========================================================================
-    const STORAGE_KEY = 'pocket_hobbies_v1';
+    const LOCAL_KEY = 'pocket_hobbies_clean_v1';
 
-    let state = {
+    const state = {
       activities: [],
       hobbies: [],
       presets: [],
-      activeFilters: {}, // { time: Set([...]), ... }
+      activeFilters: createEmptyFilters(),
       selectedHobby: '',
       searchQuery: '',
-      expandedActivityId: null, // Tracks which card is currently expanded to show Notes
+      expandedId: null,
+      pendingDeleteId: null,
     };
 
+    const cloud = {
+      ready: false,
+      docRef: null,
+      setDoc: null,
+    };
+
+    let formTags = createEmptyFilters();
+    let lastSpotlightId = null;
+    let toastTimer = null;
+
     function createEmptyFilters() {
-      const f = {};
-      FILTER_GROUPS.forEach((g) => (f[g.key] = []));
-      return f;
+      const obj = {};
+      FILTER_GROUPS.forEach((g) => (obj[g.key] = []));
+      return obj;
     }
 
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.activities = Array.isArray(parsed.activities) ? parsed.activities : structuredClone(STARTER_ACTIVITIES);
-          state.hobbies = Array.isArray(parsed.hobbies) ? parsed.hobbies : [...STARTER_HOBBIES];
-          state.presets = Array.isArray(parsed.presets) ? parsed.presets : structuredClone(STARTER_PRESETS);
-        } else {
-          resetToStarterData(false);
+    function clone(val) {
+      return JSON.parse(JSON.stringify(val));
+    }
+
+    function setSaveStatus(status, label) {
+      const badge = document.getElementById('saveStatus');
+      const dot = document.getElementById('saveDot');
+      const text = document.getElementById('saveText');
+      const sub = document.getElementById('backupSubtitle');
+      if (!badge || !dot || !text) return;
+
+      text.textContent = label;
+      badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border';
+      dot.className = 'w-1.5 h-1.5 rounded-full';
+
+      if (status === 'saving') {
+        badge.classList.add('bg-skyTint', 'border-skyAccent/40', 'text-skyAccent');
+        dot.classList.add('bg-skyAccent');
+      } else if (status === 'warning') {
+        badge.classList.add('bg-[#3d2e14]', 'border-[#d29922]/40', 'text-[#e3b341]');
+        dot.classList.add('bg-[#e3b341]');
+        if (sub) sub.textContent = 'Browser storage is restricted here. Use Export JSON to keep a copy.';
+      } else {
+        badge.classList.add('bg-emeraldTint', 'border-emeraldBright/30', 'text-emeraldBright');
+        dot.classList.add('bg-emeraldBright');
+        if (sub) {
+          sub.textContent = cloud.ready
+            ? 'Synced automatically to cloud storage and saved locally.'
+            : 'Saved automatically in this browser. Export JSON anytime for backup.';
         }
-      } catch (e) {
-        resetToStarterData(false);
       }
-      state.activeFilters = createEmptyFilters();
     }
 
-    function saveData() {
+    function applyPayload(data) {
+      if (!data || typeof data !== 'object') return false;
+      state.activities = Array.isArray(data.activities) ? data.activities : clone(STARTER_ACTIVITIES);
+      state.hobbies = Array.isArray(data.hobbies) && data.hobbies.length ? data.hobbies : [...STARTER_HOBBIES];
+      state.presets = Array.isArray(data.presets) ? data.presets : clone(STARTER_PRESETS);
+      return true;
+    }
+
+    function loadInitialData() {
       try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            activities: state.activities,
-            hobbies: state.hobbies,
-            presets: state.presets,
-          })
-        );
-      } catch (e) {
-        console.warn('Could not save to localStorage:', e);
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          applyPayload(JSON.parse(raw));
+          setSaveStatus('saved', 'Saved');
+          return;
+        }
+      } catch (err) {
+        console.warn('localStorage unavailable on load:', err);
+      }
+      applyPayload({
+        activities: STARTER_ACTIVITIES,
+        hobbies: STARTER_HOBBIES,
+        presets: STARTER_PRESETS,
+      });
+      setSaveStatus('saved', 'Saved');
+    }
+
+    async function persistData() {
+      const payload = {
+        activities: state.activities,
+        hobbies: state.hobbies,
+        presets: state.presets,
+        updatedAt: Date.now(),
+      };
+
+      let savedLocal = false;
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(payload));
+        savedLocal = true;
+      } catch (err) {
+        console.warn('localStorage write failed:', err);
+      }
+
+      if (cloud.ready && cloud.docRef && cloud.setDoc) {
+        setSaveStatus('saving', 'Saving...');
+        try {
+          await cloud.setDoc(cloud.docRef, payload);
+          setSaveStatus('saved', 'Saved');
+          return;
+        } catch (err) {
+          console.warn('Cloud save failed:', err);
+        }
+      }
+
+      if (savedLocal) {
+        setSaveStatus('saved', 'Saved');
+      } else {
+        setSaveStatus('warning', 'Export to save');
       }
     }
 
-    function resetToStarterData(showNotice = true) {
-      state.activities = structuredClone(STARTER_ACTIVITIES);
+    function resetToStarter() {
+      state.activities = clone(STARTER_ACTIVITIES);
       state.hobbies = [...STARTER_HOBBIES];
-      state.presets = structuredClone(STARTER_PRESETS);
+      state.presets = clone(STARTER_PRESETS);
       state.activeFilters = createEmptyFilters();
       state.selectedHobby = '';
       state.searchQuery = '';
-      saveData();
-      if (showNotice) {
-        renderAll();
-        showToast('Restored starter list');
-      }
+      state.expandedId = null;
+      state.pendingDeleteId = null;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      persistData();
+      renderAll();
+      showToast('Starter library restored');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function capitalize(str) {
+      if (!str) return '';
+      return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
     // =========================================================================
-    // 3. FILTERING LOGIC
+    // 3. FILTERING
     // =========================================================================
     function getFilteredActivities() {
       const q = state.searchQuery.trim().toLowerCase();
 
       return state.activities.filter((act) => {
-        // Hobby dropdown filter
-        if (state.selectedHobby && act.hobby !== state.selectedHobby) {
-          return false;
-        }
-        // Text search (now also searches inside notes!)
+        if (state.selectedHobby && act.hobby !== state.selectedHobby) return false;
+
         if (q) {
-          const haystack = [
-            act.title,
-            act.hobby,
-            act.notes || '',
-            ...Object.values(act.tags || {}).flat(),
-          ]
-            .join(' ')
-            .toLowerCase();
+          const allTags = Object.values(act.tags || {}).flat().join(' ');
+          const haystack = `${act.title} ${act.hobby} ${act.notes || ''} ${allTags}`.toLowerCase();
           if (!haystack.includes(q)) return false;
         }
 
-        // 7 Filter groups: within a group, match ANY selected tag (OR);
-        // across groups, must match every active group (AND).
         for (const group of FILTER_GROUPS) {
           const selected = state.activeFilters[group.key] || [];
-          if (selected.length === 0) continue;
-          const actTags = (act.tags && act.tags[group.key]) || [];
-          const hasMatch = selected.some((tag) => actTags.includes(tag));
-          if (!hasMatch) return false;
+          if (!selected.length) continue;
+          const actVals = (act.tags && act.tags[group.key]) || [];
+          if (!selected.some((tag) => actVals.includes(tag))) return false;
         }
 
         return true;
@@ -716,73 +882,77 @@
     }
 
     function countActiveFilters() {
-      let count = state.selectedHobby ? 1 : 0;
-      for (const group of FILTER_GROUPS) {
-        count += (state.activeFilters[group.key] || []).length;
-      }
-      return count;
+      let n = state.selectedHobby ? 1 : 0;
+      FILTER_GROUPS.forEach((g) => (n += (state.activeFilters[g.key] || []).length));
+      return n;
+    }
+
+    function clearAllFilters() {
+      state.activeFilters = createEmptyFilters();
+      state.selectedHobby = '';
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderAll();
     }
 
     // =========================================================================
     // 4. RENDERING
     // =========================================================================
     function renderPresets() {
-      const container = document.getElementById('presetsContainer');
-      container.innerHTML = '';
+      const bar = document.getElementById('presetsBar');
+      bar.innerHTML = '';
 
       state.presets.forEach((preset) => {
         const chip = document.createElement('div');
-        chip.className =
-          'inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-surface border border-borderWarm hover:border-sage text-xs font-medium text-charcoal whitespace-nowrap shadow-sm transition cursor-pointer group shrink-0';
+        chip.className = 'inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-surface border border-borderSubtle hover:border-emeraldBright/60 text-xs font-medium text-ink whitespace-nowrap shrink-0 transition';
 
-        const labelBtn = document.createElement('button');
-        labelBtn.type = 'button';
-        labelBtn.className = 'hover:text-sage transition';
-        labelBtn.textContent = preset.name;
-        labelBtn.addEventListener('click', () => applyPreset(preset));
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.textContent = preset.name;
+        applyBtn.className = 'hover:text-emeraldBright transition';
+        applyBtn.addEventListener('click', () => {
+          state.activeFilters = createEmptyFilters();
+          state.selectedHobby = '';
+          if (preset.filters) {
+            FILTER_GROUPS.forEach((g) => {
+              if (Array.isArray(preset.filters[g.key])) {
+                state.activeFilters[g.key] = [...preset.filters[g.key]];
+              }
+            });
+          }
+          renderAll();
+          showToast(`Preset: ${preset.name}`);
+        });
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.title = 'Delete preset';
-        delBtn.className = 'p-0.5 rounded-full text-mutedInk/60 hover:text-terra hover:bg-terraSoft transition';
+        delBtn.title = 'Remove preset';
+        delBtn.className = 'p-0.5 rounded-full text-inkMuted hover:text-[#f87171] hover:bg-[#f87171]/10 transition';
         delBtn.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
         delBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           state.presets = state.presets.filter((p) => p.id !== preset.id);
-          saveData();
+          persistData();
           renderPresets();
-          showToast('Preset removed');
+          showToast('Preset deleted');
         });
 
-        chip.appendChild(labelBtn);
+        chip.appendChild(applyBtn);
         chip.appendChild(delBtn);
-        container.appendChild(chip);
+        bar.appendChild(chip);
       });
     }
 
-    function applyPreset(preset) {
-      state.activeFilters = createEmptyFilters();
-      state.selectedHobby = '';
-      if (preset.filters) {
-        FILTER_GROUPS.forEach((g) => {
-          if (Array.isArray(preset.filters[g.key])) {
-            state.activeFilters[g.key] = [...preset.filters[g.key]];
-          }
-        });
-      }
-      renderAll();
-      showToast(`Applied "${preset.name}"`);
-    }
+    function renderHobbyDropdowns() {
+      const filterSelect = document.getElementById('hobbyFilter');
+      const formSelect = document.getElementById('formHobbySelect');
+      const uniqueSorted = [...new Set(state.hobbies)].sort((a, b) => a.localeCompare(b));
 
-    function renderHobbyOptions() {
-      const filterSelect = document.getElementById('hobbyFilterSelect');
-      const formSelect = document.getElementById('activityHobbySelect');
-      const sorted = [...new Set(state.hobbies)].sort((a, b) => a.localeCompare(b));
-
-      filterSelect.innerHTML = `<option value="">All hobbies</option>`;
+      filterSelect.innerHTML = '<option value="">All hobbies</option>';
       formSelect.innerHTML = '';
 
-      sorted.forEach((h) => {
+      uniqueSorted.forEach((h) => {
         const opt1 = document.createElement('option');
         opt1.value = h;
         opt1.textContent = capitalize(h);
@@ -796,78 +966,73 @@
       });
     }
 
-    function renderFilterSidebar() {
-      const container = document.getElementById('filterGroupsContainer');
+    function renderSidebarFilters() {
+      const container = document.getElementById('sidebarFilterGroups');
       container.innerHTML = '';
 
       FILTER_GROUPS.forEach((group) => {
-        const wrapper = document.createElement('div');
+        const wrap = document.createElement('div');
         const label = document.createElement('div');
-        label.className = 'text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5';
+        label.className = 'text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5';
         label.textContent = group.label;
 
-        const chipsWrap = document.createElement('div');
-        chipsWrap.className = 'flex flex-wrap gap-1.5';
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap gap-1.5';
 
         group.options.forEach((opt) => {
-          const isActive = (state.activeFilters[group.key] || []).includes(opt);
+          const active = (state.activeFilters[group.key] || []).includes(opt);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = opt;
-          btn.className = isActive
-            ? 'px-2.5 py-1 rounded-full text-xs font-medium bg-sage text-white border border-sage shadow-sm transition'
-            : 'px-2.5 py-1 rounded-full text-xs font-medium bg-cream text-charcoal border border-borderWarm hover:border-sage/50 hover:bg-sageSoft/60 transition';
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emeraldBtn text-white border border-emeraldBright transition'
+            : 'px-2.5 py-1 rounded-full text-xs font-medium bg-bg text-ink border border-borderSubtle hover:border-emeraldBright/50 transition';
 
           btn.addEventListener('click', () => {
             const arr = state.activeFilters[group.key] || [];
-            if (arr.includes(opt)) {
-              state.activeFilters[group.key] = arr.filter((item) => item !== opt);
-            } else {
-              state.activeFilters[group.key] = [...arr, opt];
-            }
-            renderFilterSidebar();
+            state.activeFilters[group.key] = arr.includes(opt)
+              ? arr.filter((x) => x !== opt)
+              : [...arr, opt];
+            renderSidebarFilters();
             renderActivities();
             updateFilterBadges();
           });
 
-          chipsWrap.appendChild(btn);
+          row.appendChild(btn);
         });
 
-        wrapper.appendChild(label);
-        wrapper.appendChild(chipsWrap);
-        container.appendChild(wrapper);
+        wrap.appendChild(label);
+        wrap.appendChild(row);
+        container.appendChild(wrap);
       });
     }
 
     function updateFilterBadges() {
       const count = countActiveFilters();
-      const mobileBadge = document.getElementById('mobileFilterBadge');
-      const clearTopBtn = document.getElementById('clearFiltersBtnTop');
+      const badge = document.getElementById('mobileFilterCount');
+      const clearTop = document.getElementById('clearFiltersTop');
 
       if (count > 0) {
-        mobileBadge.textContent = count;
-        mobileBadge.classList.remove('hidden');
-        clearTopBtn.classList.remove('hidden');
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+        clearTop.classList.remove('hidden');
       } else {
-        mobileBadge.classList.add('hidden');
-        clearTopBtn.classList.add('hidden');
+        badge.classList.add('hidden');
+        clearTop.classList.add('hidden');
       }
     }
 
     function renderActivities() {
-      const list = getFilteredActivities();
       const grid = document.getElementById('activitiesGrid');
       const empty = document.getElementById('emptyState');
-      const matchCount = document.getElementById('matchCount');
+      const meta = document.getElementById('resultsMeta');
 
-      matchCount.textContent =
-        list.length === 1
-          ? '1 idea matches your filters'
-          : `${list.length} ideas match your filters`;
+      const filtered = getFilteredActivities();
+      meta.textContent = filtered.length === 1 ? '1 matching activity' : `${filtered.length} matching activities`;
 
       grid.innerHTML = '';
 
-      if (list.length === 0) {
+      if (filtered.length === 0) {
         grid.classList.add('hidden');
         empty.classList.remove('hidden');
         return;
@@ -876,201 +1041,217 @@
       grid.classList.remove('hidden');
       empty.classList.add('hidden');
 
-      list.forEach((act) => {
-        const isExpanded = state.expandedActivityId === act.id;
+      filtered.forEach((act) => {
+        const isExpanded = state.expandedId === act.id;
+        const isDeleting = state.pendingDeleteId === act.id;
         const hasNotes = Boolean(act.notes && act.notes.trim().length > 0);
 
         const card = document.createElement('article');
         card.className = isExpanded
-          ? 'bg-surfaceOpen border border-terra/70 rounded-2xl p-4 sm:p-5 shadow-md transition flex flex-col justify-between gap-3 cursor-pointer'
-          : 'bg-surface border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-sm hover:border-sageBright/60 transition flex flex-col justify-between gap-3 cursor-pointer';
+          ? 'bg-surfaceHigh border border-skyAccent/70 rounded-2xl p-4 sm:p-5 transition cursor-pointer flex flex-col justify-between gap-3'
+          : 'bg-surface border border-borderSubtle hover:border-emeraldBright/50 rounded-2xl p-4 sm:p-5 transition cursor-pointer flex flex-col justify-between gap-3';
 
-        // Click anywhere on the card (except action buttons) to toggle Notes expansion
         card.addEventListener('click', () => {
-          state.expandedActivityId = isExpanded ? null : act.id;
+          state.expandedId = isExpanded ? null : act.id;
+          state.pendingDeleteId = null;
           renderActivities();
         });
 
         const top = document.createElement('div');
 
-        // Hobby pill + Notes indicator + edit/delete actions
-        const headerRow = document.createElement('div');
-        headerRow.className = 'flex items-start justify-between gap-2 mb-2';
+        // Header row: Hobby + Notes badge + Edit/Delete controls
+        const header = document.createElement('div');
+        header.className = 'flex items-start justify-between gap-2 mb-2';
 
-        const badgesLeft = document.createElement('div');
-        badgesLeft.className = 'flex items-center flex-wrap gap-1.5';
+        const badges = document.createElement('div');
+        badges.className = 'flex items-center flex-wrap gap-1.5';
 
         const hobbyBadge = document.createElement('span');
-        hobbyBadge.className =
-          'inline-flex items-center px-2.5 py-0.5 rounded-full bg-sageSoft border border-sageBright/30 text-sageBright text-[11px] font-semibold tracking-wide capitalize';
+        hobbyBadge.className = 'px-2.5 py-0.5 rounded-full bg-emeraldTint border border-emeraldBright/30 text-emeraldBright text-[11px] font-semibold capitalize';
         hobbyBadge.textContent = act.hobby;
-        badgesLeft.appendChild(hobbyBadge);
+        badges.appendChild(hobbyBadge);
 
         if (hasNotes) {
           const noteBadge = document.createElement('span');
-          noteBadge.className =
-            'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-terraSoft border border-terra/30 text-terra text-[11px] font-medium';
-          noteBadge.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>${isExpanded ? 'Hide notes' : 'Notes'}`;
-          badgesLeft.appendChild(noteBadge);
+          noteBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-skyTint border border-skyAccent/30 text-skyAccent text-[11px] font-medium';
+          noteBadge.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>${isExpanded ? 'Hide Notes' : 'Notes'}`;
+          badges.appendChild(noteBadge);
         }
 
-        const actions = document.createElement('div');
-        actions.className = 'flex items-center gap-1 shrink-0';
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 shrink-0';
 
-        const editBtn = document.createElement('button');
-        editBtn.type = 'button';
-        editBtn.title = 'Edit idea';
-        editBtn.className = 'p-1.5 rounded-lg text-mutedInk hover:text-sageBright hover:bg-sand transition';
-        editBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`;
-        editBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openActivityModal(act);
-        });
+        if (isDeleting) {
+          const confirmBtn = document.createElement('button');
+          confirmBtn.type = 'button';
+          confirmBtn.textContent = 'Delete';
+          confirmBtn.className = 'px-2 py-1 rounded-lg bg-[#da3633] text-white text-[11px] font-semibold hover:bg-[#f85149] transition';
+          confirmBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.activities = state.activities.filter((a) => a.id !== act.id);
+            if (state.expandedId === act.id) state.expandedId = null;
+            state.pendingDeleteId = null;
+            persistData();
+            renderActivities();
+            showToast('Activity deleted');
+          });
 
-        const deleteBtn = document.createElement('button');
-        deleteBtn.type = 'button';
-        deleteBtn.title = 'Delete idea';
-        deleteBtn.className = 'p-1.5 rounded-lg text-mutedInk hover:text-terra hover:bg-terraSoft transition';
-        deleteBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
-        deleteBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          state.activities = state.activities.filter((a) => a.id !== act.id);
-          if (state.expandedActivityId === act.id) state.expandedActivityId = null;
-          saveData();
-          renderActivities();
-          showToast('Idea deleted');
-        });
+          const cancelDelBtn = document.createElement('button');
+          cancelDelBtn.type = 'button';
+          cancelDelBtn.textContent = 'Cancel';
+          cancelDelBtn.className = 'px-2 py-1 rounded-lg bg-bg border border-borderSubtle text-ink text-[11px] font-medium hover:bg-surfaceHigh transition';
+          cancelDelBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.pendingDeleteId = null;
+            renderActivities();
+          });
 
-        actions.appendChild(editBtn);
-        actions.appendChild(deleteBtn);
-        headerRow.appendChild(badgesLeft);
-        headerRow.appendChild(actions);
+          controls.appendChild(confirmBtn);
+          controls.appendChild(cancelDelBtn);
+        } else {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.title = 'Edit activity';
+          editBtn.className = 'p-1.5 rounded-lg text-inkMuted hover:text-emeraldBright hover:bg-bg transition';
+          editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`;
+          editBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openActivityModal(act);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Delete activity';
+          delBtn.className = 'p-1.5 rounded-lg text-inkMuted hover:text-[#f87171] hover:bg-bg transition';
+          delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.pendingDeleteId = act.id;
+            renderActivities();
+          });
+
+          controls.appendChild(editBtn);
+          controls.appendChild(delBtn);
+        }
+
+        header.appendChild(badges);
+        header.appendChild(controls);
 
         const title = document.createElement('h3');
-        title.className = 'font-serif text-[16px] sm:text-[17px] font-medium text-charcoal leading-snug';
+        title.className = 'text-[15px] sm:text-base font-semibold text-ink leading-snug';
         title.textContent = act.title;
 
-        top.appendChild(headerRow);
-        top.appendChild(title);
+        // Smooth expandable notes section
+        const notesPanel = document.createElement('div');
+        notesPanel.className = `notes-panel ${isExpanded ? 'open' : ''}`;
+        const notesInner = document.createElement('div');
+        const notesBox = document.createElement('div');
+        notesBox.className = 'p-3 rounded-xl bg-bg border border-borderSubtle';
 
-        // Expandable Notes Section
-        if (isExpanded) {
-          const notesBox = document.createElement('div');
-          notesBox.className = 'mt-3 p-3 rounded-xl bg-cream border border-borderWarm';
-          if (hasNotes) {
-            const notesLabel = document.createElement('div');
-            notesLabel.className = 'text-[10px] font-semibold uppercase tracking-wider text-terra mb-1';
-            notesLabel.textContent = 'Notes';
-            const notesText = document.createElement('p');
-            notesText.className = 'text-xs sm:text-sm text-secondaryInk whitespace-pre-line leading-relaxed';
-            notesText.textContent = act.notes;
-            notesBox.appendChild(notesLabel);
-            notesBox.appendChild(notesText);
-          } else {
-            const emptyNote = document.createElement('p');
-            emptyNote.className = 'text-xs text-mutedInk italic';
-            emptyNote.textContent = 'No notes yet. Click Edit to add podcast names, links, or tips.';
-            notesBox.appendChild(emptyNote);
-          }
-          top.appendChild(notesBox);
+        if (hasNotes) {
+          const nLabel = document.createElement('div');
+          nLabel.className = 'text-[10px] font-semibold uppercase tracking-wider text-skyAccent mb-1';
+          nLabel.textContent = 'Notes';
+          const nText = document.createElement('p');
+          nText.className = 'text-xs sm:text-sm text-ink/90 whitespace-pre-line leading-relaxed';
+          nText.textContent = act.notes;
+          notesBox.appendChild(nLabel);
+          notesBox.appendChild(nText);
+        } else {
+          const emptyNote = document.createElement('p');
+          emptyNote.className = 'text-xs text-inkMuted italic';
+          emptyNote.textContent = 'No notes yet. Click Edit to add podcasts, links, or prompts.';
+          notesBox.appendChild(emptyNote);
         }
 
-        // Compact tags row
-        const tagsWrap = document.createElement('div');
-        tagsWrap.className = 'flex flex-wrap gap-1.5 pt-2 border-t border-borderWarm/80';
+        notesInner.appendChild(notesBox);
+        notesPanel.appendChild(notesInner);
 
+        top.appendChild(header);
+        top.appendChild(title);
+        top.appendChild(notesPanel);
+
+        // Tags footer
+        const tagsRow = document.createElement('div');
+        tagsRow.className = 'flex flex-wrap gap-1.5 pt-2.5 border-t border-borderSubtle/80';
         FILTER_GROUPS.forEach((g) => {
-          const vals = (act.tags && act.tags[g.key]) || [];
-          vals.forEach((v) => {
+          ((act.tags && act.tags[g.key]) || []).forEach((val) => {
             const pill = document.createElement('span');
-            pill.className = 'px-2 py-0.5 rounded-md bg-sand text-secondaryInk text-[11px] font-medium';
-            pill.textContent = v;
-            tagsWrap.appendChild(pill);
+            pill.className = 'px-2 py-0.5 rounded-md bg-bg text-inkMuted text-[11px] font-medium border border-borderSubtle/60';
+            pill.textContent = val;
+            tagsRow.appendChild(pill);
           });
         });
 
         card.appendChild(top);
-        card.appendChild(tagsWrap);
+        card.appendChild(tagsRow);
         grid.appendChild(card);
       });
     }
 
     function renderAll() {
       renderPresets();
-      renderHobbyOptions();
-      renderFilterSidebar();
+      renderHobbyDropdowns();
+      renderSidebarFilters();
       renderActivities();
       updateFilterBadges();
     }
 
     // =========================================================================
-    // 5. "JUST PICK ONE FOR ME" SPOTLIGHT MODAL
+    // 5. MODALS: SPOTLIGHT, ADD/EDIT, PRESET, BACKUP
     // =========================================================================
-    let lastPickedId = null;
-
     function openSpotlight() {
-      const list = getFilteredActivities();
-      if (list.length === 0) {
-        showToast('No matching ideas to pick from');
+      const poolAll = getFilteredActivities();
+      if (poolAll.length === 0) {
+        showToast('No matching activities to pick from');
         return;
       }
 
-      let pool = list;
-      if (list.length > 1 && lastPickedId) {
-        pool = list.filter((a) => a.id !== lastPickedId);
-      }
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      lastPickedId = chosen.id;
+      const pool = poolAll.length > 1 && lastSpotlightId
+        ? poolAll.filter((a) => a.id !== lastSpotlightId)
+        : poolAll;
 
-      document.getElementById('spotlightTitle').textContent = chosen.title;
-      document.getElementById('spotlightHobby').textContent = chosen.hobby;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      lastSpotlightId = pick.id;
 
-      // Show notes automatically inside spotlight if present
-      const notesWrap = document.getElementById('spotlightNotesWrap');
+      document.getElementById('spotlightTitle').textContent = pick.title;
+      document.getElementById('spotlightHobby').textContent = pick.hobby;
+
+      const notesBox = document.getElementById('spotlightNotesBox');
       const notesEl = document.getElementById('spotlightNotes');
-      if (chosen.notes && chosen.notes.trim().length > 0) {
-        notesEl.textContent = chosen.notes;
-        notesWrap.classList.remove('hidden');
+      if (pick.notes && pick.notes.trim()) {
+        notesEl.textContent = pick.notes;
+        notesBox.classList.remove('hidden');
       } else {
-        notesEl.textContent = '';
-        notesWrap.classList.add('hidden');
+        notesBox.classList.add('hidden');
       }
 
       const tagsEl = document.getElementById('spotlightTags');
       tagsEl.innerHTML = '';
       FILTER_GROUPS.forEach((g) => {
-        ((chosen.tags && chosen.tags[g.key]) || []).forEach((v) => {
-          const pill = document.createElement('span');
-          pill.className = 'px-2.5 py-1 rounded-full bg-sand text-secondaryInk text-xs font-medium';
-          pill.textContent = v;
-          tagsEl.appendChild(pill);
+        ((pick.tags && pick.tags[g.key]) || []).forEach((v) => {
+          const span = document.createElement('span');
+          span.className = 'px-2.5 py-1 rounded-full bg-bg border border-borderSubtle text-inkMuted text-xs font-medium';
+          span.textContent = v;
+          tagsEl.appendChild(span);
         });
       });
 
       document.getElementById('spotlightModal').classList.remove('hidden');
     }
 
-    function closeSpotlight() {
-      document.getElementById('spotlightModal').classList.add('hidden');
-    }
-
-    // =========================================================================
-    // 6. ADD / EDIT ACTIVITY MODAL
-    // =========================================================================
-    let formTags = createEmptyFilters();
-
-    function renderFormFilterGroups() {
-      const container = document.getElementById('formFilterGroups');
+    function renderFormTagGroups() {
+      const container = document.getElementById('formTagGroups');
       container.innerHTML = '';
 
       FILTER_GROUPS.forEach((group) => {
         const wrap = document.createElement('div');
         const label = document.createElement('div');
-        label.className = 'text-[11px] font-semibold uppercase tracking-wider text-mutedInk mb-1.5';
+        label.className = 'text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1.5';
         label.textContent = group.label;
 
-        const chips = document.createElement('div');
-        chips.className = 'flex flex-wrap gap-1.5';
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap gap-1.5';
 
         group.options.forEach((opt) => {
           const active = (formTags[group.key] || []).includes(opt);
@@ -1078,96 +1259,84 @@
           btn.type = 'button';
           btn.textContent = opt;
           btn.className = active
-            ? 'px-2.5 py-1 rounded-full text-xs font-medium bg-sage text-white border border-sage transition'
-            : 'px-2.5 py-1 rounded-full text-xs font-medium bg-cream text-charcoal border border-borderWarm hover:border-sage/50 transition';
+            ? 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emeraldBtn text-white border border-emeraldBright transition'
+            : 'px-2.5 py-1 rounded-full text-xs font-medium bg-bg text-ink border border-borderSubtle hover:border-emeraldBright/50 transition';
 
           btn.addEventListener('click', () => {
             const arr = formTags[group.key] || [];
-            if (arr.includes(opt)) {
-              formTags[group.key] = arr.filter((x) => x !== opt);
-            } else {
-              formTags[group.key] = [...arr, opt];
-            }
-            renderFormFilterGroups();
+            formTags[group.key] = arr.includes(opt)
+              ? arr.filter((x) => x !== opt)
+              : [...arr, opt];
+            renderFormTagGroups();
           });
 
-          chips.appendChild(btn);
+          row.appendChild(btn);
         });
 
         wrap.appendChild(label);
-        wrap.appendChild(chips);
+        wrap.appendChild(row);
         container.appendChild(wrap);
       });
     }
 
-    function openActivityModal(activityToEdit = null) {
-      renderHobbyOptions();
-      const titleEl = document.getElementById('activityModalTitle');
-      const idInput = document.getElementById('editActivityId');
-      const titleInput = document.getElementById('activityTitleInput');
-      const notesInput = document.getElementById('activityNotesInput');
-      const hobbySelect = document.getElementById('activityHobbySelect');
-      const newHobbyInput = document.getElementById('newHobbyInput');
+    function openActivityModal(activity = null) {
+      renderHobbyDropdowns();
+      const titleHeading = document.getElementById('activityModalTitle');
+      const idEl = document.getElementById('formActivityId');
+      const titleEl = document.getElementById('formTitle');
+      const hobbyEl = document.getElementById('formHobbySelect');
+      const newHobbyEl = document.getElementById('formNewHobby');
+      const notesEl = document.getElementById('formNotes');
 
-      newHobbyInput.value = '';
+      newHobbyEl.value = '';
 
-      if (activityToEdit) {
-        titleEl.textContent = 'Edit micro-hobby idea';
-        idInput.value = activityToEdit.id;
-        titleInput.value = activityToEdit.title;
-        notesInput.value = activityToEdit.notes || '';
-        hobbySelect.value = activityToEdit.hobby;
+      if (activity) {
+        titleHeading.textContent = 'Edit Activity';
+        idEl.value = String(activity.id);
+        titleEl.value = activity.title;
+        hobbyEl.value = activity.hobby;
+        notesEl.value = activity.notes || '';
         formTags = createEmptyFilters();
         FILTER_GROUPS.forEach((g) => {
-          formTags[g.key] = [...((activityToEdit.tags && activityToEdit.tags[g.key]) || [])];
+          formTags[g.key] = Array.isArray(activity.tags && activity.tags[g.key])
+            ? [...activity.tags[g.key]]
+            : [];
         });
       } else {
-        titleEl.textContent = 'Add a micro-hobby idea';
-        idInput.value = '';
-        titleInput.value = '';
-        notesInput.value = '';
+        titleHeading.textContent = 'Add Activity';
+        idEl.value = '';
+        titleEl.value = '';
+        notesEl.value = '';
         formTags = createEmptyFilters();
       }
 
-      renderFormFilterGroups();
+      renderFormTagGroups();
       document.getElementById('activityModal').classList.remove('hidden');
-      titleInput.focus();
+      titleEl.focus();
     }
 
     function closeActivityModal() {
       document.getElementById('activityModal').classList.add('hidden');
     }
 
+    function getExportJson() {
+      return JSON.stringify(
+        {
+          activities: state.activities,
+          hobbies: state.hobbies,
+          presets: state.presets,
+          exportedAt: new Date().toISOString(),
+        },
+        null,
+        2
+      );
+    }
+
     // =========================================================================
-    // 7. UTILITIES & EVENT LISTENERS
+    // 6. EVENT WIRING
     // =========================================================================
-    function capitalize(str) {
-      return str.charAt(0).toUpperCase() + str.slice(1);
-    }
-
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2200);
-    }
-
-    function clearAllFilters() {
-      state.activeFilters = createEmptyFilters();
-      state.selectedHobby = '';
-      state.searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderAll();
-    }
-
-    // Bind events
     document.addEventListener('DOMContentLoaded', () => {
-      loadData();
+      loadInitialData();
       renderAll();
 
       // Search
@@ -1185,88 +1354,100 @@
         renderActivities();
       });
 
-      // Hobby dropdown
-      document.getElementById('hobbyFilterSelect').addEventListener('change', (e) => {
+      // Hobby filter
+      document.getElementById('hobbyFilter').addEventListener('change', (e) => {
         state.selectedHobby = e.target.value;
         renderActivities();
         updateFilterBadges();
       });
 
-      // Clear filter buttons
-      document.getElementById('clearFiltersBtnSidebar').addEventListener('click', clearAllFilters);
-      document.getElementById('clearFiltersBtnTop').addEventListener('click', clearAllFilters);
+      // Clear buttons
+      document.getElementById('clearFiltersSidebar').addEventListener('click', clearAllFilters);
+      document.getElementById('clearFiltersTop').addEventListener('click', clearAllFilters);
       document.getElementById('emptyClearBtn').addEventListener('click', clearAllFilters);
 
       // Mobile drawer
-      const filterDrawer = document.getElementById('filterDrawer');
-      document.getElementById('mobileFilterBtn').addEventListener('click', () => {
-        filterDrawer.classList.toggle('hidden');
+      const drawer = document.getElementById('filtersDrawer');
+      document.getElementById('mobileFilterToggle').addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
       });
-      document.getElementById('closeMobileFilterBtn').addEventListener('click', () => {
-        filterDrawer.classList.add('hidden');
-      });
-
-      // Reset data
-      document.getElementById('resetDataBtn').addEventListener('click', () => {
-        resetToStarterData(true);
+      document.getElementById('closeMobileFilters').addEventListener('click', () => {
+        drawer.classList.add('hidden');
       });
 
-      // Spotlight modal
+      // Spotlight
+      const spotlightModal = document.getElementById('spotlightModal');
       document.getElementById('pickOneBtn').addEventListener('click', openSpotlight);
       document.getElementById('pickAnotherBtn').addEventListener('click', openSpotlight);
-      document.getElementById('spotlightDoneBtn').addEventListener('click', closeSpotlight);
-      document.getElementById('closeSpotlightX').addEventListener('click', closeSpotlight);
-      document.getElementById('spotlightModal').addEventListener('click', (e) => {
-        if (e.target.id === 'spotlightModal') closeSpotlight();
+      document.getElementById('closeSpotlightBtn').addEventListener('click', () => spotlightModal.classList.add('hidden'));
+      document.getElementById('spotlightDoneBtn').addEventListener('click', () => spotlightModal.classList.add('hidden'));
+      spotlightModal.addEventListener('click', (e) => {
+        if (e.target === spotlightModal) spotlightModal.classList.add('hidden');
       });
 
-      // Activity CRUD modal
-      document.getElementById('openAddModalBtn').addEventListener('click', () => openActivityModal(null));
+      // Add / Edit Activity Modal
+      document.getElementById('openAddBtn').addEventListener('click', () => openActivityModal(null));
       document.getElementById('emptyAddBtn').addEventListener('click', () => openActivityModal(null));
-      document.getElementById('closeActivityModalX').addEventListener('click', closeActivityModal);
+      document.getElementById('closeActivityX').addEventListener('click', closeActivityModal);
       document.getElementById('cancelActivityBtn').addEventListener('click', closeActivityModal);
 
       document.getElementById('activityForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const id = document.getElementById('editActivityId').value;
-        const title = document.getElementById('activityTitleInput').value.trim();
-        const notes = document.getElementById('activityNotesInput').value.trim();
-        const newHobbyRaw = document.getElementById('newHobbyInput').value.trim().toLowerCase();
-        const selectedHobby = document.getElementById('activityHobbySelect').value;
-        const hobby = newHobbyRaw || selectedHobby;
+        const editId = document.getElementById('formActivityId').value.trim();
+        const title = document.getElementById('formTitle').value.trim();
+        const notes = document.getElementById('formNotes').value.trim();
+        const newHobby = document.getElementById('formNewHobby').value.trim().toLowerCase();
+        const chosenHobby = document.getElementById('formHobbySelect').value;
+        const hobby = newHobby || chosenHobby;
 
-        if (!title || !hobby) return;
-
-        if (newHobbyRaw && !state.hobbies.includes(newHobbyRaw)) {
-          state.hobbies.push(newHobbyRaw);
+        if (!title || !hobby) {
+          showToast('Please enter a title and hobby');
+          return;
         }
 
-        if (id) {
-          const idx = state.activities.findIndex((a) => a.id === id);
+        if (newHobby && !state.hobbies.includes(newHobby)) {
+          state.hobbies.push(newHobby);
+        }
+
+        const cleanTags = {};
+        FILTER_GROUPS.forEach((g) => {
+          cleanTags[g.key] = Array.isArray(formTags[g.key]) ? [...formTags[g.key]] : [];
+        });
+
+        if (editId) {
+          const idx = state.activities.findIndex((a) => String(a.id) === editId);
           if (idx !== -1) {
-            state.activities[idx] = { id, title, hobby, notes, tags: structuredClone(formTags) };
+            state.activities[idx] = {
+              id: state.activities[idx].id,
+              title,
+              hobby,
+              notes,
+              tags: cleanTags,
+            };
+            state.expandedId = state.activities[idx].id;
+            showToast('Activity updated');
+          } else {
+            const newId = 'a-' + Date.now();
+            state.activities.unshift({ id: newId, title, hobby, notes, tags: cleanTags });
+            state.expandedId = newId;
+            showToast('Activity saved');
           }
-          showToast('Idea updated');
         } else {
-          state.activities.unshift({
-            id: 'a-' + Date.now(),
-            title,
-            hobby,
-            notes,
-            tags: structuredClone(formTags),
-          });
-          showToast('Idea added');
+          const newId = 'a-' + Date.now();
+          state.activities.unshift({ id: newId, title, hobby, notes, tags: cleanTags });
+          state.expandedId = notes ? newId : null;
+          showToast('Activity added');
         }
 
-        saveData();
+        persistData();
         closeActivityModal();
         renderAll();
       });
 
-      // Save preset modal
+      // Save Preset Modal
       const presetModal = document.getElementById('presetModal');
       const presetNameInput = document.getElementById('presetNameInput');
-      document.getElementById('savePresetBtn').addEventListener('click', () => {
+      document.getElementById('openSavePresetBtn').addEventListener('click', () => {
         if (countActiveFilters() === 0) {
           showToast('Select at least one filter first');
           return;
@@ -1275,9 +1456,7 @@
         presetModal.classList.remove('hidden');
         presetNameInput.focus();
       });
-      document.getElementById('cancelPresetBtn').addEventListener('click', () => {
-        presetModal.classList.add('hidden');
-      });
+      document.getElementById('cancelPresetBtn').addEventListener('click', () => presetModal.classList.add('hidden'));
       document.getElementById('confirmPresetBtn').addEventListener('click', () => {
         const name = presetNameInput.value.trim();
         if (!name) return;
@@ -1287,17 +1466,165 @@
             snapshot[g.key] = [...state.activeFilters[g.key]];
           }
         });
-        state.presets.push({
-          id: 'preset-' + Date.now(),
-          name,
-          filters: snapshot,
-        });
-        saveData();
+        state.presets.push({ id: 'p-' + Date.now(), name, filters: snapshot });
+        persistData();
         renderPresets();
         presetModal.classList.add('hidden');
         showToast(`Saved "${name}"`);
       });
+
+      // Backup / Data Modal
+      const backupModal = document.getElementById('backupModal');
+      const importInput = document.getElementById('importJsonInput');
+      const importFile = document.getElementById('importFileInput');
+      const resetBtnWrap = document.getElementById('resetBtnWrap');
+      const resetConfirmWrap = document.getElementById('resetConfirmWrap');
+
+      function openBackup() {
+        resetBtnWrap.classList.remove('hidden');
+        resetConfirmWrap.classList.add('hidden');
+        backupModal.classList.remove('hidden');
+      }
+      function closeBackup() {
+        backupModal.classList.add('hidden');
+      }
+
+      document.getElementById('openBackupBtn').addEventListener('click', openBackup);
+      document.getElementById('closeBackupX').addEventListener('click', closeBackup);
+      document.getElementById('closeBackupBtn').addEventListener('click', closeBackup);
+      backupModal.addEventListener('click', (e) => {
+        if (e.target === backupModal) closeBackup();
+      });
+
+      document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([getExportJson()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `pocket-hobbies-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded');
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        const text = getExportJson();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('JSON copied to clipboard');
+        } catch (err) {
+          importInput.value = text;
+          showToast('JSON placed in box to copy');
+        }
+        ta.remove();
+      });
+
+      importFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          importInput.value = String(reader.result || '');
+          showToast('File loaded — click Import & Save');
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        const raw = importInput.value.trim();
+        if (!raw) {
+          showToast('Paste JSON or choose a file first');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.activities)) {
+            showToast('Invalid JSON: missing activities array');
+            return;
+          }
+          applyPayload(parsed);
+          persistData();
+          renderAll();
+          importInput.value = '';
+          importFile.value = '';
+          closeBackup();
+          showToast(`Imported ${state.activities.length} activities`);
+        } catch (err) {
+          showToast('Could not parse JSON');
+        }
+      });
+
+      document.getElementById('requestResetBtn').addEventListener('click', () => {
+        resetBtnWrap.classList.add('hidden');
+        resetConfirmWrap.classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetConfirmWrap.classList.add('hidden');
+        resetBtnWrap.classList.remove('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        resetToStarter();
+        closeBackup();
+      });
     });
+  </script>
+
+  <!-- Firebase Firestore Cloud Persistence (with automatic localStorage fallback) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    async function setupCloud() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'pocket_hobbies', 'library');
+        cloud.ready = true;
+        cloud.docRef = docRef;
+        cloud.setDoc = setDoc;
+
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (remote && Array.isArray(remote.activities)) {
+            applyPayload(remote);
+            try {
+              localStorage.setItem(LOCAL_KEY, JSON.stringify(remote));
+            } catch (err) {}
+            renderAll();
+          }
+        }
+        setSaveStatus('saved', 'Saved');
+      } catch (err) {
+        console.warn('Cloud sync unavailable; using localStorage:', err);
+      }
+    }
+
+    setupCloud();
   </script>
 </body>
 </html>
