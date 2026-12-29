@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pocket Hobbies</title>
   <style>
-    /* =========================================================================
-       1. DESIGN TOKENS & BASE RESET (High-Contrast Calm Night Theme)
-       ========================================================================= */
     :root {
       --bg: #0d1117;
       --surface: #161b22;
@@ -15,22 +12,17 @@
       --border: #30363d;
       --text: #f0f6fc;
       --muted: #8b949e;
-
       --emerald: #2ea043;
       --emerald-bright: #3fb950;
       --emerald-tint: rgba(46, 160, 67, 0.16);
-
-      --rose: #da3633;
-      --rose-bright: #f85149;
-      --rose-tint: rgba(248, 81, 73, 0.16);
-
       --sky: #58a6ff;
       --sky-tint: rgba(88, 166, 255, 0.14);
-
       --amber: #d29922;
       --amber-bright: #f2cc60;
       --amber-tint: rgba(210, 153, 34, 0.16);
-
+      --rose: #da3633;
+      --rose-bright: #f85149;
+      --rose-tint: rgba(248, 81, 73, 0.16);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -38,20 +30,17 @@
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: var(--font);
       font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
-      -webkit-tap-highlight-color: transparent;
     }
 
     button, input, select, textarea {
@@ -67,16 +56,9 @@
       padding: 0;
     }
 
-    /* Subtle dark scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
-
     .hidden { display: none !important; }
 
-    /* =========================================================================
-       2. HEADER BAR
-       ========================================================================= */
+    /* Single-row compact header */
     .header {
       position: sticky;
       top: 0;
@@ -89,61 +71,54 @@
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: var(--emerald-tint);
       border: 1px solid rgba(63, 185, 80, 0.35);
+      color: var(--emerald-bright);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--emerald-bright);
-      flex-shrink: 0;
-      font-size: 18px;
+      font-weight: 700;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      margin: 0;
-      font-size: 11px;
-      color: var(--muted);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .save-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 4px 8px;
       border-radius: var(--radius-pill);
       font-size: 11px;
       font-weight: 600;
@@ -151,46 +126,35 @@
       background: var(--emerald-tint);
       color: var(--emerald-bright);
     }
+
     .save-badge.warn {
       border-color: rgba(242, 204, 96, 0.45);
       background: var(--amber-tint);
       color: var(--amber-bright);
     }
-    .save-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-md);
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
-      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s;
     }
     .btn:hover { background: var(--surface-high); }
-    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--emerald);
       border-color: var(--emerald-bright);
       color: #ffffff;
     }
-    .btn-primary:hover {
-      background: var(--emerald-bright);
-      color: #0d1117;
-    }
+    .btn-primary:hover { background: var(--emerald-bright); color: #0d1117; }
 
     .btn-amber {
       background: var(--amber-tint);
@@ -204,10 +168,8 @@
       border-color: rgba(88, 166, 255, 0.4);
       color: var(--sky);
     }
-    .btn-sky:hover { background: rgba(88, 166, 255, 0.24); }
 
     .btn-danger {
-      background: transparent;
       border-color: rgba(248, 81, 73, 0.45);
       color: var(--rose-bright);
     }
@@ -218,50 +180,67 @@
       border-color: var(--rose-bright);
       color: #ffffff;
     }
-    .btn-danger-solid:hover { background: var(--rose-bright); }
 
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 11px;
-      border-radius: var(--radius-sm);
-    }
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
 
-    /* =========================================================================
-       3. LAYOUT (Responsive 2-Column)
-       ========================================================================= */
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        position: static !important;
-        max-height: none !important;
-      }
-    }
-
-    /* Sidebar */
-    .sidebar {
-      position: sticky;
-      top: 76px;
-      max-height: calc(100vh - 96px);
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+    }
+
+    /* Collapsible Filters & Search */
+    .filters-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+    }
+
+    .filters-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .count-pill {
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--emerald-tint);
+      border: 1px solid rgba(63, 185, 80, 0.35);
+      color: var(--emerald-bright);
+    }
+
+    .filters-panel {
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filters-top {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .filters-top { grid-template-columns: 1fr; }
     }
 
     .section-label {
@@ -274,28 +253,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
-    .section-label.seasonal {
-      color: var(--amber-bright);
-    }
+    .section-label.seasonal { color: var(--amber-bright); }
 
     .input, .select, .textarea {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 12px;
-      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
       outline: none;
-      transition: border-color 0.15s;
     }
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--emerald-bright);
-    }
-    .input::placeholder, .textarea::placeholder {
-      color: var(--muted);
-    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--emerald-bright); }
 
     .link-btn {
       font-size: 11px;
@@ -304,55 +273,47 @@
     }
     .link-btn:hover { text-decoration: underline; }
 
-    /* Presets */
     .presets-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
+
     .preset-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 8px 5px 11px;
+      padding: 4px 10px;
       border-radius: var(--radius-pill);
       background: var(--bg);
       border: 1px solid var(--border);
       font-size: 12px;
-      font-weight: 500;
     }
-    .preset-chip:hover { border-color: var(--emerald-bright); }
-    .preset-del {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1;
-      padding: 0 2px;
-    }
-    .preset-del:hover { color: var(--rose-bright); }
 
-    /* Legend */
     .legend {
       font-size: 11px;
       color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      text-align: center;
     }
     .legend .inc { color: var(--emerald-bright); font-weight: 600; }
     .legend .exc { color: var(--rose-bright); font-weight: 600; }
 
-    /* Filter Chips (3-state: neutral -> include -> exclude) */
+    .filter-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
     .filter-group {
       border-top: 1px solid rgba(48, 54, 61, 0.7);
-      padding-top: 12px;
+      padding-top: 8px;
     }
+
     .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
+
     .chip {
       padding: 4px 10px;
       border-radius: var(--radius-pill);
@@ -361,9 +322,11 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      transition: all 0.12s;
     }
-    .chip:hover { border-color: var(--muted); }
+    .chip.seasonal-chip {
+      border-color: rgba(242, 204, 96, 0.45);
+      color: var(--amber-bright);
+    }
     .chip.include {
       background: var(--emerald);
       border-color: var(--emerald-bright);
@@ -377,113 +340,85 @@
       font-weight: 600;
       text-decoration: line-through;
     }
-    .chip.seasonal-chip {
-      border-color: rgba(242, 204, 96, 0.45);
-      color: var(--amber-bright);
-    }
-    .chip.seasonal-chip.include {
-      background: var(--amber-tint);
-      border-color: var(--amber-bright);
-      color: var(--amber-bright);
-    }
 
-    /* =========================================================================
-       4. MAIN AREA & ACTIVITY CARDS
-       ========================================================================= */
-    .main-toolbar {
+    /* Toolbar & Cards */
+    .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 16px;
-    }
-    .count-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .count-text span {
-      color: var(--muted);
-      font-weight: 400;
-    }
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
     }
 
-    .activities-list {
+    .count-text { font-size: 12px; font-weight: 600; }
+    .count-text span { color: var(--muted); font-weight: 400; }
+
+    .activities-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
-    .card:hover {
-      border-color: rgba(63, 185, 80, 0.55);
-    }
-    .card.expanded {
-      background: var(--surface-high);
-      border-color: var(--sky);
-    }
+    .card:hover { border-color: rgba(63, 185, 80, 0.55); }
+    .card.expanded { background: var(--surface-high); border-color: var(--sky); }
 
-    .card-badges {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
       padding: 2px 8px;
       border-radius: var(--radius-pill);
       font-size: 11px;
       font-weight: 600;
-      border: 1px solid transparent;
     }
     .badge-hobby {
       background: var(--emerald-tint);
-      border-color: rgba(63, 185, 80, 0.35);
+      border: 1px solid rgba(63, 185, 80, 0.35);
       color: var(--emerald-bright);
       text-transform: capitalize;
     }
     .badge-seasonal {
       background: var(--amber-tint);
-      border-color: rgba(242, 204, 96, 0.45);
+      border: 1px solid rgba(242, 204, 96, 0.45);
       color: var(--amber-bright);
     }
     .badge-notes {
       background: var(--sky-tint);
-      border-color: rgba(88, 166, 255, 0.35);
+      border: 1px solid rgba(88, 166, 255, 0.35);
       color: var(--sky);
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--text);
+    .card-title { margin: 0; font-size: 15px; font-weight: 600; }
+
+    .notes-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
     }
+    .notes-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 3px;
+    }
+    .notes-text { margin: 0; font-size: 13px; white-space: pre-line; word-break: break-word; }
 
     .card-tags {
       display: flex;
@@ -501,298 +436,156 @@
       color: var(--muted);
     }
 
-    .card-expanded-body {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .notes-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-    }
-    .notes-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sky);
-      margin-bottom: 4px;
-    }
-    .notes-text {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text);
-      white-space: pre-line;
-      word-break: break-word;
-    }
-    .notes-empty {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 40px 20px;
-      text-align: center;
-      grid-column: 1 / -1;
-    }
-    .empty-state h3 { margin: 0 0 6px; font-size: 16px; }
-    .empty-state p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
-
-    /* =========================================================================
-       5. MODALS
-       ========================================================================= */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       width: 100%;
       max-width: 680px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
     }
     .modal.modal-sm { max-width: 400px; }
-
     .modal-header {
-      padding: 16px 20px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
     }
-    .modal-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .modal-subtitle {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .modal-close {
-      color: var(--muted);
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-    .modal-close:hover { background: var(--surface-high); color: var(--text); }
-
+    .modal-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .modal-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .modal-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       flex: 1;
     }
-
     .modal-footer {
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
       background: rgba(13, 17, 23, 0.55);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .modal-footer.end { justify-content: flex-end; }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .form-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
 
     .panel-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .panel-box h4 {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .panel-box p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .manage-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-    }
-    .manage-inline-input {
-      background: var(--bg);
-      border: 1px solid var(--emerald-bright);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 12px;
-      width: 130px;
-      outline: none;
-    }
-    .add-opt-form {
-      display: flex;
       gap: 8px;
     }
 
-    /* Toast */
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
       background: var(--surface-high);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: var(--radius-md);
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
-
-  <!-- Header Bar -->
   <header class="header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">✦</div>
-        <div>
-          <h1 class="brand-title">Pocket Hobbies</h1>
-          <p class="brand-sub">Match your moment to a micro-action</p>
-        </div>
+        <div class="brand-icon">✦</div>
+        <h1 class="brand-title">Pocket Hobbies</h1>
       </div>
-
       <div class="header-actions">
-        <span id="saveStatus" class="save-badge">
-          <span class="save-dot"></span>
-          <span id="saveStatusText">Saved</span>
-        </span>
-        <button id="headerSuggestBtn" type="button" class="btn btn-primary">Suggest 3</button>
-        <button id="headerAddBtn" type="button" class="btn">+ Add Activity</button>
-        <button id="headerManageFiltersBtn" type="button" class="btn">Manage Filters</button>
-        <button id="headerBackupBtn" type="button" class="btn">Backup / Data</button>
+        <span id="saveBadge" class="save-badge">Saved</span>
+        <button id="headerSuggestBtn" type="button" class="btn btn-primary btn-sm">Suggest 3</button>
+        <button id="headerAddBtn" type="button" class="btn btn-sm">+ Add</button>
+        <button id="toggleFiltersBtn" type="button" class="btn btn-sm">
+          <span>Filters</span>
+          <span id="filterBadge" class="count-pill hidden">0</span>
+        </button>
+        <button id="manageFiltersBtn" type="button" class="btn btn-sm">Manage Filters</button>
+        <button id="backupBtn" type="button" class="btn btn-sm">Backup/Data</button>
       </div>
     </div>
   </header>
 
-  <!-- Main 2-Column Workspace -->
   <div class="container">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <!-- Search -->
-      <div>
-        <div class="section-label">
-          <span>Search</span>
-          <button id="clearSearchBtn" type="button" class="link-btn hidden">Clear</button>
-        </div>
-        <input id="searchInput" type="text" class="input" placeholder="Search title, hobby, or notes..." />
+    <section class="filters-shell">
+      <div class="filters-bar">
+        <button id="filtersBarToggle" type="button" class="filters-toggle">
+          <span id="filtersChevron">▶</span>
+          <span>Filters &amp; Search</span>
+        </button>
+        <button id="clearFiltersBarBtn" type="button" class="link-btn hidden">Clear Filters</button>
       </div>
-
-      <!-- Hobby Dropdown -->
-      <div>
-        <label for="hobbySelect" class="section-label">Hobby</label>
-        <select id="hobbySelect" class="select">
-          <option value="">All hobbies</option>
-        </select>
-      </div>
-
-      <!-- Saved Presets -->
-      <div>
-        <div class="section-label">
-          <span>Saved Presets</span>
-          <button id="openSavePresetBtn" type="button" class="link-btn">+ Save current</button>
+      <div id="filtersPanel" class="filters-panel hidden">
+        <div class="filters-top">
+          <div>
+            <div class="section-label"><span>Search</span></div>
+            <input id="searchInput" type="text" class="input" placeholder="Search title, hobby, or notes..." />
+          </div>
+          <div>
+            <label for="hobbySelect" class="section-label">Hobby</label>
+            <select id="hobbySelect" class="select">
+              <option value="">All hobbies</option>
+            </select>
+          </div>
         </div>
-        <div id="presetsContainer" class="presets-list"></div>
-      </div>
-
-      <!-- Constraint Filters -->
-      <div>
-        <div class="section-label">
-          <span>Constraint Filters</span>
-          <button id="sidebarClearBtn" type="button" class="link-btn">Clear Filters</button>
+        <div>
+          <div class="section-label">
+            <span>Saved Presets</span>
+            <button id="savePresetBtn" type="button" class="link-btn">+ Save current</button>
+          </div>
+          <div id="presetsList" class="presets-list"></div>
         </div>
-        <div class="legend">
-          <span class="inc">1× include</span> · <span class="exc">2× exclude</span> · 3× clear
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="legend"><span class="inc">1× include (+)</span> · <span class="exc">2× exclude (−)</span> · 3× clear</div>
+          <button id="clearFiltersPanelBtn" type="button" class="link-btn">Clear Filters</button>
         </div>
+        <div id="filterGroupsGrid" class="filter-groups-grid"></div>
       </div>
+    </section>
 
-      <div id="filterGroupsContainer"></div>
-    </aside>
-
-    <!-- Right Main Content -->
     <main>
-      <div class="main-toolbar">
-        <div id="countBar" class="count-text">Showing 0 of 0 activities</div>
-        <div class="toolbar-actions">
-          <button id="mainClearBtn" type="button" class="btn btn-sm hidden">Clear Filters</button>
-          <button id="mainSuggestBtn" type="button" class="btn btn-amber btn-sm">Suggest 3</button>
+      <div class="toolbar">
+        <div id="countText" class="count-text">Showing 0 of 0 activities</div>
+        <div style="display:flex; gap:6px;">
+          <button id="toolbarClearBtn" type="button" class="btn btn-sm hidden">Clear Filters</button>
+          <button id="toolbarSuggestBtn" type="button" class="btn btn-amber btn-sm">Suggest 3</button>
         </div>
       </div>
-
-      <div id="activitiesGrid" class="activities-list"></div>
+      <div id="activitiesGrid" class="activities-grid"></div>
     </main>
   </div>
-
-  <!-- =========================================================================
-       MODALS
-       ========================================================================= -->
 
   <!-- Suggest 3 Modal -->
   <div id="suggestModal" class="modal-backdrop hidden">
@@ -800,44 +593,44 @@
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Suggest 3</h2>
-          <p id="suggestMeta" class="modal-subtitle">★ Seasonal Focus items are 3× more likely to appear.</p>
+          <p id="suggestMeta" class="modal-sub">★ Seasonal Focus items are 3× more likely to appear.</p>
         </div>
-        <button type="button" class="modal-close" data-close="suggestModal" aria-label="Close">×</button>
+        <button type="button" class="btn btn-sm" data-close="suggestModal">×</button>
       </div>
       <div id="suggestBody" class="modal-body"></div>
       <div class="modal-footer">
-        <button id="showMoreSuggestBtn" type="button" class="btn btn-amber">Show 3 More</button>
+        <button id="showMoreBtn" type="button" class="btn btn-amber">Show 3 More</button>
         <button type="button" class="btn btn-primary" data-close="suggestModal">Done</button>
       </div>
     </div>
   </div>
 
-  <!-- Add / Edit Activity Modal -->
+  <!-- Add / Edit Modal -->
   <div id="activityModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-header">
         <div>
           <h2 id="activityModalTitle" class="modal-title">Add Activity</h2>
-          <p class="modal-subtitle">Fill in the details and pick matching tags.</p>
+          <p class="modal-sub">Edit details, notes, and tags.</p>
         </div>
-        <button type="button" class="modal-close" data-close="activityModal" aria-label="Close">×</button>
+        <button type="button" class="btn btn-sm" data-close="activityModal">×</button>
       </div>
       <form id="activityForm" class="modal-body">
         <input id="formId" type="hidden" />
         <div class="form-field">
           <label for="formTitle" class="form-label">Title *</label>
-          <input id="formTitle" type="text" class="input" required placeholder="e.g., Listen to an Italian podcast" />
+          <input id="formTitle" type="text" class="input" required />
         </div>
         <div class="form-field">
           <label for="formHobby" class="form-label">Hobby *</label>
-          <input id="formHobby" type="text" class="input" list="hobbyDatalist" required placeholder="Pick or type a hobby..." />
+          <input id="formHobby" type="text" class="input" list="hobbyDatalist" required />
           <datalist id="hobbyDatalist"></datalist>
         </div>
         <div class="form-field">
           <label for="formNotes" class="form-label">Notes</label>
-          <textarea id="formNotes" rows="3" class="textarea" placeholder="Podcast names, book pages, links, prompts..."></textarea>
+          <textarea id="formNotes" rows="3" class="textarea"></textarea>
         </div>
-        <div id="formTagGroups" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div id="formTagGroups" style="display:flex; flex-direction:column; gap:10px;"></div>
       </form>
       <div class="modal-footer end">
         <button type="button" class="btn" data-close="activityModal">Cancel</button>
@@ -850,18 +643,15 @@
   <div id="presetModal" class="modal-backdrop hidden">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <div>
-          <h2 class="modal-title">Save Preset</h2>
-          <p class="modal-subtitle">Save your current include/exclude filters.</p>
-        </div>
-        <button type="button" class="modal-close" data-close="presetModal" aria-label="Close">×</button>
+        <h2 class="modal-title">Save Preset</h2>
+        <button type="button" class="btn btn-sm" data-close="presetModal">×</button>
       </div>
       <div class="modal-body">
-        <input id="presetNameInput" type="text" class="input" placeholder="e.g., Cozy evening tea" />
+        <input id="presetNameInput" type="text" class="input" placeholder="Preset name..." />
       </div>
       <div class="modal-footer end">
         <button type="button" class="btn" data-close="presetModal">Cancel</button>
-        <button id="confirmSavePresetBtn" type="button" class="btn btn-primary">Save Preset</button>
+        <button id="confirmPresetBtn" type="button" class="btn btn-primary">Save</button>
       </div>
     </div>
   </div>
@@ -872,20 +662,13 @@
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Manage Filters</h2>
-          <p class="modal-subtitle">Add, rename, or remove filter options. Changes update activities &amp; presets automatically.</p>
+          <p class="modal-sub">Add or remove options across filter groups.</p>
         </div>
-        <button type="button" class="modal-close" data-close="manageFiltersModal" aria-label="Close">×</button>
+        <button type="button" class="btn btn-sm" data-close="manageFiltersModal">×</button>
       </div>
       <div id="manageFiltersBody" class="modal-body"></div>
       <div class="modal-footer">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button id="reqResetFiltersBtn" type="button" class="btn btn-danger btn-sm">Reset Filters to Defaults</button>
-          <span id="confirmResetFiltersWrap" class="hidden" style="display:inline-flex; align-items:center; gap:6px; font-size:12px;">
-            Reset all 8 groups?
-            <button id="yesResetFiltersBtn" type="button" class="btn btn-danger-solid btn-sm">Yes</button>
-            <button id="noResetFiltersBtn" type="button" class="btn btn-sm">Cancel</button>
-          </span>
-        </div>
+        <button id="resetFiltersBtn" type="button" class="btn btn-danger btn-sm">Reset Filters</button>
         <button type="button" class="btn btn-primary" data-close="manageFiltersModal">Done</button>
       </div>
     </div>
@@ -897,41 +680,27 @@
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Backup / Data</h2>
-          <p class="modal-subtitle">Export, import, or reset your Pocket Hobbies library.</p>
+          <p class="modal-sub">Export, copy, import, or reset your library.</p>
         </div>
-        <button type="button" class="modal-close" data-close="backupModal" aria-label="Close">×</button>
+        <button type="button" class="btn btn-sm" data-close="backupModal">×</button>
       </div>
       <div class="modal-body">
         <div class="panel-box">
-          <h4 style="color:var(--emerald-bright);">Export JSON</h4>
-          <p>Download a backup file or copy your entire library to the clipboard.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <strong style="color:var(--emerald-bright);">Export</strong>
+          <div style="display:flex; gap:8px;">
             <button id="downloadJsonBtn" type="button" class="btn btn-primary btn-sm">Download JSON</button>
             <button id="copyJsonBtn" type="button" class="btn btn-sm">Copy JSON</button>
           </div>
         </div>
-
         <div class="panel-box">
-          <h4 style="color:var(--sky);">Import JSON</h4>
-          <p>Upload a JSON file or paste JSON below. Supports both old and new formats automatically.</p>
-          <input id="importFileInput" type="file" accept=".json,application/json" style="font-size:12px; color:var(--muted);" />
-          <textarea id="importTextarea" rows="4" class="textarea" style="font-family:monospace; font-size:11px;" placeholder='{"activities": [...], "hobbies": [...], "presets": [...], "filterGroups": [...]}'></textarea>
-          <div>
-            <button id="importJsonBtn" type="button" class="btn btn-sky btn-sm">Import &amp; Save</button>
-          </div>
+          <strong style="color:var(--sky);">Import</strong>
+          <input id="importFile" type="file" accept=".json,application/json" />
+          <textarea id="importText" rows="4" class="textarea" placeholder="Paste JSON here..."></textarea>
+          <div><button id="importJsonBtn" type="button" class="btn btn-sky btn-sm">Import &amp; Save</button></div>
         </div>
-
         <div class="panel-box">
-          <h4 style="color:var(--rose-bright);">Reset to Starter Library</h4>
-          <p>Restore the original pre-loaded activities, hobbies, presets, and filter groups.</p>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button id="reqResetLibBtn" type="button" class="btn btn-danger btn-sm">Reset Library</button>
-            <span id="confirmResetLibWrap" class="hidden" style="display:inline-flex; align-items:center; gap:6px; font-size:12px;">
-              Are you sure?
-              <button id="yesResetLibBtn" type="button" class="btn btn-danger-solid btn-sm">Yes, Reset</button>
-              <button id="noResetLibBtn" type="button" class="btn btn-sm">Cancel</button>
-            </span>
-          </div>
+          <strong style="color:var(--rose-bright);">Reset</strong>
+          <div><button id="resetLibraryBtn" type="button" class="btn btn-danger btn-sm">Reset to Starter Library</button></div>
         </div>
       </div>
       <div class="modal-footer end">
@@ -940,19 +709,15 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="toast hidden"></div>
 
   <script>
     (function () {
       'use strict';
 
-      // =======================================================================
-      // 1. CONSTANTS & PRE-LOADED STARTER DATA
-      // =======================================================================
-      const STORAGE_KEY = 'pocket_hobbies_v3_clean';
+      const STORAGE_KEY = 'pocket_hobbies_v4_stable';
 
-      const DEFAULT_FILTER_GROUPS = [
+      const DEFAULT_GROUPS = [
         { key: 'seasonal', label: '★ Seasonal Focus', options: ['seasonal focus'] },
         { key: 'time', label: 'Time available', options: ['<5min', '~10min', '~30min', 'an hour'] },
         { key: 'physical', label: 'Physical state', options: ['in bed', 'walking', 'must sit', 'active', 'silent'] },
@@ -960,1085 +725,585 @@
         { key: 'energy', label: 'Mental energy', options: ['zero', 'light', 'stimulating', 'creative', 'deep focus'] },
         { key: 'interruptibility', label: 'Interruptibility', options: ['need flow', 'checkpoints', 'drop anytime'] },
         { key: 'setup', label: 'Setup', options: ['none', 'phone', 'headphones', 'pen and paper', 'change clothes', 'hobby gear', 'on location'] },
-        { key: 'interaction', label: 'Interaction', options: ['input', 'output'] },
+        { key: 'interaction', label: 'Interaction', options: ['input', 'output'] }
       ];
 
-      const STARTER_PRESETS = [
-        {
-          id: 'p-walking-listening',
-          name: 'Walking & listening',
-          filters: {
-            include: { physical: ['walking'], setup: ['headphones'] },
-            exclude: {},
-          },
-        },
-      ];
-
-      function makeAct(id, title, hobby, notes, tags) {
-        const cleanTags = {};
-        DEFAULT_FILTER_GROUPS.forEach((g) => {
-          cleanTags[g.key] = Array.isArray(tags[g.key]) ? tags[g.key] : [];
-        });
-        return { id, title, hobby, notes: notes || '', tags: cleanTags };
+      function act(id, title, hobby, notes, tags) {
+        const t = {};
+        DEFAULT_GROUPS.forEach((g) => { t[g.key] = Array.isArray(tags[g.key]) ? tags[g.key] : []; });
+        return { id, title, hobby, notes: notes || '', tags: t };
       }
 
       const STARTER_ACTIVITIES = [
-        makeAct('a-01', 'Flashcards', 'learning', 'NATO alphabet, maps', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-02', 'Guided yoga session', 'yoga', '', { time: ['~30min', 'an hour'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['need flow'], setup: ['change clothes', 'headphones', 'phone'], interaction: ['output'] }),
-        makeAct('a-03', '3 sun salutations', 'yoga', 'up, fold, halfway, cobra, dog, up', { time: ['<5min'], physical: ['active', 'silent'], environment: ['outside', 'inside', 'hot', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-04', 'Free write a prompt or random idea', 'writing', '', { time: ['~30min', 'an hour'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-05', 'Work on draft', 'writing', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-06', 'Character study', 'writing', '', { time: ['~10min'], physical: ['in bed', 'walking', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['pen and paper', 'phone', 'none'], interaction: ['output'] }),
-        makeAct('a-07', 'Walk and podcast', 'walking', 'science, italian', { time: ['~30min'], physical: ['walking'], environment: ['outside'], energy: ['light'], interruptibility: ['need flow'], setup: ['on location', 'none', 'headphones', 'phone'], interaction: ['output'] }),
-        makeAct('a-08', 'Full body floor stretch', 'stretching', 'Youtube/app', { time: ['~30min'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['zero'], interruptibility: ['checkpoints'], setup: ['phone', 'none'], interaction: ['output'] }),
-        makeAct('a-09', '5min posture stretch', 'stretching', '', { time: ['<5min'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'hot', 'caretaking'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-10', '10min bodyweight circuit', 'strength training', 'dips, squats, pushups, planks etc', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['active'], environment: ['inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-11', '10min weight circuit', 'strength training', 'bent rows (+overhead press), barbell squats/deadlifts', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['active'], environment: ['outside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
-        makeAct('a-12', 'Full recommended routine', 'strength training', 'Use checklist', { seasonal: ['seasonal focus'], time: ['~30min', 'an hour'], physical: ['active'], environment: ['outside', 'inside'], energy: ['stimulating'], interruptibility: ['need flow', 'checkpoints'], setup: ['change clothes', 'hobby gear'], interaction: ['output'] }),
-        makeAct('a-13', 'Read a journal article', 'science', "ask gemini what's new", { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['outside', 'inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-14', 'Read a chapter of a goal book', 'reading', '', { seasonal: ['seasonal focus'], time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
-        makeAct('a-15', 'Read 5 pages non-fiction', 'reading', '', { time: ['~10min', '<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
-        makeAct('a-16', 'Read an article', 'reading', '', { time: ['~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-17', 'Create a puzzle for puzzle book', 'puzzles/trivia/word games', '', { time: ['~10min', '~30min'], physical: ['must sit', 'silent', 'in bed'], environment: ['inside', 'nap-trapped', 'hot', 'outside'], energy: ['creative'], interruptibility: ['checkpoints'], setup: ['none', 'pen and paper', 'phone'], interaction: ['output'] }),
-        makeAct('a-18', 'Draft a poem', 'poetry', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-19', 'Memorise one verse', 'poetry', 'Poem or speech', { time: ['<5min', '~10min'], physical: ['in bed', 'silent', 'walking'], environment: ['hot', 'nap-trapped', 'outside', 'inside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'none'], interaction: ['input', 'output'] }),
-        makeAct('a-20', 'Practice scales', 'piano', '', { time: ['~10min'], physical: ['must sit'], environment: ['inside', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output', 'input'] }),
-        makeAct('a-21', 'Specimen walk', 'nature journal', 'go for a walk and collect some specimens to journal about', { time: ['~10min', '~30min'], physical: ['walking'], environment: ['outside', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-22', '15min drawing book', 'drawing', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper', 'hobby gear'], interaction: ['output'] }),
-        makeAct('a-23', 'Hieroglyphs flash cards', 'learning', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'hot', 'outside'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-24', 'Read 1 chapter learn chess book', 'learn chess', '', { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
-        makeAct('a-25', 'Play a chess game', 'learn chess', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-26', 'Call mum for 10min chat', 'italian language learning', '', { time: ['~10min'], physical: ['walking'], environment: ['inside', 'outside', 'hot'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output', 'input'] }),
-        makeAct('a-27', 'One app lesson', 'italian language learning', '', { time: ['<5min'], physical: ['in bed'], environment: ['inside', 'nap-trapped'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['headphones', 'phone'], interaction: ['input'] }),
-        makeAct('a-28', 'Read 1 chapter secondo il metodo', 'italian language learning', '', { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints', 'need flow'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-29', 'Schedule meet up', 'friends', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-30', 'Call a friend', 'friends', 'Or schedule a call', { time: ['~10min', '~30min'], physical: ['walking'], environment: ['inside', 'outside'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-31', 'Edit monthly video', 'family video making', '', { seasonal: ['seasonal focus'], time: ['~30min', 'an hour'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['creative'], interruptibility: ['need flow', 'checkpoints'], setup: ['phone', 'headphones'], interaction: ['output'] }),
-        makeAct('a-32', 'Upload month of pics and clips', 'family video making', '', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['in bed', 'silent'], environment: ['nap-trapped', 'inside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'headphones'], interaction: ['output'] }),
-        makeAct('a-33', 'Practice 1 thing from learn to draw book', 'drawing', 'kawaii, pokemon etc', { time: ['~10min', '<5min'], physical: ['must sit', 'silent'], environment: ['caretaking', 'inside', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['hobby gear', 'pen and paper'], interaction: ['output'] }),
-        makeAct('a-34', 'Try-your-best drawing', 'drawing', '', { time: ['an hour'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-35', 'Exercise from drawing book', 'drawing', 'Drawing from right side of brain, Fun with a pencil, Drawabox', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper', 'hobby gear', 'phone'], interaction: ['output'] }),
-        makeAct('a-36', 'Quick sketch of a household object', 'drawing', '', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-37', 'Learn to dance video', 'dancing', 'check phone notes', { time: ['~10min', '~30min'], physical: ['active'], environment: ['inside', 'hot', 'caretaking'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output', 'input'] }),
-        makeAct('a-38', 'Learn to shuffle video', 'dancing', 'https://m.youtube.com/playlist?list=PLZCkBFiYTRhndhhgWhyK1qG563TbyNJkL', { time: ['~30min'], physical: ['active'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['phone', 'headphones'], interaction: ['input', 'output'] }),
-        makeAct('a-39', 'Do a cryptic crossword', 'cryptic crosswords', 'Guardian or book', { time: ['~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['none', 'phone'], interaction: ['output'] }),
-        makeAct('a-40', 'Design pokemon blop', 'crochet', '', { time: ['~10min'], physical: ['silent', 'must sit'], environment: ['inside', 'caretaking'], energy: ['creative'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-41', 'Colour a page', 'colouring in', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow', 'checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
-        makeAct('a-42', 'Stargazing session', 'astronomy', '', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['silent'], environment: ['outside', 'night'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone', 'none'], interaction: ['output'] }),
-        makeAct('a-43', 'Study 1 constellation', 'astronomy', 'stellarium', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['in bed', 'silent'], environment: ['nap-trapped', 'caretaking', 'inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-44', 'Watch art lecture', 'art', 'Ways of seeing', { time: ['~30min'], physical: ['in bed', 'silent'], environment: ['nap-trapped', 'inside', 'hot', 'outside'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone', 'headphones'], interaction: ['input'] }),
-        makeAct('a-45', 'Visit gallery', 'art', '', { time: ['an hour'], physical: ['active'], environment: ['hot'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['on location'], interaction: ['input'] }),
-        makeAct('a-46', 'Listen to an Italian podcast episode', 'italian language learning', 'Coffee Break Italian, Stories in Slow Italian, News in Slow Italian, podart, Podcast Italiano\n\ncombine with walk, stretch, colouring', { time: ['~10min'], physical: ['silent', 'walking', 'in bed'], environment: ['nap-trapped', 'inside', 'outside', 'hot'], energy: ['light', 'stimulating'], interruptibility: ['drop anytime'], setup: ['phone', 'headphones'], interaction: ['input'] }),
-        makeAct('a-47', 'Name 10 things you see around you in Italian', 'italian language learning', '', { time: ['<5min'], physical: ['walking', 'silent', 'in bed'], environment: ['inside', 'outside', 'caretaking', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-48', 'Solve just 1 clue from a cryptic crossword', 'cryptic crosswords', 'crossword book or app', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-49', 'Do a chess tactic puzzle', 'learn chess', 'lichess', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-50', "Check tonight's moon phase and visible planets", 'astronomy', 'Stellarium', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'outside', 'caretaking'], energy: ['light', 'zero'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-51', 'Step outside to spot 1 constellation or satellite', 'astronomy', '', { seasonal: ['seasonal focus'], time: ['~10min'], environment: ['outside', 'night'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'] }),
-        makeAct('a-52', 'Go for a birdwatching walk', 'walking', '', { time: ['an hour'], physical: ['walking', 'active'], environment: ['outside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'none', 'on location'], interaction: ['output'] }),
-        makeAct('a-53', 'Listen to a short science podcast', 'science', 'Ologies, Short Wave, Science Vs, Radiolab best of\n\npair with stretch, walking, colouring', { time: ['~10min', '~30min'], physical: ['walking', 'in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone', 'headphones'], interaction: ['input'] }),
-        makeAct('a-54', 'Browse one famous painting and read its backstory', 'art', 'Try Google Arts & Culture daily feature or Wikimedia Commons.', { time: ['~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-55', 'Tend a houseplant', 'plants', 'Remove dead leaves, water\nAdd soil, repot', { time: ['~10min', '~30min'], physical: ['active', 'silent'], environment: ['inside', 'hot', 'caretaking'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-56', '30 minute run', 'running', '', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['active'], environment: ['outside'], energy: ['light'], interruptibility: ['need flow'], setup: ['change clothes'], interaction: ['output'] }),
-        makeAct('a-57', 'Read 3 pages of your current book', 'reading', '', { time: ['<5min'], physical: ['in bed', 'silent', 'must sit'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime', 'checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
-        makeAct('a-58', 'Do a set of squats, wall pushups, deadbugs, or glute bridges', 'strength training', '', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-59', '5-minute blind contour sketch of a nearby object', 'drawing', 'Look only at the object (a mug, leaf, or hand), keep your pen on the paper, and embrace the wonky lines.', { seasonal: ['seasonal focus'], time: ['<5min', '~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative', 'light'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-60', 'Walk around paddock track', 'walking', 'Notice 3 colours, 2 sounds, and the temperature on your face.', { time: ['~10min'], physical: ['walking'], environment: ['outside'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-61', '2-minute neck, shoulder, and chest stretch', 'stretching', 'Roll shoulders back 5x, gentle ear-to-shoulder hold 20s each side, open arms wide to undo slouching.', { time: ['<5min'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-62', 'Send a message, photo, or meme to a friend', 'friends', '', { time: ['<5min'], physical: ['in bed', 'walking', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-63', 'Put on 1 upbeat song and dance until it ends', 'dancing', '', { time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking', 'hot'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-64', 'Brew a cup of tea and drink it slowly', 'drink tea', 'While the kettle boils, take 3 deep breaths and stretch', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-65', 'Do a Khan Academy lesson', 'maths', '', { time: ['~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'hot'], energy: ['stimulating', 'deep focus'], interruptibility: ['checkpoints'], setup: ['phone', 'pen and paper'], interaction: ['output'] }),
-        makeAct('a-66', 'Practice loud whistle', 'learning', 'fff-thhh\n\nhttps://m.youtube.com/watch?v=viKTznXnT6k', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['walking'], environment: ['outside', 'inside', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
-        makeAct('a-67', 'Practice sheet music', 'piano', '', { time: ['~10min'], physical: ['must sit'], environment: ['inside', 'caretaking'], energy: ['stimulating', 'deep focus', 'creative'], interruptibility: ['need flow', 'drop anytime'], setup: ['hobby gear'], interaction: ['output'] }),
-        makeAct('a-68', 'Favourite 3 great clips and delete 5 blurry duplicates', 'family video making', "Future-you will love having the best moments already starred when it's time to make a monthly reel.", { time: ['<5min', '~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
-        makeAct('a-69', 'Colour in just one small section', 'colouring in', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['creative', 'zero'], interruptibility: ['drop anytime', 'need flow'], setup: ['hobby gear'], interaction: ['output'] }),
-        makeAct('a-70', 'Read one poem', 'poetry', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['input'] }),
-        makeAct('a-71', 'Jot date, weather, and 1 nature observation', 'nature journal', 'Use the 3-word prompt: I notice, I wonder, it reminds me of... Add a tiny doodle if you have time.', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['outside', 'inside'], energy: ['light', 'creative'], interruptibility: ['checkpoints'], setup: ['pen and paper'], interaction: ['output'] }),
-        makeAct('a-72', 'Crochet a granny square', 'crochet', 'Put a stitch marker on your active loop when stopping so picking it up later is effortless.', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
-        makeAct('a-73', 'Play a quick daily game', 'puzzles/trivia/word games', 'Clues by Sam, Wordle, Connections, Bushwalk, Krillion, Guardian puzzles', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'] }),
+        act('a-1798516306065', 'Flashcards', 'learning', 'NATO alphabet, maps', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
+        act('a-1798504608644', 'Guided yoga session', 'yoga', '', { time: ['~30min', 'an hour'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['need flow'], setup: ['change clothes', 'headphones', 'phone'], interaction: ['output'] }),
+        act('a-1798504568136', '3 sun salutations', 'yoga', 'up, fold, halfway, cobra, dog, up', { time: ['<5min'], physical: ['active', 'silent'], environment: ['outside', 'inside', 'hot', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-1798504461550', 'Free write a prompt or random idea', 'writing', '', { time: ['~30min', 'an hour'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-1798502506472', 'Work on draft', 'writing', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-1798502454198', 'Character study', 'writing', '', { time: ['~10min'], physical: ['in bed', 'walking', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['pen and paper', 'phone', 'none'], interaction: ['output'] }),
+        act('a-1798502350556', 'Walk and podcast', 'walking', 'science, italian', { time: ['~30min'], physical: ['walking'], environment: ['outside'], energy: ['light'], interruptibility: ['need flow'], setup: ['on location', 'none', 'headphones', 'phone'], interaction: ['output'] }),
+        act('a-1798502148244', 'Full body floor stretch', 'stretching', 'Youtube/app', { time: ['~30min'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['zero'], interruptibility: ['checkpoints'], setup: ['phone', 'none'], interaction: ['output'] }),
+        act('a-1798502112408', '5min posture stretch', 'stretching', '', { time: ['<5min'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'hot', 'caretaking'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-1798502004213', '10min bodyweight circuit', 'strength training', 'dips, squats, pushups, planks etc', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['active'], environment: ['inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['none'], interaction: ['output'] }),
+        act('a-1798501939814', '10min weight circuit', 'strength training', 'bent rows (+overhead press), barbell squats/deadlifts', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['active'], environment: ['outside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
+        act('a-1798501796721', 'Full recommended routine', 'strength training', 'Use checklist', { seasonal: ['seasonal focus'], time: ['~30min', 'an hour'], physical: ['active'], environment: ['outside', 'inside'], energy: ['stimulating'], interruptibility: ['need flow', 'checkpoints'], setup: ['change clothes', 'hobby gear'], interaction: ['output'] }),
+        act('a-1798501670662', 'Read a journal article', 'science', "ask gemini what's new", { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['outside', 'inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['input'] }),
+        act('a-1798501520603', 'Read a chapter of a goal book', 'reading', '', { seasonal: ['seasonal focus'], time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
+        act('a-1798501471159', 'Read 5 pages non-fiction', 'reading', '', { time: ['~10min', '<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
+        act('a-1798501429357', 'Read an article', 'reading', '', { time: ['~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['input'] }),
+        act('a-1798495400197', 'Create a puzzle for puzzle book', 'puzzles/trivia/word games', '', { time: ['~10min', '~30min'], physical: ['must sit', 'silent', 'in bed'], environment: ['inside', 'nap-trapped', 'hot', 'outside'], energy: ['creative'], interruptibility: ['checkpoints'], setup: ['none', 'pen and paper', 'phone'], interaction: ['output'] }),
+        act('a-1798495334682', 'Draft a poem', 'poetry', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-1798495299848', 'Memorise one verse', 'poetry', 'Poem or speech', { time: ['<5min', '~10min'], physical: ['in bed', 'silent', 'walking'], environment: ['hot', 'nap-trapped', 'outside', 'inside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'none'], interaction: ['input', 'output'] }),
+        act('a-1798495078912', 'Practice scales', 'piano', '', { time: ['~10min'], physical: ['must sit'], environment: ['inside', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output', 'input'] }),
+        act('a-1798495004659', 'Specimen walk', 'nature journal', 'go for a walk and collect some specimens to journal about', { time: ['~10min', '~30min'], physical: ['walking'], environment: ['outside', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-1798494914115', '15min drawing book', 'drawing', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper', 'hobby gear'], interaction: ['output'] }),
+        act('a-1798459131507', 'Hieroglyphs flash cards', 'learning', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'hot', 'outside'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
+        act('a-1798456461738', 'Read 1 chapter learn chess book', 'learn chess', '', { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
+        act('a-1798456412786', 'Play a chess game', 'learn chess', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output'] }),
+        act('a-1798456368416', 'Call mum for 10min chat', 'italian language learning', '', { time: ['~10min'], physical: ['walking'], environment: ['inside', 'outside', 'hot'], energy: ['deep focus'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output', 'input'] }),
+        act('a-1798456300401', 'One app lesson', 'italian language learning', '', { time: ['<5min'], physical: ['in bed'], environment: ['inside', 'nap-trapped'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['headphones', 'phone'], interaction: ['input'] }),
+        act('a-1798456256813', 'Read 1 chapter secondo il metodo', 'italian language learning', '', { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['checkpoints', 'need flow'], setup: ['phone'], interaction: ['input'] }),
+        act('a-1798456115772', 'Schedule meet up', 'friends', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
+        act('a-1798456083290', 'Call a friend', 'friends', 'Or schedule a call', { time: ['~10min', '~30min'], physical: ['walking'], environment: ['inside', 'outside'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['output'] }),
+        act('a-1798455934786', 'Edit monthly video', 'family video making', '', { seasonal: ['seasonal focus'], time: ['~30min', 'an hour'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['creative'], interruptibility: ['need flow', 'checkpoints'], setup: ['phone', 'headphones'], interaction: ['output'] }),
+        act('a-1798455852276', 'Upload month of pics and clips', 'family video making', '', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['in bed', 'silent'], environment: ['nap-trapped', 'inside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'headphones'], interaction: ['output'] }),
+        act('a-1798455638311', 'Practice 1 thing from learn to draw book', 'drawing', 'kawaii, pokemon etc', { time: ['~10min', '<5min'], physical: ['must sit', 'silent'], environment: ['caretaking', 'inside', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['hobby gear', 'pen and paper'], interaction: ['output'] }),
+        act('a-1798455569244', 'Try-your-best drawing', 'drawing', '', { time: ['an hour'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-1798455510871', 'Exercise from drawing book', 'drawing', 'Drawing from right side of brain, Fun with a pencil, Drawabox', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper', 'hobby gear', 'phone'], interaction: ['output'] }),
+        act('a-1798455443104', 'Quick sketch of a household object', 'drawing', '', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-1798455362013', 'Learn to dance video', 'dancing', 'check phone notes', { time: ['~10min', '~30min'], physical: ['active'], environment: ['inside', 'hot', 'caretaking'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output', 'input'] }),
+        act('a-1798455079594', 'Learn to shuffle video', 'dancing', 'https://m.youtube.com/playlist?list=PLZCkBFiYTRhndhhgWhyK1qG563TbyNJkL', { time: ['~30min'], physical: ['active'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['phone', 'headphones'], interaction: ['input', 'output'] }),
+        act('a-1798454766419', 'Do a cryptic crossword', 'cryptic crosswords', 'Guardian or book', { time: ['~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['none', 'phone'], interaction: ['output'] }),
+        act('a-1798454692275', 'Design pokemon blop', 'crochet', '', { time: ['~10min'], physical: ['silent', 'must sit'], environment: ['inside', 'caretaking'], energy: ['creative'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-1798454591976', 'Colour a page', 'colouring in', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow', 'checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
+        act('a-1798454414318', 'Stargazing session', 'astronomy', '', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['silent'], environment: ['outside', 'night'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone', 'none'], interaction: ['output'] }),
+        act('a-1798454361180', 'Study 1 constellation', 'astronomy', 'stellarium', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['in bed', 'silent'], environment: ['nap-trapped', 'caretaking', 'inside', 'outside', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
+        act('a-1798454260146', 'Watch art lecture', 'art', 'Ways of seeing', { time: ['~30min'], physical: ['in bed', 'silent'], environment: ['nap-trapped', 'inside', 'hot', 'outside'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone', 'headphones'], interaction: ['input'] }),
+        act('a-1798454113146', 'Visit gallery', 'art', '', { time: ['an hour'], physical: ['active'], environment: ['hot'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['on location'], interaction: ['input'] }),
+        act('a-1', 'Listen to an Italian podcast episode', 'italian language learning', 'Coffee Break Italian, Stories in Slow Italian, News in Slow Italian, podart, Podcast Italiano', { time: ['~10min'], physical: ['silent', 'walking', 'in bed'], environment: ['nap-trapped', 'inside', 'outside', 'hot'], energy: ['light', 'stimulating'], interruptibility: ['drop anytime'], setup: ['phone', 'headphones'], interaction: ['input'] }),
+        act('a-2', 'Name 10 things you see around you in Italian', 'italian language learning', '', { time: ['<5min'], physical: ['walking', 'silent', 'in bed'], environment: ['inside', 'outside', 'caretaking', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-3', 'Solve just 1 clue from a cryptic crossword', 'cryptic crosswords', 'crossword book or app', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
+        act('a-4', 'Do a chess tactic puzzle', 'learn chess', 'lichess', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped', 'caretaking'], energy: ['stimulating'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
+        act('a-5', "Check tonight's moon phase and visible planets", 'astronomy', 'Stellarium', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'outside', 'caretaking'], energy: ['light', 'zero'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
+        act('a-6', 'Step outside to spot 1 constellation or satellite', 'astronomy', '', { seasonal: ['seasonal focus'], time: ['~10min'], environment: ['outside', 'night'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['input'] }),
+        act('a-7', 'Go for a birdwatching walk', 'walking', '', { time: ['an hour'], physical: ['walking', 'active'], environment: ['outside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'none', 'on location'], interaction: ['output'] }),
+        act('a-8', 'Listen to a short science podcast', 'science', 'Ologies, Short Wave, Science Vs, Radiolab best of', { time: ['~10min', '~30min'], physical: ['walking', 'in bed', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone', 'headphones'], interaction: ['input'] }),
+        act('a-9', 'Browse one famous painting and read its backstory', 'art', 'Google Arts & Culture', { time: ['~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['input'] }),
+        act('a-10', 'Tend a houseplant', 'plants', 'Remove dead leaves, water, repot', { time: ['~10min', '~30min'], physical: ['active', 'silent'], environment: ['inside', 'hot', 'caretaking'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['none'], interaction: ['output'] }),
+        act('a-11', '30 minute run', 'running', '', { seasonal: ['seasonal focus'], time: ['~30min'], physical: ['active'], environment: ['outside'], energy: ['light'], interruptibility: ['need flow'], setup: ['change clothes'], interaction: ['output'] }),
+        act('a-12', 'Read 3 pages of your current book', 'reading', '', { time: ['<5min'], physical: ['in bed', 'silent', 'must sit'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime', 'checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
+        act('a-14', 'Do a set of squats, wall pushups, deadbugs, or glute bridges', 'strength training', '', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking', 'hot'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-15', '5-minute blind contour sketch of a nearby object', 'drawing', 'Keep pen on paper', { seasonal: ['seasonal focus'], time: ['<5min', '~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside', 'hot'], energy: ['creative', 'light'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-16', 'Walk around paddock track', 'walking', 'Notice 3 colours, 2 sounds', { time: ['~10min'], physical: ['walking'], environment: ['outside'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-17', '2-minute neck, shoulder, and chest stretch', 'stretching', 'Roll shoulders back 5x', { time: ['<5min'], physical: ['active', 'silent'], environment: ['inside', 'outside', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-18', 'Send a message, photo, or meme to a friend', 'friends', '', { time: ['<5min'], physical: ['in bed', 'walking', 'silent'], environment: ['inside', 'outside', 'hot', 'nap-trapped'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
+        act('a-19', 'Put on 1 upbeat song and dance until it ends', 'dancing', '', { time: ['<5min'], physical: ['active'], environment: ['inside', 'caretaking', 'hot'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
+        act('a-20', 'Brew a cup of tea and drink it slowly', 'drink tea', '3 deep breaths while kettle boils', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-21', 'Do a Khan Academy lesson', 'maths', '', { time: ['~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped', 'hot'], energy: ['stimulating', 'deep focus'], interruptibility: ['checkpoints'], setup: ['phone', 'pen and paper'], interaction: ['output'] }),
+        act('a-22', 'Practice loud whistle', 'learning', 'fff-thhh', { seasonal: ['seasonal focus'], time: ['<5min'], physical: ['walking'], environment: ['outside', 'inside', 'caretaking'], energy: ['zero'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-23', 'Practice sheet music', 'piano', '', { time: ['~10min'], physical: ['must sit'], environment: ['inside', 'caretaking'], energy: ['stimulating', 'deep focus', 'creative'], interruptibility: ['need flow', 'drop anytime'], setup: ['hobby gear'], interaction: ['output'] }),
+        act('a-24', 'Favourite 3 great clips and delete 5 blurry duplicates', 'family video making', '', { time: ['<5min', '~10min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['zero', 'light'], interruptibility: ['drop anytime'], setup: ['phone'], interaction: ['output'] }),
+        act('a-27', 'Colour in just one small section', 'colouring in', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['creative', 'zero'], interruptibility: ['drop anytime', 'need flow'], setup: ['hobby gear'], interaction: ['output'] }),
+        act('a-28', 'Read one poem', 'poetry', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['input'] }),
+        act('a-29', 'Jot date, weather, and 1 nature observation', 'nature journal', 'I notice, I wonder...', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['outside', 'inside'], energy: ['light', 'creative'], interruptibility: ['checkpoints'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-30', 'Crochet a granny square', 'crochet', 'Use stitch marker', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
+        act('a-31', 'Play a quick daily game', 'puzzles/trivia/word games', 'Wordle, Connections, Clues by Sam', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'] })
       ];
 
-      const STARTER_HOBBIES = [
-        'art', 'astronomy', 'birdwatching', 'colouring in', 'crochet',
-        'cryptic crosswords', 'dancing', 'drawing', 'drink tea',
-        'family video making', 'friends', 'italian language learning',
-        'learn chess', 'learning', 'maths', 'nature journal', 'piano',
-        'plants', 'poetry', 'puzzles/trivia/word games', 'reading',
-        'running', 'science', 'strength training', 'stretching',
-        'walking', 'writing', 'yoga'
+      const STARTER_PRESETS = [
+        { id: 'p-walk-listen', name: 'Walking & listening', filters: { include: { physical: ['walking'], setup: ['headphones'] }, exclude: {} } }
       ];
 
-      // =======================================================================
-      // 2. STATE & HELPERS
-      // =======================================================================
       const state = {
+        groups: [],
         activities: [],
         hobbies: [],
         presets: [],
-        filterGroups: [],
         include: {},
         exclude: {},
-        selectedHobby: '',
-        searchQuery: '',
+        hobby: '',
+        search: '',
         expandedId: null,
-        pendingDeleteId: null,
+        deleteId: null,
+        filtersOpen: false
       };
 
-      const suggestState = {
-        pool: [],
-        cursor: 0,
-      };
-
-      const manageUI = {
-        editing: null,       // { key, oldOption }
-        pendingDelete: null, // { key, option }
-      };
-
+      const suggest = { pool: [], cursor: 0 };
       let formTags = {};
       let toastTimer = null;
 
-      function clone(v) {
-        return JSON.parse(JSON.stringify(v));
-      }
+      const clone = (v) => JSON.parse(JSON.stringify(v));
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-      function emptyGroupMap() {
-        const map = {};
-        state.filterGroups.forEach((g) => { map[g.key] = []; });
-        return map;
-      }
-
-      function isSeasonal(act) {
-        return Boolean(act && act.tags && Array.isArray(act.tags.seasonal) && act.tags.seasonal.includes('seasonal focus'));
-      }
-
-      function setSaveBadge(saved) {
-        const badge = document.getElementById('saveStatus');
-        const text = document.getElementById('saveStatusText');
-        if (saved) {
-          badge.classList.remove('warn');
-          text.textContent = 'Saved';
-        } else {
-          badge.classList.add('warn');
-          text.textContent = 'Memory only';
-        }
-      }
-
-      function showToast(msg) {
+      function toast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
       }
 
-      // Normalize imported/loaded data from either old or new JSON format
-      function normalizeActivity(raw) {
-        const hobby = String(raw.hobby || '').trim().toLowerCase() === 'learn to whistle'
-          ? 'learning'
-          : String(raw.hobby || 'general').trim().toLowerCase();
+      function setSavedBadge(ok) {
+        const b = document.getElementById('saveBadge');
+        b.textContent = ok ? 'Saved' : 'Memory only';
+        b.classList.toggle('warn', !ok);
+      }
 
-        const rawTags = raw.tags && typeof raw.tags === 'object' ? raw.tags : {};
-        const tags = {};
-        state.filterGroups.forEach((g) => {
-          tags[g.key] = Array.isArray(rawTags[g.key]) ? [...new Set(rawTags[g.key].map(String))] : [];
+      function emptyMap() {
+        const m = {};
+        state.groups.forEach((g) => { m[g.key] = []; });
+        return m;
+      }
+
+      function isSeasonal(a) {
+        return Boolean(a && a.tags && Array.isArray(a.tags.seasonal) && a.tags.seasonal.includes('seasonal focus'));
+      }
+
+      function normalizePayload(raw) {
+        const groups = DEFAULT_GROUPS.map((def) => {
+          const found = raw && Array.isArray(raw.filterGroups) ? raw.filterGroups.find((x) => x && x.key === def.key) : null;
+          let opts = found && Array.isArray(found.options) ? found.options.map(String) : def.options.slice();
+          if (def.key === 'interaction') opts = opts.filter((o) => o !== 'seasonal focus');
+          return { key: def.key, label: def.label, options: [...new Set(opts)] };
         });
 
-        // Migrate old format: "seasonal focus" inside tags.interaction -> tags.seasonal
-        if (Array.isArray(tags.interaction) && tags.interaction.includes('seasonal focus')) {
-          tags.interaction = tags.interaction.filter((t) => t !== 'seasonal focus');
-          if (!Array.isArray(tags.seasonal)) tags.seasonal = [];
-          if (!tags.seasonal.includes('seasonal focus')) tags.seasonal.push('seasonal focus');
+        const rawActs = raw && Array.isArray(raw.activities) ? raw.activities : STARTER_ACTIVITIES;
+        const activities = rawActs.map((r, idx) => {
+          const hobby = String(r.hobby || 'general').trim().toLowerCase() === 'learn to whistle'
+            ? 'learning'
+            : String(r.hobby || 'general').trim().toLowerCase();
+          const tags = {};
+          groups.forEach((g) => {
+            const arr = r.tags && Array.isArray(r.tags[g.key]) ? r.tags[g.key].slice() : [];
+            tags[g.key] = [...new Set(arr)];
+          });
+          if (Array.isArray(tags.interaction) && tags.interaction.includes('seasonal focus')) {
+            tags.interaction = tags.interaction.filter((x) => x !== 'seasonal focus');
+            if (!tags.seasonal.includes('seasonal focus')) tags.seasonal.push('seasonal focus');
+          }
+          return {
+            id: String(r.id || ('a-' + idx + '-' + Date.now())),
+            title: String(r.title || 'Untitled').trim(),
+            hobby,
+            notes: String(r.notes || ''),
+            tags
+          };
+        });
+
+        const hSet = new Set(activities.map((a) => a.hobby));
+        if (raw && Array.isArray(raw.hobbies)) {
+          raw.hobbies.forEach((h) => {
+            const clean = String(h).trim().toLowerCase() === 'learn to whistle' ? 'learning' : String(h).trim().toLowerCase();
+            if (clean) hSet.add(clean);
+          });
         }
 
-        return {
-          id: String(raw.id || ('a-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
-          title: String(raw.title || 'Untitled').trim(),
-          hobby,
-          notes: String(raw.notes || ''),
-          tags,
-        };
-      }
-
-      function normalizeFilterGroups(groups) {
-        if (!Array.isArray(groups) || !groups.length) return clone(DEFAULT_FILTER_GROUPS);
-        return DEFAULT_FILTER_GROUPS.map((def) => {
-          const found = groups.find((g) => g && g.key === def.key);
-          let options = found && Array.isArray(found.options)
-            ? [...new Set(found.options.map((o) => String(o).trim()).filter(Boolean))]
-            : [...def.options];
-          if (def.key === 'interaction') {
-            options = options.filter((o) => o !== 'seasonal focus');
-          }
-          return { key: def.key, label: def.label, options };
-        });
-      }
-
-      function normalizePreset(raw) {
-        const inc = {};
-        const exc = {};
-        const rf = raw && raw.filters ? raw.filters : {};
-
-        if (rf.include && typeof rf.include === 'object') {
-          Object.keys(rf.include).forEach((k) => {
-            if (Array.isArray(rf.include[k]) && rf.include[k].length) inc[k] = [...rf.include[k]];
-          });
-          if (rf.exclude && typeof rf.exclude === 'object') {
-            Object.keys(rf.exclude).forEach((k) => {
-              if (Array.isArray(rf.exclude[k]) && rf.exclude[k].length) exc[k] = [...rf.exclude[k]];
-            });
-          }
-        } else {
-          // Old preset format: flat { groupKey: [options] }
-          Object.keys(rf).forEach((k) => {
-            if (Array.isArray(rf[k]) && rf[k].length) {
-              if (k === 'interaction' && rf[k].includes('seasonal focus')) {
-                const rest = rf[k].filter((x) => x !== 'seasonal focus');
-                if (rest.length) inc.interaction = rest;
-                inc.seasonal = ['seasonal focus'];
-              } else {
-                inc[k] = [...rf[k]];
+        const presets = raw && Array.isArray(raw.presets)
+          ? raw.presets.map((p, i) => ({
+              id: String(p.id || ('p-' + i)),
+              name: String(p.name || 'Preset'),
+              filters: {
+                include: (p.filters && p.filters.include) ? clone(p.filters.include) : (p.filters ? clone(p.filters) : {}),
+                exclude: (p.filters && p.filters.exclude) ? clone(p.filters.exclude) : {}
               }
-            }
-          });
-        }
-        return {
-          id: String(raw.id || ('p-' + Date.now())),
-          name: String(raw.name || 'Preset').trim(),
-          filters: { include: inc, exclude: exc },
-        };
+            }))
+          : clone(STARTER_PRESETS);
+
+        return { groups, activities, hobbies: [...hSet].sort((a, b) => a.localeCompare(b)), presets };
       }
 
-      function loadData() {
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            filterGroups: state.groups,
+            activities: state.activities,
+            hobbies: state.hobbies,
+            presets: state.presets
+          }));
+          setSavedBadge(true);
+        } catch (_) {
+          setSavedBadge(false);
+        }
+      }
+
+      function load() {
+        let parsed = null;
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            applyPayload(parsed);
-            setSaveBadge(true);
-            return;
-          }
-        } catch (err) {
-          setSaveBadge(false);
+          if (raw) parsed = JSON.parse(raw);
+          setSavedBadge(true);
+        } catch (_) {
+          setSavedBadge(false);
         }
-
-        // Load starter library
-        state.filterGroups = clone(DEFAULT_FILTER_GROUPS);
-        state.activities = clone(STARTER_ACTIVITIES);
-        state.hobbies = [...STARTER_HOBBIES];
-        state.presets = clone(STARTER_PRESETS);
-        state.include = emptyGroupMap();
-        state.exclude = emptyGroupMap();
-        saveData();
+        const norm = normalizePayload(parsed);
+        state.groups = norm.groups;
+        state.activities = norm.activities;
+        state.hobbies = norm.hobbies;
+        state.presets = norm.presets;
+        state.include = emptyMap();
+        state.exclude = emptyMap();
+        if (!parsed) save();
       }
 
-      function applyPayload(data) {
-        state.filterGroups = normalizeFilterGroups(data.filterGroups);
-        state.activities = Array.isArray(data.activities)
-          ? data.activities.map(normalizeActivity)
-          : clone(STARTER_ACTIVITIES);
-        const hList = Array.isArray(data.hobbies) && data.hobbies.length
-          ? data.hobbies.map((h) => (h === 'learn to whistle' ? 'learning' : String(h).trim().toLowerCase()))
-          : [...STARTER_HOBBIES];
-        state.activities.forEach((a) => {
-          if (a.hobby && !hList.includes(a.hobby)) hList.push(a.hobby);
-        });
-        state.hobbies = [...new Set(hList)].sort((a, b) => a.localeCompare(b));
-        state.presets = Array.isArray(data.presets)
-          ? data.presets.map(normalizePreset)
-          : clone(STARTER_PRESETS);
-        state.include = emptyGroupMap();
-        state.exclude = emptyGroupMap();
-      }
-
-      function saveData() {
-        const payload = {
-          activities: state.activities,
-          hobbies: state.hobbies,
-          presets: state.presets,
-          filterGroups: state.filterGroups,
-          updatedAt: new Date().toISOString(),
-        };
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-          setSaveBadge(true);
-        } catch (err) {
-          setSaveBadge(false);
-        }
-      }
-
-      // =======================================================================
-      // 3. FILTERING LOGIC (OR within group, AND across groups, NOT excludes)
-      // =======================================================================
-      function getFilteredActivities() {
-        const q = state.searchQuery.trim().toLowerCase();
-        return state.activities.filter((act) => {
-          if (state.selectedHobby && act.hobby !== state.selectedHobby) return false;
-          if (q) {
-            const hay = `${act.title} ${act.hobby} ${act.notes || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          for (const g of state.filterGroups) {
-            const actVals = (act.tags && act.tags[g.key]) || [];
+      function filteredActivities() {
+        const q = state.search.trim().toLowerCase();
+        return state.activities.filter((a) => {
+          if (state.hobby && a.hobby !== state.hobby) return false;
+          if (q && !`${a.title} ${a.hobby} ${a.notes}`.toLowerCase().includes(q)) return false;
+          for (const g of state.groups) {
+            const vals = a.tags[g.key] || [];
             const exc = state.exclude[g.key] || [];
-            if (exc.length && exc.some((t) => actVals.includes(t))) return false;
+            if (exc.length && exc.some((x) => vals.includes(x))) return false;
             const inc = state.include[g.key] || [];
-            if (inc.length && !inc.some((t) => actVals.includes(t))) return false;
+            if (inc.length && !inc.some((x) => vals.includes(x))) return false;
           }
           return true;
         });
       }
 
-      function hasActiveFilters() {
-        if (state.selectedHobby || state.searchQuery.trim()) return true;
-        return state.filterGroups.some(
-          (g) => (state.include[g.key] && state.include[g.key].length) || (state.exclude[g.key] && state.exclude[g.key].length)
-        );
+      function activeFilterCount() {
+        let n = (state.hobby ? 1 : 0) + (state.search.trim() ? 1 : 0);
+        state.groups.forEach((g) => {
+          n += (state.include[g.key] || []).length + (state.exclude[g.key] || []).length;
+        });
+        return n;
       }
 
       function clearFilters() {
-        state.include = emptyGroupMap();
-        state.exclude = emptyGroupMap();
-        state.selectedHobby = '';
-        state.searchQuery = '';
+        state.include = emptyMap();
+        state.exclude = emptyMap();
+        state.hobby = '';
+        state.search = '';
         document.getElementById('searchInput').value = '';
-        document.getElementById('clearSearchBtn').classList.add('hidden');
-        renderAll();
+        render();
       }
 
-      // =======================================================================
-      // 4. RENDERING
-      // =======================================================================
-      function renderHobbies() {
-        const sorted = [...new Set(state.hobbies)].sort((a, b) => a.localeCompare(b));
+      function render() {
+        const count = activeFilterCount();
+        const badge = document.getElementById('filterBadge');
+        badge.textContent = String(count);
+        badge.classList.toggle('hidden', count === 0);
+        document.getElementById('clearFiltersBarBtn').classList.toggle('hidden', count === 0);
+        document.getElementById('toolbarClearBtn').classList.toggle('hidden', count === 0);
+        document.getElementById('filtersPanel').classList.toggle('hidden', !state.filtersOpen);
+        document.getElementById('filtersChevron').textContent = state.filtersOpen ? '▼' : '▶';
+
         const sel = document.getElementById('hobbySelect');
-        sel.innerHTML = '<option value="">All hobbies</option>';
-        sorted.forEach((h) => {
-          const opt = document.createElement('option');
-          opt.value = h;
-          opt.textContent = h.charAt(0).toUpperCase() + h.slice(1);
-          if (h === state.selectedHobby) opt.selected = true;
-          sel.appendChild(opt);
-        });
+        sel.innerHTML = '<option value="">All hobbies</option>' + state.hobbies.map((h) =>
+          `<option value="${esc(h)}" ${h === state.hobby ? 'selected' : ''}>${esc(h.charAt(0).toUpperCase() + h.slice(1))}</option>`
+        ).join('');
 
         const dl = document.getElementById('hobbyDatalist');
-        dl.innerHTML = '';
-        sorted.forEach((h) => {
-          const opt = document.createElement('option');
-          opt.value = h;
-          dl.appendChild(opt);
-        });
-      }
+        dl.innerHTML = state.hobbies.map((h) => `<option value="${esc(h)}"></option>`).join('');
 
-      function renderPresets() {
-        const container = document.getElementById('presetsContainer');
-        container.innerHTML = '';
-        if (!state.presets.length) {
-          const empty = document.createElement('span');
-          empty.style.fontSize = '12px';
-          empty.style.color = 'var(--muted)';
-          empty.textContent = 'No presets saved yet.';
-          container.appendChild(empty);
-          return;
-        }
-        state.presets.forEach((p) => {
-          const chip = document.createElement('div');
-          chip.className = 'preset-chip';
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = p.name;
-          btn.addEventListener('click', () => {
-            state.include = emptyGroupMap();
-            state.exclude = emptyGroupMap();
-            state.filterGroups.forEach((g) => {
-              if (p.filters && p.filters.include && Array.isArray(p.filters.include[g.key])) {
-                state.include[g.key] = p.filters.include[g.key].filter((o) => g.options.includes(o));
-              }
-              if (p.filters && p.filters.exclude && Array.isArray(p.filters.exclude[g.key])) {
-                state.exclude[g.key] = p.filters.exclude[g.key].filter((o) => g.options.includes(o));
-              }
-            });
-            state.selectedHobby = '';
-            renderAll();
-            showToast(`Applied "${p.name}"`);
-          });
-          const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'preset-del';
-          del.title = 'Delete preset';
-          del.textContent = '×';
-          del.addEventListener('click', (e) => {
-            e.stopPropagation();
-            state.presets = state.presets.filter((x) => x.id !== p.id);
-            saveData();
-            renderPresets();
-            showToast('Preset deleted');
-          });
-          chip.appendChild(btn);
-          chip.appendChild(del);
-          container.appendChild(chip);
-        });
-      }
+        const presetsEl = document.getElementById('presetsList');
+        presetsEl.innerHTML = state.presets.length
+          ? state.presets.map((p) => `<div class="preset-chip"><button type="button" data-preset="${esc(p.id)}">${esc(p.name)}</button><button type="button" data-del-preset="${esc(p.id)}" style="color:var(--muted);">×</button></div>`).join('')
+          : '<span style="font-size:12px;color:var(--muted);">No presets saved yet.</span>';
 
-      function renderFilterGroups() {
-        const container = document.getElementById('filterGroupsContainer');
-        container.innerHTML = '';
-
-        state.filterGroups.forEach((g) => {
-          const wrap = document.createElement('div');
-          wrap.className = 'filter-group';
-
-          const label = document.createElement('div');
-          label.className = g.key === 'seasonal' ? 'section-label seasonal' : 'section-label';
-          label.textContent = g.label;
-
-          const row = document.createElement('div');
-          row.className = 'chips-row';
-
-          g.options.forEach((opt) => {
+        const groupsEl = document.getElementById('filterGroupsGrid');
+        groupsEl.innerHTML = state.groups.map((g) => {
+          const chips = g.options.map((opt) => {
             const isInc = (state.include[g.key] || []).includes(opt);
             const isExc = (state.exclude[g.key] || []).includes(opt);
+            const cls = ['chip'];
+            if (g.key === 'seasonal') cls.push('seasonal-chip');
+            if (isInc) cls.push('include');
+            if (isExc) cls.push('exclude');
+            const label = isInc ? `+ ${opt}` : isExc ? `− ${opt}` : opt;
+            return `<button type="button" class="${cls.join(' ')}" data-fg="${esc(g.key)}" data-opt="${esc(opt)}">${esc(label)}</button>`;
+          }).join('');
+          return `<div class="filter-group"><div class="section-label ${g.key === 'seasonal' ? 'seasonal' : ''}"><span>${esc(g.label)}</span></div><div class="chips-row">${chips}</div></div>`;
+        }).join('');
 
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip';
-            if (g.key === 'seasonal') btn.classList.add('seasonal-chip');
-
-            if (isInc) {
-              btn.classList.add('include');
-              btn.textContent = `+ ${opt}`;
-            } else if (isExc) {
-              btn.classList.add('exclude');
-              btn.textContent = `− ${opt}`;
-            } else {
-              btn.textContent = opt;
-            }
-
-            btn.addEventListener('click', () => {
-              const incArr = state.include[g.key] || [];
-              const excArr = state.exclude[g.key] || [];
-              if (!isInc && !isExc) {
-                state.include[g.key] = [...incArr, opt];
-              } else if (isInc) {
-                state.include[g.key] = incArr.filter((x) => x !== opt);
-                state.exclude[g.key] = [...excArr, opt];
-              } else {
-                state.exclude[g.key] = excArr.filter((x) => x !== opt);
-              }
-              renderFilterGroups();
-              renderActivities();
-            });
-
-            row.appendChild(btn);
-          });
-
-          wrap.appendChild(label);
-          wrap.appendChild(row);
-          container.appendChild(wrap);
-        });
-      }
-
-      function renderActivities() {
-        const list = getFilteredActivities();
-        const total = state.activities.length;
-        const countBar = document.getElementById('countBar');
-        countBar.innerHTML = `Showing ${list.length} <span>of ${total} ${total === 1 ? 'activity' : 'activities'}</span>`;
-
-        document.getElementById('mainClearBtn').classList.toggle('hidden', !hasActiveFilters());
+        const list = filteredActivities();
+        document.getElementById('countText').innerHTML = `Showing ${list.length} <span>of ${state.activities.length} activities</span>`;
 
         const grid = document.getElementById('activitiesGrid');
-        grid.innerHTML = '';
-
         if (!list.length) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-state';
-          empty.innerHTML = '<h3>No matching activities</h3><p>Try clearing a filter or broadening your search.</p>';
-          const clearBtn = document.createElement('button');
-          clearBtn.type = 'button';
-          clearBtn.className = 'btn btn-primary';
-          clearBtn.textContent = 'Clear Filters';
-          clearBtn.addEventListener('click', clearFilters);
-          empty.appendChild(clearBtn);
-          grid.appendChild(empty);
+          grid.innerHTML = '<div class="panel-box" style="grid-column:1/-1;text-align:center;"><strong>No matching activities</strong><span style="color:var(--muted);font-size:12px;">Try clearing a filter.</span></div>';
           return;
         }
 
-        list.forEach((act) => {
-          const expanded = state.expandedId === act.id;
-          const deleting = state.pendingDeleteId === act.id;
-          const hasNotes = Boolean(act.notes && act.notes.trim());
+        grid.innerHTML = list.map((a) => {
+          const exp = state.expandedId === a.id;
+          const del = state.deleteId === a.id;
+          const hasNotes = Boolean(a.notes && a.notes.trim());
+          const tags = state.groups
+            .filter((g) => g.key !== 'seasonal')
+            .flatMap((g) => (a.tags[g.key] || []).map((v) => `<span class="tag-pill">${esc(v)}</span>`))
+            .join('');
 
-          const card = document.createElement('article');
-          card.className = expanded ? 'card expanded' : 'card';
-          card.addEventListener('click', () => {
-            state.expandedId = expanded ? null : act.id;
-            state.pendingDeleteId = null;
-            renderActivities();
-          });
-
-          const badges = document.createElement('div');
-          badges.className = 'card-badges';
-
-          const hBadge = document.createElement('span');
-          hBadge.className = 'badge badge-hobby';
-          hBadge.textContent = act.hobby;
-          badges.appendChild(hBadge);
-
-          if (isSeasonal(act)) {
-            const sBadge = document.createElement('span');
-            sBadge.className = 'badge badge-seasonal';
-            sBadge.textContent = '★ Seasonal Focus';
-            badges.appendChild(sBadge);
-          }
-
-          if (hasNotes) {
-            const nBadge = document.createElement('span');
-            nBadge.className = 'badge badge-notes';
-            nBadge.textContent = 'Notes';
-            badges.appendChild(nBadge);
-          }
-
-          const title = document.createElement('h3');
-          title.className = 'card-title';
-          title.textContent = act.title;
-
-          card.appendChild(badges);
-          card.appendChild(title);
-
-          if (expanded) {
-            const body = document.createElement('div');
-            body.className = 'card-expanded-body';
-            body.addEventListener('click', (e) => e.stopPropagation());
-
-            const notesBox = document.createElement('div');
-            notesBox.className = 'notes-box';
-            if (hasNotes) {
-              const nl = document.createElement('div');
-              nl.className = 'notes-label';
-              nl.textContent = 'Notes';
-              const nt = document.createElement('p');
-              nt.className = 'notes-text';
-              nt.textContent = act.notes;
-              notesBox.appendChild(nl);
-              notesBox.appendChild(nt);
-            } else {
-              const ne = document.createElement('p');
-              ne.className = 'notes-empty';
-              ne.textContent = 'No notes yet. Click Edit to add links, prompts, or reminders.';
-              notesBox.appendChild(ne);
-            }
-            body.appendChild(notesBox);
-
-            const actions = document.createElement('div');
-            actions.className = 'card-actions';
-
-            const editBtn = document.createElement('button');
-            editBtn.type = 'button';
-            editBtn.className = 'btn btn-sm';
-            editBtn.textContent = 'Edit';
-            editBtn.addEventListener('click', () => openActivityModal(act));
-            actions.appendChild(editBtn);
-
-            if (deleting) {
-              const prompt = document.createElement('span');
-              prompt.style.fontSize = '12px';
-              prompt.style.color = 'var(--rose-bright)';
-              prompt.textContent = 'Delete?';
-              const yesBtn = document.createElement('button');
-              yesBtn.type = 'button';
-              yesBtn.className = 'btn btn-danger-solid btn-sm';
-              yesBtn.textContent = 'Yes';
-              yesBtn.addEventListener('click', () => {
-                state.activities = state.activities.filter((x) => x.id !== act.id);
-                state.expandedId = null;
-                state.pendingDeleteId = null;
-                saveData();
-                renderAll();
-                showToast('Activity deleted');
-              });
-              const noBtn = document.createElement('button');
-              noBtn.type = 'button';
-              noBtn.className = 'btn btn-sm';
-              noBtn.textContent = 'Cancel';
-              noBtn.addEventListener('click', () => {
-                state.pendingDeleteId = null;
-                renderActivities();
-              });
-              actions.appendChild(prompt);
-              actions.appendChild(yesBtn);
-              actions.appendChild(noBtn);
-            } else {
-              const delBtn = document.createElement('button');
-              delBtn.type = 'button';
-              delBtn.className = 'btn btn-danger btn-sm';
-              delBtn.textContent = 'Delete';
-              delBtn.addEventListener('click', () => {
-                state.pendingDeleteId = act.id;
-                renderActivities();
-              });
-              actions.appendChild(delBtn);
-            }
-
-            body.appendChild(actions);
-            card.appendChild(body);
-          }
-
-          const tagsRow = document.createElement('div');
-          tagsRow.className = 'card-tags';
-          state.filterGroups.forEach((g) => {
-            if (g.key === 'seasonal') return;
-            ((act.tags && act.tags[g.key]) || []).forEach((v) => {
-              const pill = document.createElement('span');
-              pill.className = 'tag-pill';
-              pill.textContent = v;
-              tagsRow.appendChild(pill);
-            });
-          });
-          card.appendChild(tagsRow);
-
-          grid.appendChild(card);
-        });
+          return `
+            <article class="card ${exp ? 'expanded' : ''}" data-card="${esc(a.id)}">
+              <div class="badges">
+                <span class="badge badge-hobby">${esc(a.hobby)}</span>
+                ${isSeasonal(a) ? '<span class="badge badge-seasonal">★ Seasonal Focus</span>' : ''}
+                ${hasNotes ? '<span class="badge badge-notes">Notes</span>' : ''}
+              </div>
+              <h3 class="card-title">${esc(a.title)}</h3>
+              ${exp ? `
+                <div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="notes-box">
+                    <div class="notes-label">Notes</div>
+                    <p class="notes-text">${hasNotes ? esc(a.notes) : 'No notes yet.'}</p>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <button type="button" class="btn btn-sm" data-edit="${esc(a.id)}">Edit</button>
+                    ${del
+                      ? `<span style="font-size:12px;color:var(--rose-bright);">Delete?</span><button type="button" class="btn btn-danger-solid btn-sm" data-confirm-del="${esc(a.id)}">Yes</button><button type="button" class="btn btn-sm" data-cancel-del="1">Cancel</button>`
+                      : `<button type="button" class="btn btn-danger btn-sm" data-del="${esc(a.id)}">Delete</button>`}
+                  </div>
+                </div>
+              ` : ''}
+              <div class="card-tags">${tags}</div>
+            </article>
+          `;
+        }).join('');
       }
 
-      function renderAll() {
-        renderHobbies();
-        renderPresets();
-        renderFilterGroups();
-        renderActivities();
-      }
-
-      // =======================================================================
-      // 5. SUGGEST 3 MODAL (Weighted 3x toward Seasonal Focus)
-      // =======================================================================
       function weightedShuffle(items) {
         return items
-          .map((item) => {
-            const w = isSeasonal(item) ? 3 : 1;
-            const u = Math.max(Math.random(), 1e-6);
-            return { item, score: Math.pow(u, 1 / w) };
-          })
+          .map((item) => ({ item, score: Math.pow(Math.max(Math.random(), 1e-6), 1 / (isSeasonal(item) ? 3 : 1)) }))
           .sort((a, b) => b.score - a.score)
-          .map((e) => e.item);
+          .map((x) => x.item);
       }
 
-      function renderSuggestBatch() {
-        const body = document.getElementById('suggestBody');
-        const meta = document.getElementById('suggestMeta');
-        const moreBtn = document.getElementById('showMoreSuggestBtn');
-        body.innerHTML = '';
-
-        const total = suggestState.pool.length;
-        const start = suggestState.cursor;
-        const end = Math.min(start + 3, total);
-        meta.textContent = `Showing ${start + 1}–${end} of ${total} matching · ★ Seasonal Focus weighted 3×`;
-        moreBtn.classList.toggle('hidden', total <= 3);
-
-        suggestState.pool.slice(start, end).forEach((act) => {
-          const box = document.createElement('div');
-          box.className = 'panel-box';
-
-          const top = document.createElement('div');
-          top.style.display = 'flex';
-          top.style.justifyContent = 'space-between';
-          top.style.alignItems = 'flex-start';
-          top.style.gap = '8px';
-
-          const badges = document.createElement('div');
-          badges.className = 'card-badges';
-          const hb = document.createElement('span');
-          hb.className = 'badge badge-hobby';
-          hb.textContent = act.hobby;
-          badges.appendChild(hb);
-          if (isSeasonal(act)) {
-            const sb = document.createElement('span');
-            sb.className = 'badge badge-seasonal';
-            sb.textContent = '★ Seasonal Focus';
-            badges.appendChild(sb);
-          }
-
-          const editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'btn btn-sm';
-          editBtn.textContent = 'Edit';
-          editBtn.addEventListener('click', () => {
-            closeModal('suggestModal');
-            openActivityModal(act);
-          });
-
-          top.appendChild(badges);
-          top.appendChild(editBtn);
-
-          const title = document.createElement('h3');
-          title.className = 'card-title';
-          title.style.fontSize = '16px';
-          title.textContent = act.title;
-
-          box.appendChild(top);
-          box.appendChild(title);
-
-          if (act.notes && act.notes.trim()) {
-            const nb = document.createElement('div');
-            nb.className = 'notes-box';
-            const nl = document.createElement('div');
-            nl.className = 'notes-label';
-            nl.textContent = 'Notes';
-            const nt = document.createElement('p');
-            nt.className = 'notes-text';
-            nt.textContent = act.notes;
-            nb.appendChild(nl);
-            nb.appendChild(nt);
-            box.appendChild(nb);
-          }
-
-          const tagsRow = document.createElement('div');
-          tagsRow.className = 'card-tags';
-          state.filterGroups.forEach((g) => {
-            if (g.key === 'seasonal') return;
-            ((act.tags && act.tags[g.key]) || []).forEach((v) => {
-              const pill = document.createElement('span');
-              pill.className = 'tag-pill';
-              pill.textContent = v;
-              tagsRow.appendChild(pill);
-            });
-          });
-          box.appendChild(tagsRow);
-
-          body.appendChild(box);
-        });
-      }
-
-      function openSuggestModal() {
-        const matches = getFilteredActivities();
+      function openSuggest() {
+        const matches = filteredActivities();
         if (!matches.length) {
-          showToast('No matching activities to suggest');
+          toast('No matching activities');
           return;
         }
-        suggestState.pool = weightedShuffle(matches);
-        suggestState.cursor = 0;
-        renderSuggestBatch();
-        openModal('suggestModal');
+        suggest.pool = weightedShuffle(matches);
+        suggest.cursor = 0;
+        renderSuggest();
+        document.getElementById('suggestModal').classList.remove('hidden');
       }
 
-      // =======================================================================
-      // 6. ADD / EDIT ACTIVITY MODAL
-      // =======================================================================
-      function renderFormTags() {
-        const container = document.getElementById('formTagGroups');
-        container.innerHTML = '';
-        state.filterGroups.forEach((g) => {
-          const wrap = document.createElement('div');
-          const lbl = document.createElement('div');
-          lbl.className = g.key === 'seasonal' ? 'section-label seasonal' : 'section-label';
-          lbl.textContent = g.label;
-          const row = document.createElement('div');
-          row.className = 'chips-row';
-          g.options.forEach((opt) => {
-            const active = (formTags[g.key] || []).includes(opt);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip';
-            if (g.key === 'seasonal') btn.classList.add('seasonal-chip');
-            if (active) btn.classList.add('include');
-            btn.textContent = opt;
-            btn.addEventListener('click', () => {
-              const arr = formTags[g.key] || [];
-              formTags[g.key] = active ? arr.filter((x) => x !== opt) : [...arr, opt];
-              renderFormTags();
-            });
-            row.appendChild(btn);
-          });
-          wrap.appendChild(lbl);
-          wrap.appendChild(row);
-          container.appendChild(wrap);
-        });
+      function renderSuggest() {
+        const total = suggest.pool.length;
+        const start = suggest.cursor;
+        const end = Math.min(start + 3, total);
+        document.getElementById('suggestMeta').textContent = `Showing ${start + 1}–${end} of ${total} matching · ★ Seasonal Focus weighted 3×`;
+        document.getElementById('showMoreBtn').classList.toggle('hidden', total <= 3);
+
+        document.getElementById('suggestBody').innerHTML = suggest.pool.slice(start, end).map((a) => `
+          <div class="panel-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div class="badges">
+                <span class="badge badge-hobby">${esc(a.hobby)}</span>
+                ${isSeasonal(a) ? '<span class="badge badge-seasonal">★ Seasonal Focus</span>' : ''}
+              </div>
+              <button type="button" class="btn btn-sm" data-suggest-edit="${esc(a.id)}">Edit</button>
+            </div>
+            <h3 class="card-title" style="font-size:16px;">${esc(a.title)}</h3>
+            ${a.notes && a.notes.trim() ? `<div class="notes-box"><div class="notes-label">Notes</div><p class="notes-text">${esc(a.notes)}</p></div>` : ''}
+          </div>
+        `).join('');
       }
 
-      function openActivityModal(act = null) {
-        const titleEl = document.getElementById('activityModalTitle');
-        const idEl = document.getElementById('formId');
-        const nameEl = document.getElementById('formTitle');
-        const hobbyEl = document.getElementById('formHobby');
-        const notesEl = document.getElementById('formNotes');
-
-        if (act) {
-          titleEl.textContent = 'Edit Activity';
-          idEl.value = act.id;
-          nameEl.value = act.title;
-          hobbyEl.value = act.hobby;
-          notesEl.value = act.notes || '';
-          formTags = emptyGroupMap();
-          state.filterGroups.forEach((g) => {
-            formTags[g.key] = Array.isArray(act.tags && act.tags[g.key]) ? [...act.tags[g.key]] : [];
-          });
-        } else {
-          titleEl.textContent = 'Add Activity';
-          idEl.value = '';
-          nameEl.value = '';
-          hobbyEl.value = '';
-          notesEl.value = '';
-          formTags = emptyGroupMap();
+      function openActivityModal(existing) {
+        document.getElementById('activityModalTitle').textContent = existing ? 'Edit Activity' : 'Add Activity';
+        document.getElementById('formId').value = existing ? existing.id : '';
+        document.getElementById('formTitle').value = existing ? existing.title : '';
+        document.getElementById('formHobby').value = existing ? existing.hobby : '';
+        document.getElementById('formNotes').value = existing ? existing.notes : '';
+        formTags = emptyMap();
+        if (existing) {
+          state.groups.forEach((g) => { formTags[g.key] = (existing.tags[g.key] || []).slice(); });
         }
         renderFormTags();
-        openModal('activityModal');
-        nameEl.focus();
+        document.getElementById('activityModal').classList.remove('hidden');
       }
 
-      // =======================================================================
-      // 7. MANAGE FILTERS MODAL
-      // =======================================================================
-      function renameOption(groupKey, oldVal, newVal) {
-        const trimmed = newVal.trim();
-        if (!trimmed || trimmed === oldVal) {
-          manageUI.editing = null;
-          renderManageFilters();
-          return;
-        }
-        const g = state.filterGroups.find((x) => x.key === groupKey);
-        if (!g) return;
-        g.options = [...new Set(g.options.map((o) => (o === oldVal ? trimmed : o)))];
-
-        state.activities.forEach((a) => {
-          if (a.tags && Array.isArray(a.tags[groupKey])) {
-            a.tags[groupKey] = [...new Set(a.tags[groupKey].map((v) => (v === oldVal ? trimmed : v)))];
-          }
-        });
-        [state.include, state.exclude].forEach((map) => {
-          if (Array.isArray(map[groupKey])) {
-            map[groupKey] = [...new Set(map[groupKey].map((v) => (v === oldVal ? trimmed : v)))];
-          }
-        });
-        state.presets.forEach((p) => {
-          if (!p.filters) return;
-          ['include', 'exclude'].forEach((kind) => {
-            if (p.filters[kind] && Array.isArray(p.filters[kind][groupKey])) {
-              p.filters[kind][groupKey] = [...new Set(p.filters[kind][groupKey].map((v) => (v === oldVal ? trimmed : v)))];
-            }
-          });
-        });
-        manageUI.editing = null;
-        saveData();
-        renderManageFilters();
-        renderAll();
-        showToast(`Renamed "${oldVal}" → "${trimmed}"`);
-      }
-
-      function deleteOption(groupKey, optVal) {
-        const g = state.filterGroups.find((x) => x.key === groupKey);
-        if (!g) return;
-        g.options = g.options.filter((o) => o !== optVal);
-        state.activities.forEach((a) => {
-          if (a.tags && Array.isArray(a.tags[groupKey])) {
-            a.tags[groupKey] = a.tags[groupKey].filter((v) => v !== optVal);
-          }
-        });
-        [state.include, state.exclude].forEach((map) => {
-          if (Array.isArray(map[groupKey])) {
-            map[groupKey] = map[groupKey].filter((v) => v !== optVal);
-          }
-        });
-        state.presets.forEach((p) => {
-          if (!p.filters) return;
-          ['include', 'exclude'].forEach((kind) => {
-            if (p.filters[kind] && Array.isArray(p.filters[kind][groupKey])) {
-              p.filters[kind][groupKey] = p.filters[kind][groupKey].filter((v) => v !== optVal);
-              if (!p.filters[kind][groupKey].length) delete p.filters[kind][groupKey];
-            }
-          });
-        });
-        manageUI.pendingDelete = null;
-        saveData();
-        renderManageFilters();
-        renderAll();
-        showToast(`Deleted "${optVal}"`);
+      function renderFormTags() {
+        document.getElementById('formTagGroups').innerHTML = state.groups.map((g) => `
+          <div>
+            <div class="section-label ${g.key === 'seasonal' ? 'seasonal' : ''}"><span>${esc(g.label)}</span></div>
+            <div class="chips-row">
+              ${g.options.map((opt) => {
+                const on = (formTags[g.key] || []).includes(opt);
+                return `<button type="button" class="chip ${g.key === 'seasonal' ? 'seasonal-chip' : ''} ${on ? 'include' : ''}" data-ftg="${esc(g.key)}" data-fto="${esc(opt)}">${esc(opt)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
       }
 
       function renderManageFilters() {
-        const body = document.getElementById('manageFiltersBody');
-        body.innerHTML = '';
-
-        state.filterGroups.forEach((g) => {
-          const box = document.createElement('div');
-          box.className = 'panel-box';
-
-          const h = document.createElement('h4');
-          h.style.color = g.key === 'seasonal' ? 'var(--amber-bright)' : 'var(--sky)';
-          h.textContent = g.label;
-          box.appendChild(h);
-
-          const row = document.createElement('div');
-          row.className = 'chips-row';
-
-          g.options.forEach((opt) => {
-            const item = document.createElement('div');
-            item.className = 'manage-option';
-
-            const isEd = manageUI.editing && manageUI.editing.key === g.key && manageUI.editing.oldOption === opt;
-            const isDel = manageUI.pendingDelete && manageUI.pendingDelete.key === g.key && manageUI.pendingDelete.option === opt;
-
-            if (isEd) {
-              const inp = document.createElement('input');
-              inp.type = 'text';
-              inp.value = opt;
-              inp.className = 'manage-inline-input';
-              inp.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') { e.preventDefault(); renameOption(g.key, opt, inp.value); }
-                if (e.key === 'Escape') { manageUI.editing = null; renderManageFilters(); }
-              });
-              const save = document.createElement('button');
-              save.type = 'button';
-              save.className = 'btn btn-primary btn-sm';
-              save.textContent = 'Save';
-              save.addEventListener('click', () => renameOption(g.key, opt, inp.value));
-              const cancel = document.createElement('button');
-              cancel.type = 'button';
-              cancel.className = 'preset-del';
-              cancel.textContent = '×';
-              cancel.addEventListener('click', () => { manageUI.editing = null; renderManageFilters(); });
-              item.append(inp, save, cancel);
-              setTimeout(() => { inp.focus(); inp.select(); }, 0);
-            } else if (isDel) {
-              const txt = document.createElement('span');
-              txt.style.color = 'var(--rose-bright)';
-              txt.textContent = `Delete "${opt}"?`;
-              const yes = document.createElement('button');
-              yes.type = 'button';
-              yes.className = 'btn btn-danger-solid btn-sm';
-              yes.textContent = 'Yes';
-              yes.addEventListener('click', () => deleteOption(g.key, opt));
-              const no = document.createElement('button');
-              no.type = 'button';
-              no.className = 'btn btn-sm';
-              no.textContent = 'No';
-              no.addEventListener('click', () => { manageUI.pendingDelete = null; renderManageFilters(); });
-              item.append(txt, yes, no);
-            } else {
-              const txt = document.createElement('span');
-              txt.textContent = opt;
-              const ed = document.createElement('button');
-              ed.type = 'button';
-              ed.style.color = 'var(--muted)';
-              ed.title = 'Rename';
-              ed.textContent = '✎';
-              ed.addEventListener('click', () => {
-                manageUI.pendingDelete = null;
-                manageUI.editing = { key: g.key, oldOption: opt };
-                renderManageFilters();
-              });
-              const del = document.createElement('button');
-              del.type = 'button';
-              del.className = 'preset-del';
-              del.title = 'Delete';
-              del.textContent = '×';
-              del.addEventListener('click', () => {
-                manageUI.editing = null;
-                manageUI.pendingDelete = { key: g.key, option: opt };
-                renderManageFilters();
-              });
-              item.append(txt, ed, del);
-            }
-
-            row.appendChild(item);
-          });
-
-          const addForm = document.createElement('form');
-          addForm.className = 'add-opt-form';
-          const addInp = document.createElement('input');
-          addInp.type = 'text';
-          addInp.className = 'input';
-          addInp.style.padding = '6px 10px';
-          addInp.style.fontSize = '12px';
-          addInp.placeholder = `Add option to ${g.label}...`;
-          const addBtn = document.createElement('button');
-          addBtn.type = 'submit';
-          addBtn.className = 'btn btn-primary btn-sm';
-          addBtn.textContent = 'Add';
-          addForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const val = addInp.value.trim();
-            if (!val) return;
-            if (g.options.some((o) => o.toLowerCase() === val.toLowerCase())) {
-              showToast(`"${val}" already exists`);
-              return;
-            }
-            g.options.push(val);
-            saveData();
-            renderManageFilters();
-            renderAll();
-            showToast(`Added "${val}"`);
-          });
-          addForm.append(addInp, addBtn);
-
-          box.append(row, addForm);
-          body.appendChild(box);
-        });
+        document.getElementById('manageFiltersBody').innerHTML = state.groups.map((g) => `
+          <div class="panel-box">
+            <strong style="color:${g.key === 'seasonal' ? 'var(--amber-bright)' : 'var(--sky)'};">${esc(g.label)}</strong>
+            <div class="chips-row">
+              ${g.options.map((opt) => `<span class="preset-chip">${esc(opt)} <button type="button" data-rm-opt="${esc(g.key)}" data-rm-val="${esc(opt)}" style="color:var(--rose-bright);">×</button></span>`).join('')}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input type="text" class="input" placeholder="Add option..." data-add-inp="${esc(g.key)}" />
+              <button type="button" class="btn btn-primary btn-sm" data-add-opt="${esc(g.key)}">Add</button>
+            </div>
+          </div>
+        `).join('');
       }
 
-      // =======================================================================
-      // 8. MODAL OPEN/CLOSE HELPERS
-      // =======================================================================
-      function openModal(id) {
-        document.getElementById(id).classList.remove('hidden');
-      }
-      function closeModal(id) {
-        document.getElementById(id).classList.add('hidden');
-      }
-
-      // =======================================================================
-      // 9. EVENT WIRING
-      // =======================================================================
-      function init() {
-        loadData();
-        renderAll();
-
-        // Generic close buttons & backdrop click
-        document.querySelectorAll('[data-close]').forEach((btn) => {
-          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
-        });
-        document.querySelectorAll('.modal-backdrop').forEach((bd) => {
-          bd.addEventListener('click', (e) => {
-            if (e.target === bd) bd.classList.add('hidden');
-          });
-        });
-
-        // Search
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-        searchInput.addEventListener('input', (e) => {
-          state.searchQuery = e.target.value;
-          clearSearchBtn.classList.toggle('hidden', !e.target.value);
-          renderActivities();
-        });
-        clearSearchBtn.addEventListener('click', () => {
-          state.searchQuery = '';
-          searchInput.value = '';
-          clearSearchBtn.classList.add('hidden');
-          renderActivities();
-        });
-
-        // Hobby select
-        document.getElementById('hobbySelect').addEventListener('change', (e) => {
-          state.selectedHobby = e.target.value;
-          renderActivities();
-        });
-
-        // Clear filters
-        document.getElementById('sidebarClearBtn').addEventListener('click', clearFilters);
-        document.getElementById('mainClearBtn').addEventListener('click', clearFilters);
-
-        // Suggest 3
-        document.getElementById('headerSuggestBtn').addEventListener('click', openSuggestModal);
-        document.getElementById('mainSuggestBtn').addEventListener('click', openSuggestModal);
-        document.getElementById('showMoreSuggestBtn').addEventListener('click', () => {
-          if (suggestState.cursor + 3 >= suggestState.pool.length) {
-            suggestState.pool = weightedShuffle(getFilteredActivities());
-            suggestState.cursor = 0;
-            showToast('Reshuffled matches');
-          } else {
-            suggestState.cursor += 3;
+      function wireEvents() {
+        document.addEventListener('click', (e) => {
+          const closeId = e.target.closest('[data-close]')?.getAttribute('data-close');
+          if (closeId) {
+            document.getElementById(closeId).classList.add('hidden');
+            return;
           }
-          renderSuggestBatch();
+          if (e.target.classList.contains('modal-backdrop')) {
+            e.target.classList.add('hidden');
+            return;
+          }
+
+          const fgBtn = e.target.closest('[data-fg]');
+          if (fgBtn) {
+            const gk = fgBtn.getAttribute('data-fg');
+            const opt = fgBtn.getAttribute('data-opt');
+            const inc = state.include[gk] || [];
+            const exc = state.exclude[gk] || [];
+            if (!inc.includes(opt) && !exc.includes(opt)) {
+              state.include[gk] = [...inc, opt];
+            } else if (inc.includes(opt)) {
+              state.include[gk] = inc.filter((x) => x !== opt);
+              state.exclude[gk] = [...exc, opt];
+            } else {
+              state.exclude[gk] = exc.filter((x) => x !== opt);
+            }
+            render();
+            return;
+          }
+
+          const ftBtn = e.target.closest('[data-ftg]');
+          if (ftBtn) {
+            const gk = ftBtn.getAttribute('data-ftg');
+            const opt = ftBtn.getAttribute('data-fto');
+            const arr = formTags[gk] || [];
+            formTags[gk] = arr.includes(opt) ? arr.filter((x) => x !== opt) : [...arr, opt];
+            renderFormTags();
+            return;
+          }
+
+          const presetId = e.target.closest('[data-preset]')?.getAttribute('data-preset');
+          if (presetId) {
+            const p = state.presets.find((x) => x.id === presetId);
+            if (p) {
+              state.include = emptyMap();
+              state.exclude = emptyMap();
+              Object.keys(p.filters.include || {}).forEach((k) => { if (state.include[k]) state.include[k] = p.filters.include[k].slice(); });
+              Object.keys(p.filters.exclude || {}).forEach((k) => { if (state.exclude[k]) state.exclude[k] = p.filters.exclude[k].slice(); });
+              render();
+              toast(`Applied "${p.name}"`);
+            }
+            return;
+          }
+
+          const delPresetId = e.target.closest('[data-del-preset]')?.getAttribute('data-del-preset');
+          if (delPresetId) {
+            state.presets = state.presets.filter((x) => x.id !== delPresetId);
+            save();
+            render();
+            return;
+          }
+
+          const editId = e.target.closest('[data-edit]')?.getAttribute('data-edit');
+          if (editId) {
+            openActivityModal(state.activities.find((x) => x.id === editId) || null);
+            return;
+          }
+
+          const sEditId = e.target.closest('[data-suggest-edit]')?.getAttribute('data-suggest-edit');
+          if (sEditId) {
+            document.getElementById('suggestModal').classList.add('hidden');
+            openActivityModal(state.activities.find((x) => x.id === sEditId) || null);
+            return;
+          }
+
+          const delId = e.target.closest('[data-del]')?.getAttribute('data-del');
+          if (delId) { state.deleteId = delId; render(); return; }
+
+          const confirmDelId = e.target.closest('[data-confirm-del]')?.getAttribute('data-confirm-del');
+          if (confirmDelId) {
+            state.activities = state.activities.filter((x) => x.id !== confirmDelId);
+            state.expandedId = null;
+            state.deleteId = null;
+            save();
+            render();
+            toast('Deleted');
+            return;
+          }
+
+          if (e.target.closest('[data-cancel-del]')) { state.deleteId = null; render(); return; }
+
+          const card = e.target.closest('[data-card]');
+          if (card) {
+            const id = card.getAttribute('data-card');
+            state.expandedId = state.expandedId === id ? null : id;
+            state.deleteId = null;
+            render();
+            return;
+          }
+
+          const rmOpt = e.target.closest('[data-rm-opt]');
+          if (rmOpt) {
+            const gk = rmOpt.getAttribute('data-rm-opt');
+            const val = rmOpt.getAttribute('data-rm-val');
+            const g = state.groups.find((x) => x.key === gk);
+            if (g) g.options = g.options.filter((o) => o !== val);
+            state.activities.forEach((a) => { a.tags[gk] = (a.tags[gk] || []).filter((o) => o !== val); });
+            save();
+            renderManageFilters();
+            render();
+            return;
+          }
+
+          const addOptBtn = e.target.closest('[data-add-opt]');
+          if (addOptBtn) {
+            const gk = addOptBtn.getAttribute('data-add-opt');
+            const inp = document.querySelector(`[data-add-inp="${gk}"]`);
+            const val = inp ? inp.value.trim() : '';
+            const g = state.groups.find((x) => x.key === gk);
+            if (val && g && !g.options.includes(val)) {
+              g.options.push(val);
+              save();
+              renderManageFilters();
+              render();
+            }
+          }
         });
 
-        // Add / Edit Activity
+        const toggleFilters = () => { state.filtersOpen = !state.filtersOpen; render(); };
+        document.getElementById('toggleFiltersBtn').addEventListener('click', toggleFilters);
+        document.getElementById('filtersBarToggle').addEventListener('click', toggleFilters);
+
+        document.getElementById('clearFiltersBarBtn').addEventListener('click', clearFilters);
+        document.getElementById('clearFiltersPanelBtn').addEventListener('click', clearFilters);
+        document.getElementById('toolbarClearBtn').addEventListener('click', clearFilters);
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          render();
+        });
+
+        document.getElementById('hobbySelect').addEventListener('change', (e) => {
+          state.hobby = e.target.value;
+          render();
+        });
+
+        document.getElementById('headerSuggestBtn').addEventListener('click', openSuggest);
+        document.getElementById('toolbarSuggestBtn').addEventListener('click', openSuggest);
+        document.getElementById('showMoreBtn').addEventListener('click', () => {
+          if (suggest.cursor + 3 >= suggest.pool.length) {
+            suggest.pool = weightedShuffle(filteredActivities());
+            suggest.cursor = 0;
+          } else {
+            suggest.cursor += 3;
+          }
+          renderSuggest();
+        });
+
         document.getElementById('headerAddBtn').addEventListener('click', () => openActivityModal(null));
         document.getElementById('activityForm').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -2046,197 +1311,130 @@
           const title = document.getElementById('formTitle').value.trim();
           const hobby = document.getElementById('formHobby').value.trim().toLowerCase();
           const notes = document.getElementById('formNotes').value.trim();
-          if (!title || !hobby) {
-            showToast('Title and hobby are required');
-            return;
-          }
+          if (!title || !hobby) return;
           if (!state.hobbies.includes(hobby)) state.hobbies.push(hobby);
-
-          const cleanTags = {};
-          state.filterGroups.forEach((g) => {
-            cleanTags[g.key] = Array.isArray(formTags[g.key]) ? [...formTags[g.key]] : [];
-          });
+          const tags = emptyMap();
+          state.groups.forEach((g) => { tags[g.key] = (formTags[g.key] || []).slice(); });
 
           if (id) {
             const idx = state.activities.findIndex((a) => a.id === id);
-            if (idx !== -1) {
-              state.activities[idx] = { id, title, hobby, notes, tags: cleanTags };
-              state.expandedId = id;
-              showToast('Activity updated');
-            } else {
-              const newId = 'a-' + Date.now();
-              state.activities.unshift({ id: newId, title, hobby, notes, tags: cleanTags });
-              state.expandedId = newId;
-              showToast('Activity added');
-            }
+            if (idx !== -1) state.activities[idx] = { id, title, hobby, notes, tags };
+            state.expandedId = id;
+            toast('Updated');
           } else {
             const newId = 'a-' + Date.now();
-            state.activities.unshift({ id: newId, title, hobby, notes, tags: cleanTags });
+            state.activities.unshift({ id: newId, title, hobby, notes, tags });
             state.expandedId = notes ? newId : null;
-            showToast('Activity added');
+            toast('Added');
           }
-          saveData();
-          closeModal('activityModal');
-          renderAll();
+          save();
+          document.getElementById('activityModal').classList.add('hidden');
+          render();
         });
 
-        // Save Preset
-        document.getElementById('openSavePresetBtn').addEventListener('click', () => {
-          const anyTag = state.filterGroups.some(
-            (g) => (state.include[g.key] || []).length || (state.exclude[g.key] || []).length
-          );
-          if (!anyTag) {
-            showToast('Select at least one filter chip first');
-            return;
-          }
+        document.getElementById('savePresetBtn').addEventListener('click', () => {
           document.getElementById('presetNameInput').value = '';
-          openModal('presetModal');
-          document.getElementById('presetNameInput').focus();
+          document.getElementById('presetModal').classList.remove('hidden');
         });
-        document.getElementById('confirmSavePresetBtn').addEventListener('click', () => {
+        document.getElementById('confirmPresetBtn').addEventListener('click', () => {
           const name = document.getElementById('presetNameInput').value.trim();
           if (!name) return;
           const inc = {};
           const exc = {};
-          state.filterGroups.forEach((g) => {
-            if ((state.include[g.key] || []).length) inc[g.key] = [...state.include[g.key]];
-            if ((state.exclude[g.key] || []).length) exc[g.key] = [...state.exclude[g.key]];
+          state.groups.forEach((g) => {
+            if ((state.include[g.key] || []).length) inc[g.key] = state.include[g.key].slice();
+            if ((state.exclude[g.key] || []).length) exc[g.key] = state.exclude[g.key].slice();
           });
           state.presets.push({ id: 'p-' + Date.now(), name, filters: { include: inc, exclude: exc } });
-          saveData();
-          renderPresets();
-          closeModal('presetModal');
-          showToast(`Saved "${name}"`);
+          save();
+          document.getElementById('presetModal').classList.add('hidden');
+          render();
+          toast('Preset saved');
         });
 
-        // Manage Filters
-        document.getElementById('headerManageFiltersBtn').addEventListener('click', () => {
-          manageUI.editing = null;
-          manageUI.pendingDelete = null;
-          document.getElementById('reqResetFiltersBtn').classList.remove('hidden');
-          document.getElementById('confirmResetFiltersWrap').classList.add('hidden');
+        document.getElementById('manageFiltersBtn').addEventListener('click', () => {
           renderManageFilters();
-          openModal('manageFiltersModal');
+          document.getElementById('manageFiltersModal').classList.remove('hidden');
         });
-        document.getElementById('reqResetFiltersBtn').addEventListener('click', () => {
-          document.getElementById('reqResetFiltersBtn').classList.add('hidden');
-          document.getElementById('confirmResetFiltersWrap').classList.remove('hidden');
-        });
-        document.getElementById('noResetFiltersBtn').addEventListener('click', () => {
-          document.getElementById('confirmResetFiltersWrap').classList.add('hidden');
-          document.getElementById('reqResetFiltersBtn').classList.remove('hidden');
-        });
-        document.getElementById('yesResetFiltersBtn').addEventListener('click', () => {
-          state.filterGroups = clone(DEFAULT_FILTER_GROUPS);
-          state.include = emptyGroupMap();
-          state.exclude = emptyGroupMap();
-          document.getElementById('confirmResetFiltersWrap').classList.add('hidden');
-          document.getElementById('reqResetFiltersBtn').classList.remove('hidden');
-          saveData();
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.groups = clone(DEFAULT_GROUPS);
+          state.include = emptyMap();
+          state.exclude = emptyMap();
+          save();
           renderManageFilters();
-          renderAll();
-          showToast('Filters reset to defaults');
+          render();
+          toast('Filters reset');
         });
 
-        // Backup / Data
-        function getExportString() {
-          return JSON.stringify({
-            activities: state.activities,
-            hobbies: state.hobbies,
-            presets: state.presets,
-            filterGroups: state.filterGroups,
-            exportedAt: new Date().toISOString(),
-          }, null, 2);
-        }
-
-        document.getElementById('headerBackupBtn').addEventListener('click', () => {
-          document.getElementById('reqResetLibBtn').classList.remove('hidden');
-          document.getElementById('confirmResetLibWrap').classList.add('hidden');
-          openModal('backupModal');
+        document.getElementById('backupBtn').addEventListener('click', () => {
+          document.getElementById('backupModal').classList.remove('hidden');
         });
+        const exportJson = () => JSON.stringify({
+          activities: state.activities,
+          hobbies: state.hobbies,
+          presets: state.presets,
+          filterGroups: state.groups
+        }, null, 2);
+
         document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-          const blob = new Blob([getExportString()], { type: 'application/json' });
+          const blob = new Blob([exportJson()], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `pocket-hobbies-${new Date().toISOString().slice(0, 10)}.json`;
-          document.body.appendChild(a);
+          a.download = 'pocket-hobbies.json';
           a.click();
-          a.remove();
           URL.revokeObjectURL(url);
-          showToast('Backup downloaded');
+          toast('Downloaded');
         });
+
         document.getElementById('copyJsonBtn').addEventListener('click', () => {
-          const text = getExportString();
           const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
+          ta.value = exportJson();
           document.body.appendChild(ta);
           ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('JSON copied to clipboard');
-          } catch (err) {
-            document.getElementById('importTextarea').value = text;
-            showToast('JSON placed in box to copy');
-          }
+          try { document.execCommand('copy'); toast('Copied JSON'); } catch (_) { toast('Copy failed'); }
           ta.remove();
         });
-        document.getElementById('importFileInput').addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            document.getElementById('importTextarea').value = String(reader.result || '');
-            showToast('File loaded — click Import & Save');
-          };
-          reader.readAsText(file);
+
+        document.getElementById('importFile').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { document.getElementById('importText').value = String(r.result || ''); };
+          r.readAsText(f);
         });
+
         document.getElementById('importJsonBtn').addEventListener('click', () => {
-          const raw = document.getElementById('importTextarea').value.trim();
-          if (!raw) {
-            showToast('Paste JSON or choose a file first');
-            return;
-          }
           try {
-            const parsed = JSON.parse(raw);
-            if (!parsed || !Array.isArray(parsed.activities)) {
-              showToast('Invalid JSON: missing activities array');
-              return;
-            }
-            applyPayload(parsed);
-            saveData();
-            renderAll();
-            document.getElementById('importTextarea').value = '';
-            document.getElementById('importFileInput').value = '';
-            closeModal('backupModal');
-            showToast(`Imported ${state.activities.length} activities`);
-          } catch (err) {
-            showToast('Could not parse JSON');
+            const parsed = JSON.parse(document.getElementById('importText').value);
+            const norm = normalizePayload(parsed);
+            state.groups = norm.groups;
+            state.activities = norm.activities;
+            state.hobbies = norm.hobbies;
+            state.presets = norm.presets;
+            state.include = emptyMap();
+            state.exclude = emptyMap();
+            save();
+            document.getElementById('backupModal').classList.add('hidden');
+            render();
+            toast(`Imported ${state.activities.length} activities`);
+          } catch (_) {
+            toast('Invalid JSON');
           }
         });
-        document.getElementById('reqResetLibBtn').addEventListener('click', () => {
-          document.getElementById('reqResetLibBtn').classList.add('hidden');
-          document.getElementById('confirmResetLibWrap').classList.remove('hidden');
-        });
-        document.getElementById('noResetLibBtn').addEventListener('click', () => {
-          document.getElementById('confirmResetLibWrap').classList.add('hidden');
-          document.getElementById('reqResetLibBtn').classList.remove('hidden');
-        });
-        document.getElementById('yesResetLibBtn').addEventListener('click', () => {
-          state.filterGroups = clone(DEFAULT_FILTER_GROUPS);
-          state.activities = clone(STARTER_ACTIVITIES);
-          state.hobbies = [...STARTER_HOBBIES];
-          state.presets = clone(STARTER_PRESETS);
-          clearFilters();
-          saveData();
-          closeModal('backupModal');
-          showToast('Starter library restored');
+
+        document.getElementById('resetLibraryBtn').addEventListener('click', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          load();
+          document.getElementById('backupModal').classList.add('hidden');
+          render();
+          toast('Library reset');
         });
       }
 
-      document.addEventListener('DOMContentLoaded', init);
+      load();
+      wireEvents();
+      render();
     })();
   </script>
 </body>
