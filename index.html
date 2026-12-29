@@ -58,7 +58,7 @@
 
     .hidden { display: none !important; }
 
-    /* Single-row compact header */
+    /* Compact Single-Row Header */
     .header {
       position: sticky;
       top: 0;
@@ -117,7 +117,6 @@
     .save-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       padding: 4px 8px;
       border-radius: var(--radius-pill);
       font-size: 11px;
@@ -192,7 +191,7 @@
       gap: 12px;
     }
 
-    /* Collapsible Filters & Search */
+    /* Collapsible Search & Filters */
     .filters-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -447,6 +446,9 @@
       justify-content: center;
       padding: 16px;
     }
+    #activityModal {
+      z-index: 60;
+    }
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -507,7 +509,7 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 60;
+      z-index: 70;
       background: var(--surface-high);
       border: 1px solid var(--border);
       padding: 9px 16px;
@@ -526,14 +528,13 @@
       </div>
       <div class="header-actions">
         <span id="saveBadge" class="save-badge">Saved</span>
-        <button id="headerSuggestBtn" type="button" class="btn btn-primary btn-sm">Suggest 3</button>
         <button id="headerAddBtn" type="button" class="btn btn-sm">+ Add</button>
+        <button id="headerSuggestBtn" type="button" class="btn btn-primary btn-sm">Suggest 3</button>
         <button id="toggleFiltersBtn" type="button" class="btn btn-sm">
           <span>Filters</span>
           <span id="filterBadge" class="count-pill hidden">0</span>
         </button>
-        <button id="manageFiltersBtn" type="button" class="btn btn-sm">Manage Filters</button>
-        <button id="backupBtn" type="button" class="btn btn-sm">Backup/Data</button>
+        <button id="backupBtn" type="button" class="btn btn-sm">Data/Backup</button>
       </div>
     </div>
   </header>
@@ -545,7 +546,10 @@
           <span id="filtersChevron">▶</span>
           <span>Filters &amp; Search</span>
         </button>
-        <button id="clearFiltersBarBtn" type="button" class="link-btn hidden">Clear Filters</button>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button id="manageFiltersBtn" type="button" class="link-btn">Manage Filters</button>
+          <button id="clearFiltersBarBtn" type="button" class="link-btn hidden">Clear Filters</button>
+        </div>
       </div>
       <div id="filtersPanel" class="filters-panel hidden">
         <div class="filters-top">
@@ -674,12 +678,12 @@
     </div>
   </div>
 
-  <!-- Backup / Data Modal -->
+  <!-- Data / Backup Modal -->
   <div id="backupModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title">Backup / Data</h2>
+          <h2 class="modal-title">Data / Backup</h2>
           <p class="modal-sub">Export, copy, import, or reset your library.</p>
         </div>
         <button type="button" class="btn btn-sm" data-close="backupModal">×</button>
@@ -687,20 +691,22 @@
       <div class="modal-body">
         <div class="panel-box">
           <strong style="color:var(--emerald-bright);">Export</strong>
-          <div style="display:flex; gap:8px;">
-            <button id="downloadJsonBtn" type="button" class="btn btn-primary btn-sm">Download JSON</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="downloadJsonBtn" type="button" class="btn btn-primary btn-sm">Export JSON</button>
             <button id="copyJsonBtn" type="button" class="btn btn-sm">Copy JSON</button>
           </div>
         </div>
         <div class="panel-box">
-          <strong style="color:var(--sky);">Import</strong>
+          <strong style="color:var(--sky);">Import (old or new JSON format)</strong>
           <input id="importFile" type="file" accept=".json,application/json" />
           <textarea id="importText" rows="4" class="textarea" placeholder="Paste JSON here..."></textarea>
-          <div><button id="importJsonBtn" type="button" class="btn btn-sky btn-sm">Import &amp; Save</button></div>
+          <div><button id="importJsonBtn" type="button" class="btn btn-sky btn-sm">Import JSON</button></div>
         </div>
         <div class="panel-box">
-          <strong style="color:var(--rose-bright);">Reset</strong>
-          <div><button id="resetLibraryBtn" type="button" class="btn btn-danger btn-sm">Reset to Starter Library</button></div>
+          <strong style="color:var(--rose-bright);">Reset to Starter Data</strong>
+          <div id="resetConfirmArea" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="resetLibraryBtn" type="button" class="btn btn-danger btn-sm">Reset to Starter Data</button>
+          </div>
         </div>
       </div>
       <div class="modal-footer end">
@@ -715,7 +721,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'pocket_hobbies_v4_stable';
+      const STORAGE_KEY = 'pocket_hobbies_v5_guaranteed';
 
       const DEFAULT_GROUPS = [
         { key: 'seasonal', label: '★ Seasonal Focus', options: ['seasonal focus'] },
@@ -807,7 +813,19 @@
         act('a-28', 'Read one poem', 'poetry', '', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['stimulating'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['input'] }),
         act('a-29', 'Jot date, weather, and 1 nature observation', 'nature journal', 'I notice, I wonder...', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['outside', 'inside'], energy: ['light', 'creative'], interruptibility: ['checkpoints'], setup: ['pen and paper'], interaction: ['output'] }),
         act('a-30', 'Crochet a granny square', 'crochet', 'Use stitch marker', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside', 'hot'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
-        act('a-31', 'Play a quick daily game', 'puzzles/trivia/word games', 'Wordle, Connections, Clues by Sam', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'] })
+        act('a-31', 'Play a quick daily game', 'puzzles/trivia/word games', 'Wordle, Connections, Clues by Sam', { time: ['<5min'], physical: ['in bed', 'silent'], environment: ['inside', 'hot', 'nap-trapped'], energy: ['light', 'stimulating'], interruptibility: ['checkpoints'], setup: ['phone'], interaction: ['output'] }),
+        /* Extra user-requested activities */
+        act('a-32', 'Stretch, yoga, bodyweight, tai chi, or posture', 'stretching', 'Quick mobility or posture reset', { time: ['~10min'], physical: ['active', 'silent'], environment: ['inside', 'outside'], energy: ['light'], interruptibility: ['drop anytime'], setup: ['none'], interaction: ['output'] }),
+        act('a-33', 'Read one chapter', 'reading', '', { seasonal: ['seasonal focus'], time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
+        act('a-34', 'Sketch or doodle', 'drawing', '', { time: ['~10min'], physical: ['must sit', 'silent'], environment: ['inside', 'outside'], energy: ['creative'], interruptibility: ['drop anytime'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-35', 'Martial arts practice', 'martial arts', 'Shadowboxing, forms, or footwork', { time: ['~10min', '~30min'], physical: ['active'], environment: ['inside', 'outside'], energy: ['stimulating'], interruptibility: ['checkpoints'], setup: ['none'], interaction: ['output'] }),
+        act('a-36', 'Read Italian book', 'italian language learning', '', { time: ['~10min', '~30min'], physical: ['in bed', 'silent'], environment: ['inside', 'nap-trapped'], energy: ['deep focus'], interruptibility: ['checkpoints'], setup: ['phone', 'hobby gear'], interaction: ['input'] }),
+        act('a-37', 'Memorise a piece of writing or oratory', 'poetry', 'Poem, monologue, or speech', { time: ['~10min'], physical: ['walking', 'silent', 'in bed'], environment: ['inside', 'outside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['none', 'phone'], interaction: ['input', 'output'] }),
+        act('a-38', 'Learn to shuffle dance', 'dancing', '', { time: ['~10min', '~30min'], physical: ['active'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['phone'], interaction: ['input', 'output'] }),
+        act('a-39', 'Pull-up progression', 'strength training', 'Dead hangs, scapular pulls, negatives', { seasonal: ['seasonal focus'], time: ['~10min'], physical: ['active'], environment: ['outside', 'inside'], energy: ['light'], interruptibility: ['checkpoints'], setup: ['hobby gear'], interaction: ['output'] }),
+        act('a-40', 'Make a puzzle book', 'puzzles/trivia/word games', '', { time: ['~30min'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['creative'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-41', 'Write a first draft', 'writing', '', { time: ['~30min', 'an hour'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['creative', 'deep focus'], interruptibility: ['need flow'], setup: ['pen and paper'], interaction: ['output'] }),
+        act('a-42', 'Plan cardex', 'writing', '', { time: ['~10min', '~30min'], physical: ['must sit', 'silent'], environment: ['inside'], energy: ['deep focus'], interruptibility: ['checkpoints'], setup: ['pen and paper'], interaction: ['output'] })
       ];
 
       const STARTER_PRESETS = [
@@ -867,11 +885,12 @@
           return { key: def.key, label: def.label, options: [...new Set(opts)] };
         });
 
-        const rawActs = raw && Array.isArray(raw.activities) ? raw.activities : STARTER_ACTIVITIES;
+        const hasValidActs = raw && Array.isArray(raw.activities) && raw.activities.length > 0;
+        const rawActs = hasValidActs ? raw.activities : STARTER_ACTIVITIES;
+
         const activities = rawActs.map((r, idx) => {
-          const hobby = String(r.hobby || 'general').trim().toLowerCase() === 'learn to whistle'
-            ? 'learning'
-            : String(r.hobby || 'general').trim().toLowerCase();
+          const rawHobby = String(r.hobby || 'general').trim().toLowerCase();
+          const hobby = rawHobby === 'learn to whistle' ? 'learning' : rawHobby;
           const tags = {};
           groups.forEach((g) => {
             const arr = r.tags && Array.isArray(r.tags[g.key]) ? r.tags[g.key].slice() : [];
@@ -891,6 +910,7 @@
         });
 
         const hSet = new Set(activities.map((a) => a.hobby));
+        hSet.add('martial arts');
         if (raw && Array.isArray(raw.hobbies)) {
           raw.hobbies.forEach((h) => {
             const clean = String(h).trim().toLowerCase() === 'learn to whistle' ? 'learning' : String(h).trim().toLowerCase();
@@ -930,7 +950,12 @@
         let parsed = null;
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) parsed = JSON.parse(raw);
+          if (raw) {
+            const candidate = JSON.parse(raw);
+            if (candidate && Array.isArray(candidate.activities) && candidate.activities.length > 0) {
+              parsed = candidate;
+            }
+          }
           setSavedBadge(true);
         } catch (_) {
           setSavedBadge(false);
@@ -1026,8 +1051,8 @@
         }
 
         grid.innerHTML = list.map((a) => {
-          const exp = state.expandedId === a.id;
-          const del = state.deleteId === a.id;
+          const exp = String(state.expandedId) === String(a.id);
+          const del = String(state.deleteId) === String(a.id);
           const hasNotes = Boolean(a.notes && a.notes.trim());
           const tags = state.groups
             .filter((g) => g.key !== 'seasonal')
@@ -1043,7 +1068,7 @@
               </div>
               <h3 class="card-title">${esc(a.title)}</h3>
               ${exp ? `
-                <div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;flex-direction:column;gap:8px;">
                   <div class="notes-box">
                     <div class="notes-label">Notes</div>
                     <p class="notes-text">${hasNotes ? esc(a.notes) : 'No notes yet.'}</p>
@@ -1104,17 +1129,23 @@
       }
 
       function openActivityModal(existing) {
-        document.getElementById('activityModalTitle').textContent = existing ? 'Edit Activity' : 'Add Activity';
-        document.getElementById('formId').value = existing ? existing.id : '';
-        document.getElementById('formTitle').value = existing ? existing.title : '';
-        document.getElementById('formHobby').value = existing ? existing.hobby : '';
-        document.getElementById('formNotes').value = existing ? existing.notes : '';
-        formTags = emptyMap();
-        if (existing) {
-          state.groups.forEach((g) => { formTags[g.key] = (existing.tags[g.key] || []).slice(); });
+        try {
+          document.getElementById('activityModalTitle').textContent = existing ? 'Edit Activity' : 'Add Activity';
+          document.getElementById('formId').value = existing ? String(existing.id) : '';
+          document.getElementById('formTitle').value = existing ? String(existing.title || '') : '';
+          document.getElementById('formHobby').value = existing ? String(existing.hobby || '') : '';
+          document.getElementById('formNotes').value = existing ? String(existing.notes || '') : '';
+          formTags = emptyMap();
+          if (existing && existing.tags) {
+            state.groups.forEach((g) => {
+              formTags[g.key] = Array.isArray(existing.tags[g.key]) ? existing.tags[g.key].slice() : [];
+            });
+          }
+          renderFormTags();
+          document.getElementById('activityModal').classList.remove('hidden');
+        } catch (_) {
+          toast('Could not open editor');
         }
-        renderFormTags();
-        document.getElementById('activityModal').classList.remove('hidden');
       }
 
       function renderFormTags() {
@@ -1146,15 +1177,74 @@
         `).join('');
       }
 
+      function renderResetArea(confirming) {
+        const area = document.getElementById('resetConfirmArea');
+        if (confirming) {
+          area.innerHTML = `
+            <span style="font-size:12px;color:var(--rose-bright);">Reset all activities to starter list?</span>
+            <button id="confirmResetBtn" type="button" class="btn btn-danger-solid btn-sm">Yes, reset</button>
+            <button id="cancelResetBtn" type="button" class="btn btn-sm">Cancel</button>
+          `;
+        } else {
+          area.innerHTML = '<button id="resetLibraryBtn" type="button" class="btn btn-danger btn-sm">Reset to Starter Data</button>';
+        }
+      }
+
       function wireEvents() {
         document.addEventListener('click', (e) => {
-          const closeId = e.target.closest('[data-close]')?.getAttribute('data-close');
-          if (closeId) {
-            document.getElementById(closeId).classList.add('hidden');
+          const closeBtn = e.target.closest('[data-close]');
+          if (closeBtn) {
+            document.getElementById(closeBtn.getAttribute('data-close')).classList.add('hidden');
             return;
           }
           if (e.target.classList.contains('modal-backdrop')) {
             e.target.classList.add('hidden');
+            return;
+          }
+
+          if (e.target.id === 'resetLibraryBtn') {
+            renderResetArea(true);
+            return;
+          }
+          if (e.target.id === 'cancelResetBtn') {
+            renderResetArea(false);
+            return;
+          }
+          if (e.target.id === 'confirmResetBtn') {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            load();
+            renderResetArea(false);
+            document.getElementById('backupModal').classList.add('hidden');
+            render();
+            toast('Library reset to starter data');
+            return;
+          }
+
+          const presetBtn = e.target.closest('[data-preset]');
+          if (presetBtn) {
+            const p = state.presets.find((x) => String(x.id) === String(presetBtn.getAttribute('data-preset')));
+            if (p && p.filters) {
+              state.include = emptyMap();
+              state.exclude = emptyMap();
+              state.groups.forEach((g) => {
+                if (Array.isArray(p.filters.include && p.filters.include[g.key])) {
+                  state.include[g.key] = p.filters.include[g.key].slice();
+                }
+                if (Array.isArray(p.filters.exclude && p.filters.exclude[g.key])) {
+                  state.exclude[g.key] = p.filters.exclude[g.key].slice();
+                }
+              });
+              render();
+            }
+            return;
+          }
+
+          const delPresetBtn = e.target.closest('[data-del-preset]');
+          if (delPresetBtn) {
+            const pid = delPresetBtn.getAttribute('data-del-preset');
+            state.presets = state.presets.filter((x) => String(x.id) !== String(pid));
+            save();
+            render();
             return;
           }
 
@@ -1186,47 +1276,48 @@
             return;
           }
 
-          const presetId = e.target.closest('[data-preset]')?.getAttribute('data-preset');
-          if (presetId) {
-            const p = state.presets.find((x) => x.id === presetId);
-            if (p) {
-              state.include = emptyMap();
-              state.exclude = emptyMap();
-              Object.keys(p.filters.include || {}).forEach((k) => { if (state.include[k]) state.include[k] = p.filters.include[k].slice(); });
-              Object.keys(p.filters.exclude || {}).forEach((k) => { if (state.exclude[k]) state.exclude[k] = p.filters.exclude[k].slice(); });
-              render();
-              toast(`Applied "${p.name}"`);
+          const editBtn = e.target.closest('[data-edit]');
+          if (editBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const editId = editBtn.getAttribute('data-edit');
+            const target = state.activities.find((x) => String(x.id) === String(editId));
+            if (target) {
+              openActivityModal(target);
+            } else {
+              toast('Activity not found');
             }
             return;
           }
 
-          const delPresetId = e.target.closest('[data-del-preset]')?.getAttribute('data-del-preset');
-          if (delPresetId) {
-            state.presets = state.presets.filter((x) => x.id !== delPresetId);
-            save();
+          const sEditBtn = e.target.closest('[data-suggest-edit]');
+          if (sEditBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const sEditId = sEditBtn.getAttribute('data-suggest-edit');
+            const target = state.activities.find((x) => String(x.id) === String(sEditId));
+            document.getElementById('suggestModal').classList.add('hidden');
+            if (target) {
+              openActivityModal(target);
+            } else {
+              toast('Activity not found');
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-del]');
+          if (delBtn) {
+            e.stopPropagation();
+            state.deleteId = delBtn.getAttribute('data-del');
             render();
             return;
           }
 
-          const editId = e.target.closest('[data-edit]')?.getAttribute('data-edit');
-          if (editId) {
-            openActivityModal(state.activities.find((x) => x.id === editId) || null);
-            return;
-          }
-
-          const sEditId = e.target.closest('[data-suggest-edit]')?.getAttribute('data-suggest-edit');
-          if (sEditId) {
-            document.getElementById('suggestModal').classList.add('hidden');
-            openActivityModal(state.activities.find((x) => x.id === sEditId) || null);
-            return;
-          }
-
-          const delId = e.target.closest('[data-del]')?.getAttribute('data-del');
-          if (delId) { state.deleteId = delId; render(); return; }
-
-          const confirmDelId = e.target.closest('[data-confirm-del]')?.getAttribute('data-confirm-del');
-          if (confirmDelId) {
-            state.activities = state.activities.filter((x) => x.id !== confirmDelId);
+          const confirmDelBtn = e.target.closest('[data-confirm-del]');
+          if (confirmDelBtn) {
+            e.stopPropagation();
+            const confirmDelId = confirmDelBtn.getAttribute('data-confirm-del');
+            state.activities = state.activities.filter((x) => String(x.id) !== String(confirmDelId));
             state.expandedId = null;
             state.deleteId = null;
             save();
@@ -1235,12 +1326,18 @@
             return;
           }
 
-          if (e.target.closest('[data-cancel-del]')) { state.deleteId = null; render(); return; }
+          if (e.target.closest('[data-cancel-del]')) {
+            e.stopPropagation();
+            state.deleteId = null;
+            render();
+            return;
+          }
 
           const card = e.target.closest('[data-card]');
           if (card) {
+            if (e.target.closest('.notes-box')) return;
             const id = card.getAttribute('data-card');
-            state.expandedId = state.expandedId === id ? null : id;
+            state.expandedId = String(state.expandedId) === String(id) ? null : id;
             state.deleteId = null;
             render();
             return;
@@ -1317,7 +1414,7 @@
           state.groups.forEach((g) => { tags[g.key] = (formTags[g.key] || []).slice(); });
 
           if (id) {
-            const idx = state.activities.findIndex((a) => a.id === id);
+            const idx = state.activities.findIndex((a) => String(a.id) === String(id));
             if (idx !== -1) state.activities[idx] = { id, title, hobby, notes, tags };
             state.expandedId = id;
             toast('Updated');
@@ -1367,6 +1464,7 @@
         });
 
         document.getElementById('backupBtn').addEventListener('click', () => {
+          renderResetArea(false);
           document.getElementById('backupModal').classList.remove('hidden');
         });
         const exportJson = () => JSON.stringify({
@@ -1384,7 +1482,7 @@
           a.download = 'pocket-hobbies.json';
           a.click();
           URL.revokeObjectURL(url);
-          toast('Downloaded');
+          toast('Exported JSON');
         });
 
         document.getElementById('copyJsonBtn').addEventListener('click', () => {
@@ -1421,14 +1519,6 @@
           } catch (_) {
             toast('Invalid JSON');
           }
-        });
-
-        document.getElementById('resetLibraryBtn').addEventListener('click', () => {
-          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-          load();
-          document.getElementById('backupModal').classList.add('hidden');
-          render();
-          toast('Library reset');
         });
       }
 
